@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
 import '../../data/repositories/campaign_repository.dart';
+import '../../data/models/trainer_icon.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 enum _Mode { join, create, recover }
@@ -19,6 +20,7 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
+  var _icon = TrainerIcon.pokeball;
   final _code = TextEditingController();
   final _campaignName = TextEditingController();
   var _mode = _Mode.join;
@@ -47,6 +49,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           final cid = await repo.join(
             joinCode: _code.text,
             displayName: _name.text,
+            icon: _icon,
           );
           await ref.read(currentCampaignIdProvider.notifier).set(cid);
         case _Mode.create:
@@ -157,6 +160,35 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           (v == null || v.trim().isEmpty) ? l.required : null,
                     ),
                     const SizedBox(height: 8),
+                    if (_mode == _Mode.join) ...[
+                      Text(
+                        l.pickTrainerIcon,
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final t in TrainerIcon.values)
+                            IconButton(
+                              tooltip: t.name,
+                              isSelected: _icon == t,
+                              style: IconButton.styleFrom(
+                                backgroundColor: _icon == t
+                                    ? Theme.of(context).colorScheme.primary
+                                    : null,
+                                foregroundColor: _icon == t
+                                    ? Theme.of(context).colorScheme.onPrimary
+                                    : null,
+                              ),
+                              onPressed: () => setState(() => _icon = t),
+                              icon: Icon(t.icon),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     if (_mode == _Mode.create)
                       TextFormField(
                         key: const ValueKey('campaignName'),

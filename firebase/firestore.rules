@@ -3,7 +3,7 @@ rules_version = '2';
 // Data model
 //   joinCodes/{code}                 { campaignId }
 //   campaigns/{cid}                  { name, dmUid, joinCode, dmRecoveryHash, createdAt }
-//     members/{uid}                  { displayName, joinedAt, joinCode? }
+//     members/{uid}                  { displayName, joinedAt, joinCode?, icon? }
 //     dex/{speciesKey}               { level: 1 seen | 2 caught, fields: [...], updatedAt, firstSeenAt }
 //     customSpecies/{id}             { number, names, types, …, image (base64), cry }
 //     dmPrivate/{speciesKey}         { notes, hp, ac, cr, speed, attacks }  (DM only)
@@ -55,6 +55,10 @@ service cloud.firestore {
     function validAudience(data) {
       return data.audience is list && data.audience.size() > 0
         && data.audience.size() <= 50;
+    }
+
+    function validIcon(data) {
+      return !('icon' in data) || (data.icon is string && data.icon.size() <= 20);
     }
 
     // Map items may be known to nobody yet.
@@ -114,15 +118,17 @@ service cloud.firestore {
         // (also inside the batch that creates the campaign).
         allow create: if signedIn()
           && uid == request.auth.uid
-          && request.resource.data.keys().hasOnly(['displayName', 'joinedAt', 'joinCode'])
+          && request.resource.data.keys().hasOnly(['displayName', 'joinedAt', 'joinCode', 'icon'])
           && validName(request.resource.data.displayName, 40)
+          && validIcon(request.resource.data)
           && (request.resource.data.joinCode == getAfter(campaignPath(cid)).data.joinCode
               || getAfter(campaignPath(cid)).data.dmUid == request.auth.uid);
 
         allow update: if signedIn()
           && (uid == request.auth.uid || isDm(cid))
-          && changedKeys().hasOnly(['displayName'])
-          && validName(request.resource.data.displayName, 40);
+          && changedKeys().hasOnly(['displayName', 'icon'])
+          && validName(request.resource.data.displayName, 40)
+          && validIcon(request.resource.data);
 
         // Leave, or be removed by the DM.
         allow delete: if signedIn() && (uid == request.auth.uid || isDm(cid));

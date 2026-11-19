@@ -7,6 +7,9 @@ import '../../core/locale.dart';
 import '../../core/media_cache.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../core/session.dart';
+import '../../core/firebase/firebase_setup.dart';
+import '../../data/models/trainer_icon.dart';
+import '../../data/repositories/campaign_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -26,6 +29,24 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.navMore)),
       body: ListView(
         children: [
+          if (!ref.watch(isDmProvider))
+            ListTile(
+              leading: Icon(
+                (ref
+                            .watch(membersProvider)
+                            .value
+                            ?.where(
+                              (m) => m.uid == ref.watch(authUidProvider).value,
+                            )
+                            .firstOrNull
+                            ?.icon ??
+                        TrainerIcon.pokeball)
+                    .icon,
+              ),
+              title: Text(l.pickTrainerIcon),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => _pickIcon(context, ref),
+            ),
           ListTile(
             leading: const Icon(Icons.grid_on),
             title: Text(l.typeChart),
@@ -131,4 +152,35 @@ Future<void> _download(
   }
   await dialog;
   progress.dispose();
+}
+
+Future<void> _pickIcon(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context);
+  final picked = await showDialog<TrainerIcon>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(l.pickTrainerIcon),
+      content: Wrap(
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final t in TrainerIcon.values)
+            IconButton.filledTonal(
+              tooltip: t.name,
+              onPressed: () => Navigator.pop(context, t),
+              icon: Icon(t.icon),
+            ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.cancel),
+        ),
+      ],
+    ),
+  );
+  final cid = ref.read(currentCampaignIdProvider);
+  if (picked == null || cid == null) return;
+  await ref.read(campaignRepositoryProvider).setIcon(cid, picked);
 }

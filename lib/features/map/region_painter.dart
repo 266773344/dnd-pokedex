@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -87,7 +88,7 @@ class RegionPainter extends CustomPainter {
     this.selectedPlaceId,
     this.selectedRouteId,
     this.dragging,
-    this.markerLabels = const {},
+    this.markerIcons = const {},
     this.showNames = true,
     this.showGrid = false,
     this.textDirection = TextDirection.ltr,
@@ -104,8 +105,8 @@ class RegionPainter extends CustomPainter {
   /// A place being dragged to a new cell (DM editing).
   final (String, int, int)? dragging;
 
-  /// Marker id → short label (initials), drawn on the marker.
-  final Map<String, String> markerLabels;
+  /// Marker id → icon drawn in the pin's head.
+  final Map<String, IconData> markerIcons;
   final bool showNames;
 
   /// The DM's editing grid.
@@ -226,7 +227,8 @@ class RegionPainter extends CustomPainter {
       _label(canvas, text, at);
     }
 
-    // Party markers: a ball with initials, offset when several share a place.
+    // Party markers: map pins standing on the place, side by side when
+    // several groups share it.
     final byPlace = <String, List<PartyMarker>>{};
     for (final m in map.markers) {
       byPlace.putIfAbsent(m.placeId, () => []).add(m);
@@ -234,32 +236,59 @@ class RegionPainter extends CustomPainter {
     for (final MapEntry(key: placeId, value: markers) in byPlace.entries) {
       final place = map.placeById(placeId);
       if (place == null) continue;
+      final r = _cellRect(place.x, place.y);
       for (final (i, m) in markers.indexed) {
-        final c = _cellRect(
-          place.x,
-          place.y,
-        ).topRight.translate(-cell * 0.1 - i * cell * 0.42, cell * 0.1);
-        final radius = cell * 0.24;
-        canvas.drawCircle(c, radius + 2, Paint()..color = Colors.white);
-        canvas.drawCircle(c, radius, Paint()..color = palette.party);
-        final text = markerLabels[m.id];
-        if (text != null && text.isNotEmpty) {
-          final tp = TextPainter(
-            text: TextSpan(
-              text: text,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: radius * 0.9,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            textDirection: textDirection,
-            maxLines: 1,
-          )..layout();
-          tp.paint(canvas, c - Offset(tp.width / 2, tp.height / 2));
-        }
+        final shift = (i - (markers.length - 1) / 2) * cell * 0.62;
+        _pin(
+          canvas,
+          Offset(r.center.dx + shift, r.center.dy - cell * 0.05),
+          markerIcons[m.id] ?? Icons.catching_pokemon,
+        );
       }
     }
+  }
+
+  /// A classic map pin whose tip touches [tip], with [icon] in its head.
+  void _pin(Canvas canvas, Offset tip, IconData icon) {
+    final rHead = cell * 0.3;
+    final head = tip.translate(0, -cell * 0.62);
+    Path shape(double grow) {
+      final rr = rHead + grow;
+      // Where the pin's sides leave the round head, below its middle.
+      const angle = 0.62;
+      final left = head + Offset(-rr * math.cos(angle), rr * math.sin(angle));
+      return Path()
+        ..moveTo(tip.dx, tip.dy + grow)
+        ..lineTo(left.dx, left.dy)
+        ..arcTo(
+          Rect.fromCircle(center: head, radius: rr),
+          math.pi - angle,
+          math.pi + 2 * angle,
+          false,
+        )
+        ..close();
+    }
+
+    canvas.drawOval(
+      Rect.fromCenter(center: tip, width: cell * 0.36, height: cell * 0.12),
+      Paint()..color = Colors.black.withValues(alpha: 0.3),
+    );
+    canvas.drawPath(shape(cell * 0.05), Paint()..color = Colors.white);
+    canvas.drawPath(shape(0), Paint()..color = palette.party);
+    canvas.drawCircle(head, rHead * 0.78, Paint()..color = Colors.white);
+    final tp = TextPainter(
+      text: TextSpan(
+        text: String.fromCharCode(icon.codePoint),
+        style: TextStyle(
+          fontFamily: icon.fontFamily,
+          package: icon.fontPackage,
+          fontSize: rHead * 1.25,
+          color: palette.party,
+        ),
+      ),
+      textDirection: textDirection,
+    )..layout();
+    tp.paint(canvas, head - Offset(tp.width / 2, tp.height / 2));
   }
 
   void _place(Canvas canvas, PlaceKind kind, Rect r) {

@@ -248,6 +248,14 @@ describe('encounters', () => {
   });
 });
 
+describe('trainer icon', () => {
+  test('players set their own map symbol, not others\'', async () => {
+    await assertSucceeds(updateDoc(doc(db('p1'), `campaigns/${CID}/members/p1`), { icon: 'fire' }));
+    await assertFails(updateDoc(doc(db('p1'), `campaigns/${CID}/members/dm`), { icon: 'fire' }));
+    await assertFails(updateDoc(doc(db('p1'), `campaigns/${CID}/members/p1`), { icon: 'x'.repeat(30) }));
+  });
+});
+
 describe('region map', () => {
   const place = { name: 'Alabastia', kind: 'town', x: 3, y: 4, description: '', audience: [] };
   const seen = (uid, col) => getDocs(query(

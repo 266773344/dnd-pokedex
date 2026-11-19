@@ -764,4 +764,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapUndiscovered => 'Not explored yet.';
+
+  @override
+  String get pickTrainerIcon => 'Your symbol on the map';
 }

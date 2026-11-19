@@ -32,14 +32,17 @@ class BuildRoutePick extends MapPick {
   final String fromId;
 }
 
-/// Short initials for a party marker, e.g. "A" or "AM"; empty for everyone.
-String markerInitials(PartyMarker m, List<Member> players) {
-  if (Audience.isEveryone(m.audience)) return '';
-  return [
-    for (final p in players)
-      if (m.audience.contains(p.uid) && p.displayName.isNotEmpty)
-        p.displayName.characters.first.toUpperCase(),
-  ].take(3).join();
+/// The icon in a party marker's pin: the player's own when the group is a
+/// single player, a Poké Ball for a group.
+IconData markerIcon(PartyMarker m, List<Member> players) {
+  final uids = Audience.isEveryone(m.audience)
+      ? [for (final p in players) p.uid]
+      : m.audience;
+  if (uids.length == 1) {
+    final p = players.where((p) => p.uid == uids.single).firstOrNull;
+    if (p != null) return p.icon.icon;
+  }
+  return Icons.catching_pokemon;
 }
 
 /// The region map: a landmass drawn around the DM's places and routes.
@@ -377,9 +380,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                               showNames: _names,
                               showGrid: editing,
                               textDirection: Directionality.of(context),
-                              markerLabels: {
+                              markerIcons: {
                                 for (final m in map.markers)
-                                  m.id: markerInitials(m, players),
+                                  m.id: markerIcon(m, players),
                               },
                             ),
                           ),

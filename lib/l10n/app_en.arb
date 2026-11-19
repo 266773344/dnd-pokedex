@@ -237,5 +237,6 @@
   "placeLake": "Lake",
   "mapFit": "Show known area",
   "mapSelectedHint": "Tap another place to build a route, or the same one again for details.",
-  "mapUndiscovered": "Not explored yet."
+  "mapUndiscovered": "Not explored yet.",
+  "pickTrainerIcon": "Your symbol on the map"
 }

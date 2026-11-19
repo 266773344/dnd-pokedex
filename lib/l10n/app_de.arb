@@ -343,5 +343,6 @@
   "placeLake": "See",
   "mapFit": "Bekanntes Gebiet zeigen",
   "mapSelectedHint": "Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.",
-  "mapUndiscovered": "Noch unerforscht."
+  "mapUndiscovered": "Noch unerforscht.",
+  "pickTrainerIcon": "Dein Symbol auf der Karte"
 }

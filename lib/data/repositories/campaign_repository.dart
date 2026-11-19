@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/firebase/firebase_setup.dart';
 import '../models/campaign.dart';
+import '../models/trainer_icon.dart';
 
 /// Thrown for user-facing failures (wrong code etc.).
 class CampaignException implements Exception {
@@ -101,10 +102,15 @@ class CampaignRepository {
     }
   }
 
+  /// Changes the symbol in the current player's map pin.
+  Future<void> setIcon(String cid, TrainerIcon icon) async =>
+      _member(cid, await _uid()).update({'icon': icon.name});
+
   /// Joins via join code and returns the campaign id.
   Future<String> join({
     required String joinCode,
     required String displayName,
+    TrainerIcon? icon,
   }) async {
     final uid = await _uid();
     final code = normalizeJoinCode(joinCode);
@@ -115,7 +121,7 @@ class CampaignRepository {
     final cid = lookup.data()?['campaignId'] as String?;
     if (cid == null) throw const CampaignException('invalid-join-code');
 
-    await _upsertMember(cid, uid, displayName, joinCode: code);
+    await _upsertMember(cid, uid, displayName, joinCode: code, icon: icon);
     return cid;
   }
 
@@ -155,6 +161,7 @@ class CampaignRepository {
     String uid,
     String displayName, {
     String? joinCode,
+    TrainerIcon? icon,
   }) async {
     final ref = _member(cid, uid);
     DocumentSnapshot<Map<String, dynamic>>? existing;
@@ -165,7 +172,10 @@ class CampaignRepository {
       if (e.code != 'permission-denied') rethrow;
     }
     if (existing?.exists ?? false) {
-      await ref.update({'displayName': displayName.trim()});
+      await ref.update({
+        'displayName': displayName.trim(),
+        'icon': ?icon?.name,
+      });
       return;
     }
     try {
@@ -173,6 +183,7 @@ class CampaignRepository {
         'displayName': displayName.trim(),
         'joinedAt': FieldValue.serverTimestamp(),
         'joinCode': ?joinCode,
+        'icon': ?icon?.name,
       });
     } on FirebaseException catch (e) {
       // The code was valid a moment ago but has just been rotated.

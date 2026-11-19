@@ -1525,6 +1525,12 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Noch unerforscht.'**
   String get mapUndiscovered;
+
+  /// No description provided for @pickTrainerIcon.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Symbol auf der Karte'**
+  String get pickTrainerIcon;
 }
 
 class _AppLocalizationsDelegate
