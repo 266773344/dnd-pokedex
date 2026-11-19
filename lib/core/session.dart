@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/models/campaign.dart';
 import '../data/models/dex_entry.dart';
 import '../data/repositories/campaign_repository.dart';
+import '../data/models/dm_notes.dart';
+import '../data/models/species.dart';
+import '../data/repositories/catalog_repository.dart';
+import '../data/repositories/custom_species_repository.dart';
 import '../data/repositories/dex_repository.dart';
 import 'firebase/firebase_setup.dart';
 import 'locale.dart';
@@ -69,4 +73,58 @@ final cryBroadcastProvider = StreamProvider<CryBroadcast?>((ref) {
   final cid = ref.watch(currentCampaignIdProvider);
   if (cid == null) return Stream.value(null);
   return ref.watch(dexRepositoryProvider).watchCryBroadcast(cid);
+});
+
+/// All custom species for the DM.
+final _allCustomSpeciesProvider = StreamProvider<List<Species>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(customSpeciesRepositoryProvider).watchAll(cid);
+});
+
+/// One revealed custom species, for players.
+final _customSpeciesDocProvider = StreamProvider.family<Species?, String>((
+  ref,
+  id,
+) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(null);
+  return ref.watch(customSpeciesRepositoryProvider).watchOne(cid, id);
+});
+
+/// The custom species this device may see: all of them for the DM, the
+/// revealed ones for players.
+final customSpeciesProvider = Provider<List<Species>>((ref) {
+  if (ref.watch(isDmProvider)) {
+    return ref.watch(_allCustomSpeciesProvider).value ?? const [];
+  }
+  final keys = ref.watch(dexEntriesProvider).value?.keys ?? const [];
+  return [
+    for (final key in keys)
+      if (Species.isCustomKey(key))
+        // Errors (e.g. right after the DM hid it again) count as absent.
+        ?ref
+            .watch(
+              _customSpeciesDocProvider(
+                key.substring(Species.customPrefix.length),
+              ),
+            )
+            .value,
+  ]..sort((a, b) => a.number.compareTo(b.number));
+});
+
+/// The bundled catalog plus this campaign's custom species. Use this for
+/// anything that looks species up by key.
+final dexCatalogProvider = Provider<AsyncValue<Catalog>>((ref) {
+  final custom = ref.watch(customSpeciesProvider);
+  return ref.watch(catalogProvider).whenData((c) => c.withCustom(custom));
+});
+
+/// The DM's private notes for a species (only readable by the DM).
+final dmNotesProvider = StreamProvider.family<DmNotes, String>((ref, key) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null || !ref.watch(isDmProvider)) {
+    return Stream.value(const DmNotes());
+  }
+  return ref.watch(customSpeciesRepositoryProvider).watchNotes(cid, key);
 });

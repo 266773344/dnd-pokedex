@@ -148,7 +148,7 @@ describe('the dex', () => {
 });
 
 describe('cry broadcast', () => {
-  const cry = { speciesKey: '25', legacy: false, nonce: '1', at: serverTimestamp() };
+  const cry = { urls: ['https://x/25.ogg'], pitch: 1, speed: 1, nonce: '1', at: serverTimestamp() };
 
   test('the DM can broadcast and members can listen', async () => {
     await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/live/cry`), cry));
@@ -158,6 +158,42 @@ describe('cry broadcast', () => {
   test('players cannot broadcast, strangers cannot listen', async () => {
     await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/live/cry`), cry));
     await assertFails(getDoc(doc(db('stranger'), `campaigns/${CID}/live/cry`)));
+  });
+});
+
+describe('custom species', () => {
+  const mon = { number: 1, names: { de: 'Flammkatz' }, types: ['fire'] };
+  const path = `campaigns/${CID}/customSpecies/m1`;
+  const list = (uid) => getDocs(collection(db(uid), `campaigns/${CID}/customSpecies`));
+
+  test('only the DM can create and list custom species', async () => {
+    await assertFails(setDoc(doc(db('p1'), path), mon));
+    await assertFails(setDoc(doc(db('dm'), path), { ...mon, types: [] }));
+    await assertSucceeds(setDoc(doc(db('dm'), path), mon));
+    await assertSucceeds(list('dm'));
+    await assertFails(list('p1'));
+  });
+
+  test('players can read one only after it was revealed', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), path), mon));
+    await assertFails(getDoc(doc(db('p1'), path)));
+    await assertSucceeds(
+      setDoc(doc(db('dm'), `campaigns/${CID}/dex/custom-m1`), { level: 1, fields: [] }),
+    );
+    await assertSucceeds(getDoc(doc(db('p1'), path)));
+    await assertFails(getDoc(doc(db('stranger'), path)));
+    await assertFails(updateDoc(doc(db('p1'), path), { number: 2 }));
+  });
+});
+
+describe('DM notes', () => {
+  const path = `campaigns/${CID}/dmPrivate/25`;
+
+  test('only the DM can read and write them', async () => {
+    await assertSucceeds(setDoc(doc(db('dm'), path), { notes: 'Lair boss', hp: '22' }));
+    await assertSucceeds(getDoc(doc(db('dm'), path)));
+    await assertFails(getDoc(doc(db('p1'), path)));
+    await assertFails(setDoc(doc(db('p1'), path), { notes: 'x' }));
   });
 });
 

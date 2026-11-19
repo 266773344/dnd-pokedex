@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/audio/cry_player.dart';
 import '../../core/firebase/firebase_setup.dart';
 import '../models/dex_entry.dart';
 
@@ -52,13 +53,11 @@ class DexRepository {
       _db.collection('campaigns').doc(cid).collection('live').doc('cry');
 
   /// Plays a cry on every player's phone (one overwritten doc, no history).
-  Future<void> broadcastCry(
-    String cid,
-    String speciesKey, {
-    bool legacy = false,
-  }) => _cryDoc(cid).set({
-    'speciesKey': speciesKey,
-    'legacy': legacy,
+  ///
+  /// Only the sound is sent, not which Pokémon it is, so it also works for
+  /// custom species the players can't read yet.
+  Future<void> broadcastCry(String cid, CrySource source) => _cryDoc(cid).set({
+    ...source.toJson(),
     'nonce': DateTime.now().microsecondsSinceEpoch.toString(),
     'at': FieldValue.serverTimestamp(),
   });
@@ -71,20 +70,14 @@ class DexRepository {
 
 /// The DM's latest "you hear a cry …" broadcast.
 class CryBroadcast {
-  const CryBroadcast({
-    required this.speciesKey,
-    required this.nonce,
-    this.legacy = false,
-  });
+  const CryBroadcast({required this.source, required this.nonce});
 
-  final String speciesKey;
+  final CrySource source;
   final String nonce;
-  final bool legacy;
 
   factory CryBroadcast.fromJson(Map<String, dynamic> json) => CryBroadcast(
-    speciesKey: json['speciesKey'] as String,
+    source: CrySource.fromJson(json),
     nonce: json['nonce'] as String,
-    legacy: json['legacy'] as bool? ?? false,
   );
 }
 

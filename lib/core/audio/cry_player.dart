@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 
+import '../../data/models/cry_spec.dart';
 import '../../data/models/species.dart';
 import '../media_cache.dart';
 
@@ -19,10 +20,30 @@ class CrySource {
   final double speed;
 
   /// The species' own cry, or its original Gen 1–5 cry if [legacy].
+  /// Custom species play their generated cry.
   static CrySource? of(Species species, {bool legacy = false}) {
+    if (species.crySpec case final spec?) return fromSpec(spec);
     final url = legacy ? species.legacyCryUrl : species.cryUrl;
     return url == null ? null : CrySource([url]);
   }
+
+  static CrySource fromSpec(CrySpec spec) => CrySource(
+    [for (final b in spec.bases) Species.modernCryUrl(b)],
+    pitch: spec.pitch,
+    speed: spec.speed,
+  );
+
+  factory CrySource.fromJson(Map<String, dynamic> json) => CrySource(
+    [...(json['urls'] as List).cast<String>()],
+    pitch: (json['pitch'] as num?)?.toDouble() ?? 1,
+    speed: (json['speed'] as num?)?.toDouble() ?? 1,
+  );
+
+  Map<String, dynamic> toJson() => {
+    'urls': urls,
+    'pitch': pitch,
+    'speed': speed,
+  };
 
   @override
   bool operator ==(Object other) =>

@@ -405,4 +405,94 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get offlineDone => 'Fertig – alles offline verfügbar.';
+
+  @override
+  String get newCustomSpecies => 'Eigenes Pokémon';
+
+  @override
+  String get editCustomSpecies => 'Pokémon bearbeiten';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String deleteCustomConfirm(String name) {
+    return '„$name“ endgültig löschen? Auch die Freischaltung und deine Notizen dazu werden entfernt.';
+  }
+
+  @override
+  String get imageTooLarge =>
+      'Das Bild ist zu groß. Bitte ein kleineres wählen.';
+
+  @override
+  String get imageHint =>
+      'Tippen, um ein Bild zu wählen. PNG mit transparentem Hintergrund ergibt die schönste Silhouette.';
+
+  @override
+  String get removeImage => 'Bild entfernen';
+
+  @override
+  String get pickAType => 'Bitte mindestens einen Typ wählen.';
+
+  @override
+  String get invalidNumber => 'Keine gültige Zahl';
+
+  @override
+  String get number => 'Nr.';
+
+  @override
+  String get genus => 'Kategorie';
+
+  @override
+  String get genusHint => 'z. B. Flammenkatzen-Pokémon';
+
+  @override
+  String get abilitiesHint => 'Mit Komma trennen';
+
+  @override
+  String get noCry => 'Kein Ruf';
+
+  @override
+  String cryRecipe(String bases, String pitch, String speed) {
+    return 'Aus $bases · Tonhöhe $pitch · Tempo $speed';
+  }
+
+  @override
+  String get rollCry => 'Würfeln';
+
+  @override
+  String get removeCry => 'Ohne Ruf';
+
+  @override
+  String get dmNotes => 'Notizen';
+
+  @override
+  String get dmNotesTitle => 'DM-Notizen (nur für dich)';
+
+  @override
+  String get dmNotesEmpty => 'Tippen, um Notizen und D&D-Werte zu ergänzen.';
+
+  @override
+  String get dndHp => 'TP';
+
+  @override
+  String get dndAc => 'RK';
+
+  @override
+  String get dndCr => 'HG';
+
+  @override
+  String get dndSpeed => 'Bewegung';
+
+  @override
+  String get dndAttacks => 'Angriffe / Aktionen';
+
+  @override
+  String get discardChanges => 'Ungespeicherte Änderungen verwerfen?';
+
+  @override
+  String get keepEditing => 'Weiter bearbeiten';
+
+  @override
+  String get discard => 'Verwerfen';
 }

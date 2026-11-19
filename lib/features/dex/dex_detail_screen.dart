@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +9,7 @@ import '../../data/models/dex_entry.dart';
 import '../../data/models/species.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../admin/dm_notes_card.dart';
 import '../admin/reveal_panel.dart';
 import 'widgets/cry_buttons.dart';
 import 'widgets/species_artwork.dart';
@@ -21,7 +23,7 @@ class DexDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final species = ref.watch(catalogProvider).value?.byKey(speciesKey);
+    final species = ref.watch(dexCatalogProvider).value?.byKey(speciesKey);
     final vis = ref.watch(_visibilityProvider(speciesKey));
     return Scaffold(
       appBar: AppBar(
@@ -48,7 +50,7 @@ class DexDetailView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final catalog = ref.watch(catalogProvider).value;
+    final catalog = ref.watch(dexCatalogProvider).value;
     final vis = ref.watch(_visibilityProvider(speciesKey));
     final species = catalog?.byKey(speciesKey);
     if (catalog == null) {
@@ -115,10 +117,7 @@ class _Header extends StatelessWidget {
               child: SpeciesArtwork(species, silhouette: !showArt),
             ),
           ),
-          Text(
-            '#${species.number.toString().padLeft(4, '0')}',
-            style: text.labelLarge,
-          ),
+          Text(species.displayNumber, style: text.labelLarge),
           Text(species.name(context.lang), style: text.headlineMedium),
           CryButtons(species: species, vis: vis),
           if (vis.shows(RevealField.flavor))
@@ -177,6 +176,17 @@ class _Info extends StatelessWidget {
         children: [
           if (vis.isDm) ...[
             RevealPanel(speciesKey: species.key, entry: vis.entry),
+            const SizedBox(height: 8),
+            DmNotesCard(speciesKey: species.key),
+            if (species.isCustom)
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: () => context.go('/dex/edit/${species.key}'),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: Text(l.editCustomSpecies),
+                ),
+              ),
             const SizedBox(height: 16),
           ],
           _Hideable(

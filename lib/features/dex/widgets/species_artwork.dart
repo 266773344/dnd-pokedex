@@ -32,15 +32,37 @@ class SpeciesArtwork extends ConsumerWidget {
       size: (size ?? 96) * 0.5,
       color: Theme.of(context).colorScheme.outlineVariant,
     );
-    if (!ref.watch(networkImagesEnabledProvider)) {
+    if (species.imageBytes case final bytes?) {
+      // Only PNGs (transparency) make a recognisable silhouette; for other
+      // formats show the placeholder shape instead of a black square.
+      if (silhouette && !_isPng(bytes)) {
+        return SizedBox(
+          width: size,
+          height: size,
+          child: Center(child: placeholder),
+        );
+      }
+      return _wrap(
+        Image.memory(
+          bytes,
+          width: size,
+          height: size,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          errorBuilder: (_, _, _) => Center(child: placeholder),
+        ),
+      );
+    }
+    final url = species.artworkUrl;
+    if (url == null || !ref.watch(networkImagesEnabledProvider)) {
       return SizedBox(
         width: size,
         height: size,
         child: Center(child: placeholder),
       );
     }
-    Widget image = CachedNetworkImage(
-      imageUrl: species.artworkUrl,
+    final image = CachedNetworkImage(
+      imageUrl: url,
       cacheManager: mediaCacheManager,
       width: size,
       height: size,
@@ -50,12 +72,23 @@ class SpeciesArtwork extends ConsumerWidget {
       placeholder: (_, _) => Center(child: placeholder),
       errorWidget: (_, _, _) => Center(child: placeholder),
     );
-    if (silhouette) {
-      image = ColorFiltered(
-        colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
-        child: image,
-      );
-    }
-    return Hero(tag: 'art-${species.key}', child: image);
+    return _wrap(image);
   }
+
+  Widget _wrap(Widget image) => Hero(
+    tag: 'art-${species.key}',
+    child: silhouette
+        ? ColorFiltered(
+            colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
+            child: image,
+          )
+        : image,
+  );
+
+  static bool _isPng(List<int> b) =>
+      b.length > 4 &&
+      b[0] == 0x89 &&
+      b[1] == 0x50 &&
+      b[2] == 0x4E &&
+      b[3] == 0x47;
 }

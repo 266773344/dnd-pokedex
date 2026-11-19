@@ -17,7 +17,7 @@ final mediaCacheManager = CacheManager(
 
 /// Downloads media for [species] in the background (artwork and cries).
 Future<void> prefetchSpecies(Iterable<Species> species) => downloadAll([
-  for (final s in species) ...[s.artworkUrl, ?s.cryUrl, ?s.legacyCryUrl],
+  for (final s in species) ...[?s.artworkUrl, ...s.allCryUrls],
 ]);
 
 /// Downloads [urls] that aren't cached yet, a few at a time. Reports progress

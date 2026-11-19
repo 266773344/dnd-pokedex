@@ -26,9 +26,19 @@ class DexScreen extends ConsumerWidget {
     final expanded = WindowSize.of(context).isExpanded;
 
     final list = _DexList(selectedKey: expanded ? selectedKey : null);
-    if (!expanded) return Scaffold(body: list);
+    final fab = ref.watch(isDmProvider)
+        ? FloatingActionButton.extended(
+            onPressed: () => context.go('/dex/new'),
+            icon: const Icon(Icons.add),
+            label: Text(l.newCustomSpecies),
+          )
+        : null;
+    if (!expanded) return Scaffold(body: list, floatingActionButton: fab);
 
     return Scaffold(
+      floatingActionButton: fab,
+      // Over the list, not the detail pane.
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       body: Row(
         children: [
           Expanded(flex: 5, child: list),
@@ -143,7 +153,13 @@ class _DexList extends ConsumerWidget {
               )
             else
               SliverPadding(
-                padding: const EdgeInsets.all(12),
+                // Room below the last row for the DM's "+" button.
+                padding: EdgeInsets.fromLTRB(
+                  12,
+                  12,
+                  12,
+                  ref.watch(isDmProvider) ? 96 : 12,
+                ),
                 sliver: SliverGrid.builder(
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 180,
@@ -297,7 +313,7 @@ class _SpeciesTile extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '#${species.number.toString().padLeft(4, '0')}',
+                      species.displayNumber,
                       style: text.labelSmall?.copyWith(color: scheme.outline),
                     ),
                     const Spacer(),

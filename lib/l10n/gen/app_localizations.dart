@@ -841,6 +841,174 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Fertig – alles offline verfügbar.'**
   String get offlineDone;
+
+  /// No description provided for @newCustomSpecies.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigenes Pokémon'**
+  String get newCustomSpecies;
+
+  /// No description provided for @editCustomSpecies.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon bearbeiten'**
+  String get editCustomSpecies;
+
+  /// No description provided for @delete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get delete;
+
+  /// No description provided for @deleteCustomConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ endgültig löschen? Auch die Freischaltung und deine Notizen dazu werden entfernt.'**
+  String deleteCustomConfirm(String name);
+
+  /// No description provided for @imageTooLarge.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild ist zu groß. Bitte ein kleineres wählen.'**
+  String get imageTooLarge;
+
+  /// No description provided for @imageHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen, um ein Bild zu wählen. PNG mit transparentem Hintergrund ergibt die schönste Silhouette.'**
+  String get imageHint;
+
+  /// No description provided for @removeImage.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild entfernen'**
+  String get removeImage;
+
+  /// No description provided for @pickAType.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte mindestens einen Typ wählen.'**
+  String get pickAType;
+
+  /// No description provided for @invalidNumber.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine gültige Zahl'**
+  String get invalidNumber;
+
+  /// No description provided for @number.
+  ///
+  /// In de, this message translates to:
+  /// **'Nr.'**
+  String get number;
+
+  /// No description provided for @genus.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie'**
+  String get genus;
+
+  /// No description provided for @genusHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Flammenkatzen-Pokémon'**
+  String get genusHint;
+
+  /// No description provided for @abilitiesHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Komma trennen'**
+  String get abilitiesHint;
+
+  /// No description provided for @noCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Ruf'**
+  String get noCry;
+
+  /// No description provided for @cryRecipe.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus {bases} · Tonhöhe {pitch} · Tempo {speed}'**
+  String cryRecipe(String bases, String pitch, String speed);
+
+  /// No description provided for @rollCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Würfeln'**
+  String get rollCry;
+
+  /// No description provided for @removeCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Ruf'**
+  String get removeCry;
+
+  /// No description provided for @dmNotes.
+  ///
+  /// In de, this message translates to:
+  /// **'Notizen'**
+  String get dmNotes;
+
+  /// No description provided for @dmNotesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'DM-Notizen (nur für dich)'**
+  String get dmNotesTitle;
+
+  /// No description provided for @dmNotesEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen, um Notizen und D&D-Werte zu ergänzen.'**
+  String get dmNotesEmpty;
+
+  /// No description provided for @dndHp.
+  ///
+  /// In de, this message translates to:
+  /// **'TP'**
+  String get dndHp;
+
+  /// No description provided for @dndAc.
+  ///
+  /// In de, this message translates to:
+  /// **'RK'**
+  String get dndAc;
+
+  /// No description provided for @dndCr.
+  ///
+  /// In de, this message translates to:
+  /// **'HG'**
+  String get dndCr;
+
+  /// No description provided for @dndSpeed.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewegung'**
+  String get dndSpeed;
+
+  /// No description provided for @dndAttacks.
+  ///
+  /// In de, this message translates to:
+  /// **'Angriffe / Aktionen'**
+  String get dndAttacks;
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Ungespeicherte Änderungen verwerfen?'**
+  String get discardChanges;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In de, this message translates to:
+  /// **'Weiter bearbeiten'**
+  String get keepEditing;
+
+  /// No description provided for @discard.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwerfen'**
+  String get discard;
 }
 
 class _AppLocalizationsDelegate

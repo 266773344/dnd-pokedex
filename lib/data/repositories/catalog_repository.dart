@@ -22,6 +22,15 @@ class Catalog {
 
   Species? byKey(String key) => _byKey[key];
 
+  /// This catalog with [custom] species appended (after the mainline ones).
+  Catalog withCustom(List<Species> custom) => custom.isEmpty
+      ? this
+      : Catalog(
+          species: [...species.where((s) => !s.isCustom), ...custom],
+          typeChart: typeChart,
+          abilities: abilities,
+        );
+
   String abilityName(String id, String lang) =>
       abilities[id]?.resolve(lang) ?? id;
 

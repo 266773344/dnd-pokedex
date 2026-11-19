@@ -1,3 +1,4 @@
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,6 +35,7 @@ Future<void> pumpApp(
   Map<String, DexEntry> entries = const {},
   bool isMember = true,
   FakeCryPlayer? cryPlayer,
+  FakeFirebaseFirestore? firestore,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -48,6 +50,9 @@ Future<void> pumpApp(
     ProviderScope(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
+        firestoreProvider.overrideWithValue(
+          firestore ?? FakeFirebaseFirestore(),
+        ),
         networkImagesEnabledProvider.overrideWithValue(false),
         catalogProvider.overrideWith((ref) => catalog!),
         authUidProvider.overrideWith(

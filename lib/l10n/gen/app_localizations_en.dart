@@ -404,4 +404,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get offlineDone => 'Done – everything is available offline.';
+
+  @override
+  String get newCustomSpecies => 'Custom Pokémon';
+
+  @override
+  String get editCustomSpecies => 'Edit Pokémon';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String deleteCustomConfirm(String name) {
+    return 'Delete “$name” for good? Its reveal and your notes are removed too.';
+  }
+
+  @override
+  String get imageTooLarge =>
+      'The image is too large. Please pick a smaller one.';
+
+  @override
+  String get imageHint =>
+      'Tap to pick an image. A PNG with a transparent background makes the best silhouette.';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String get pickAType => 'Please pick at least one type.';
+
+  @override
+  String get invalidNumber => 'Not a valid number';
+
+  @override
+  String get number => 'No.';
+
+  @override
+  String get genus => 'Category';
+
+  @override
+  String get genusHint => 'e.g. Flame Cat Pokémon';
+
+  @override
+  String get abilitiesHint => 'Separate with commas';
+
+  @override
+  String get noCry => 'No cry';
+
+  @override
+  String cryRecipe(String bases, String pitch, String speed) {
+    return 'From $bases · pitch $pitch · speed $speed';
+  }
+
+  @override
+  String get rollCry => 'Roll';
+
+  @override
+  String get removeCry => 'No cry';
+
+  @override
+  String get dmNotes => 'Notes';
+
+  @override
+  String get dmNotesTitle => 'DM notes (only for you)';
+
+  @override
+  String get dmNotesEmpty => 'Tap to add notes and D&D stats.';
+
+  @override
+  String get dndHp => 'HP';
+
+  @override
+  String get dndAc => 'AC';
+
+  @override
+  String get dndCr => 'CR';
+
+  @override
+  String get dndSpeed => 'Speed';
+
+  @override
+  String get dndAttacks => 'Attacks / actions';
+
+  @override
+  String get discardChanges => 'Discard unsaved changes?';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discard => 'Discard';
 }

@@ -35,14 +35,12 @@ class _CryButtonsState extends ConsumerState<CryButtons> {
     }
   }
 
-  Future<void> _broadcast() async {
+  Future<void> _broadcast(CrySource source) async {
     final l = AppLocalizations.of(context);
     final cid = ref.read(currentCampaignIdProvider);
     if (cid == null) return;
     try {
-      await ref
-          .read(dexRepositoryProvider)
-          .broadcastCry(cid, widget.species.key, legacy: _legacy);
+      await ref.read(dexRepositoryProvider).broadcastCry(cid, source);
       if (mounted) _snack(l.broadcastSent);
     } catch (e) {
       if (mounted) _snack(l.saveFailed('$e'));
@@ -88,7 +86,7 @@ class _CryButtonsState extends ConsumerState<CryButtons> {
         if (vis.isDm)
           IconButton.outlined(
             tooltip: l.broadcastCry,
-            onPressed: _broadcast,
+            onPressed: source == null ? null : () => _broadcast(source),
             icon: const Icon(Icons.campaign_outlined),
           ),
       ],

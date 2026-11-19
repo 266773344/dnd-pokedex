@@ -1,7 +1,7 @@
 name: pokedex
 description: "Private D&D Pokédex - the DM reveals Pokémon, the party sees them live."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.0
@@ -20,6 +20,7 @@ dependencies:
     sdk: flutter
   flutter_riverpod: ^3.5.0
   go_router: ^18.1.4
+  image_picker: ^1.2.4
   intl: ^0.20.3
   just_audio: ^0.10.6
   material_ui: ^1.1.0

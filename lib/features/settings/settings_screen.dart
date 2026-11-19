@@ -87,7 +87,7 @@ Future<void> _download(
   final catalog = await ref.read(catalogProvider.future);
   final urls = [
     for (final s in catalog.species)
-      if (images) s.artworkUrl else ...[?s.cryUrl, ?s.legacyCryUrl],
+      if (images) ?s.artworkUrl else ...s.allCryUrls,
   ];
   final progress = ValueNotifier<(int, int)>((0, urls.length));
   if (!context.mounted) return;

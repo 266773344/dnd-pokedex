@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/session.dart';
 import '../../data/models/dex_entry.dart';
 import '../../data/models/species.dart';
-import '../../data/repositories/catalog_repository.dart';
 
 /// Status filter. `all` means "everything I can see"; `hidden` is DM-only.
 enum DexStatusFilter { all, seen, caught, hidden }
@@ -85,7 +84,7 @@ final filteredDexProvider = Provider<AsyncValue<List<DexItem>>>((ref) {
   final filter = ref.watch(dexFilterProvider);
   final isDm = ref.watch(isDmProvider);
   final entries = ref.watch(dexEntriesProvider);
-  final catalog = ref.watch(catalogProvider);
+  final catalog = ref.watch(dexCatalogProvider);
   if (catalog.hasError) return AsyncError(catalog.error!, catalog.stackTrace!);
   if (entries.hasError) return AsyncError(entries.error!, entries.stackTrace!);
   final c = catalog.value;

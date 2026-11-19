@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/admin/custom_species_editor.dart';
 import '../features/campaign/campaign_screen.dart';
 import '../features/dex/dex_detail_screen.dart';
 import '../features/dex/dex_screen.dart';
@@ -43,6 +44,16 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/dex',
                 builder: (context, state) => const DexScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'new',
+                    builder: (context, state) => const CustomSpeciesEditor(),
+                  ),
+                  GoRoute(
+                    path: 'edit/:key',
+                    builder: (context, state) => CustomSpeciesEditor(
+                      speciesKey: state.pathParameters['key'],
+                    ),
+                  ),
                   GoRoute(
                     path: ':key',
                     // On wide screens the detail is shown beside the list, so

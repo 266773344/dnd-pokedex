@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models/dex_entry.dart';
 import '../data/repositories/dex_repository.dart';
-import '../data/repositories/catalog_repository.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'audio/cry_player.dart';
 import 'locale.dart';
@@ -56,7 +55,7 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
     if (found.isEmpty) return;
 
     final l = AppLocalizations.of(context);
-    final catalog = ref.read(catalogProvider).value;
+    final catalog = ref.read(dexCatalogProvider).value;
     final names = [
       for (final (key, _) in found)
         catalog?.byKey(key)?.name(context.lang) ?? '???',
@@ -77,7 +76,7 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
   /// Keeps artwork and cries of discovered Pokémon available offline.
   void _prefetch(Map<String, DexEntry>? before, Map<String, DexEntry>? after) {
     if (after == null || !ref.read(mediaPrefetchEnabledProvider)) return;
-    final catalog = ref.read(catalogProvider).value;
+    final catalog = ref.read(dexCatalogProvider).value;
     if (catalog == null) return;
     final added = [
       for (final key in after.keys)
@@ -100,15 +99,9 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
       return;
     }
     final l = AppLocalizations.of(context);
-    final cry = broadcast!;
-    final species = ref.read(catalogProvider).value?.byKey(cry.speciesKey);
-    final source = species == null
-        ? null
-        : CrySource.of(species, legacy: cry.legacy) ?? CrySource.of(species);
+    final source = broadcast!.source;
     if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
-      if (source != null) {
-        ref.read(cryPlayerProvider).play(source).catchError((Object _) {});
-      }
+      ref.read(cryPlayerProvider).play(source).catchError((Object _) {});
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(l.heardCry)));
     } else {
@@ -134,7 +127,7 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
   Widget build(BuildContext context) {
     ref.listen(dexEntriesProvider, _onDexChanged);
     ref.listen(cryBroadcastProvider, _onCryBroadcast);
-    ref.listen(catalogProvider, (prev, next) {
+    ref.listen(dexCatalogProvider, (prev, next) {
       if (!(prev?.hasValue ?? false) && next.hasValue) {
         _prefetch(null, ref.read(dexEntriesProvider).value);
       }

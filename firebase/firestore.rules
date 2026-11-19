@@ -5,6 +5,9 @@ rules_version = '2';
 //   campaigns/{cid}                  { name, dmUid, joinCode, dmRecoveryHash, createdAt }
 //     members/{uid}                  { displayName, joinedAt, joinCode? }
 //     dex/{speciesKey}               { level: 1 seen | 2 caught, fields: [...], updatedAt, firstSeenAt }
+//     customSpecies/{id}             { number, names, types, …, image (base64), cry }
+//     dmPrivate/{speciesKey}         { notes, hp, ac, cr, speed, attacks }  (DM only)
+//     live/cry                       { urls, pitch, speed, nonce, at }      (DM broadcast)
 //
 // The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
 // campaign state; players may only manage their own membership.
@@ -101,7 +104,26 @@ service cloud.firestore {
       match /live/{eventId} {
         allow read: if isMember(cid);
         allow write: if isDm(cid)
-          && request.resource.data.keys().hasOnly(['speciesKey', 'legacy', 'nonce', 'at']);
+          && request.resource.data.keys().hasOnly(['urls', 'pitch', 'speed', 'nonce', 'at'])
+          && request.resource.data.urls is list;
+      }
+
+      // DM-made Pokémon. Players may read one only once it's revealed, i.e.
+      // its dex entry `custom-<id>` exists (so they fetch them one by one).
+      match /customSpecies/{id} {
+        allow get: if isDm(cid) || (isMember(cid)
+          && exists(/databases/$(db)/documents/campaigns/$(cid)/dex/$('custom-' + id)));
+        allow list: if isDm(cid);
+        allow create, update: if isDm(cid)
+          && request.resource.data.types is list
+          && request.resource.data.types.size() in [1, 2]
+          && request.resource.data.number is int;
+        allow delete: if isDm(cid);
+      }
+
+      // The DM's private notes and D&D stats per species.
+      match /dmPrivate/{speciesKey} {
+        allow read, write: if isDm(cid);
       }
 
       match /dex/{speciesKey} {

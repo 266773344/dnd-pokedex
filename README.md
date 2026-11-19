@@ -20,6 +20,10 @@ synced live via Firebase.
 - **Cries** (from PokeAPI, modern + retro for Gen 1–5) are a separately
   unlockable detail. The DM can play a cry on every player's phone ("Ihr hört
   einen Ruf …") without revealing the Pokémon (`campaigns/{cid}/live/cry`).
+- The DM can create **custom Pokémon** (picture, types, size, gender, stats,
+  abilities and a generated cry rolled from real ones) and keeps private
+  **DM notes** with a D&D stat block per species. Players can only read a
+  custom Pokémon once it has been revealed.
 - Artwork and cries are cached on disk; Settings can pre-download all of them
   for offline play.
 - `firebase/firestore.rules` enforces all of this server-side.
@@ -82,8 +86,8 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 | 3. Firebase: auth, create/join campaign, DM recovery, security rules | done |
 | 4. Live reveal sync, staged reveal, admin controls, notifications | done |
 | 4b. Cries (play, retro toggle, unlockable, DM broadcast), offline download | done |
-| 5. Custom species editor, DM notes & D&D stats | next |
-| 6. Player collections, encounter log, split-party visibility | |
+| 5. Custom species editor, DM notes & D&D stats | done |
+| 6. Player collections, encounter log, split-party visibility | next |
 | 7. Classic region map (cities, routes, party markers, fog of war) | |
 | 8. Quests, QR join, polish | |
 

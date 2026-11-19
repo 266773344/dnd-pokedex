@@ -35,8 +35,9 @@ void main() {
   });
 
   group('shouldPlayBroadcast', () {
-    const a = CryBroadcast(speciesKey: '25', nonce: '1');
-    const b = CryBroadcast(speciesKey: '25', nonce: '2');
+    const pika = CrySource(['$_base/latest/25.ogg']);
+    const a = CryBroadcast(source: pika, nonce: '1');
+    const b = CryBroadcast(source: pika, nonce: '2');
 
     test('plays new broadcasts for players', () {
       expect(
