@@ -1,0 +1,52 @@
+{
+  "@@locale": "de",
+  "appTitle": "Pokédex",
+  "navDex": "Pokédex",
+  "navTools": "Werkzeuge",
+  "navSettings": "Einstellungen",
+  "searchHint": "Name oder Nummer suchen",
+  "allTypes": "Alle Typen",
+  "noResults": "Keine Pokémon gefunden",
+  "selectPokemon": "Wähle ein Pokémon aus",
+  "height": "Größe",
+  "weight": "Gewicht",
+  "gender": "Geschlecht",
+  "genderless": "Geschlechtslos",
+  "genderRatio": "{male} % ♂\n{female} % ♀",
+  "@genderRatio": {
+    "placeholders": {
+      "male": {"type": "String"},
+      "female": {"type": "String"}
+    }
+  },
+  "types": "Typen",
+  "abilities": "Fähigkeiten",
+  "hiddenAbility": "versteckt",
+  "baseStats": "Basiswerte",
+  "generation": "Generation {gen}",
+  "@generation": {
+    "placeholders": {"gen": {"type": "int"}}
+  },
+  "legendary": "Legendär",
+  "mythical": "Mysteriös",
+  "noDescription": "Keine Beschreibung vorhanden.",
+  "typeChart": "Typen-Tabelle",
+  "typeChartSubtitle": "Wer ist gegen wen effektiv?",
+  "defenderCalc": "Verteidiger-Rechner",
+  "defenderCalcHint": "Wähle bis zu zwei Typen des Verteidigers",
+  "weakTo": "Schwach gegen",
+  "resists": "Resistent gegen",
+  "immuneTo": "Immun gegen",
+  "none": "Keine",
+  "attackerVsDefender": "Angreifer ↓ / Verteidiger →",
+  "language": "Sprache",
+  "languageSystem": "Systemsprache",
+  "about": "Über",
+  "aboutText": "Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI.",
+  "statHp": "KP",
+  "statAttack": "Angriff",
+  "statDefense": "Verteidigung",
+  "statSpAttack": "Sp.-Angriff",
+  "statSpDefense": "Sp.-Verteidigung",
+  "statSpeed": "Initiative"
+}
