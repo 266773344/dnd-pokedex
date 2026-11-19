@@ -26,11 +26,16 @@ class DexRepository {
   }) {
     final ref = _dex(cid).doc(speciesKey);
     if (level == null) return ref.delete();
+    // Only touch `fields` when creating the entry: rewriting them from the
+    // (possibly stale) [current] snapshot would undo a chip toggled a moment
+    // before the level change.
     return ref.set({
       'level': level.value,
-      'fields': [for (final f in current?.fields ?? const {}) f.name],
       'updatedAt': FieldValue.serverTimestamp(),
-      if (current == null) 'firstSeenAt': FieldValue.serverTimestamp(),
+      if (current == null) ...{
+        'fields': <String>[],
+        'firstSeenAt': FieldValue.serverTimestamp(),
+      },
     }, SetOptions(merge: true));
   }
 
