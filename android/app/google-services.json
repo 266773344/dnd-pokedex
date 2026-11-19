@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "585975001828",
+    "project_id": "dnd-pokedex",
+    "storage_bucket": "dnd-pokedex.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:585975001828:android:1f295a4d63950e76fbb2f1",
+        "android_client_info": {
+          "package_name": "com.dndgroup.pokedex"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB54v6cb7oSmC2VKJxBnCnORwBpfyYxu68"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

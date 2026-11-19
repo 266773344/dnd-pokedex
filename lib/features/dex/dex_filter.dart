@@ -1,41 +1,104 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/species.dart';
 import '../../data/repositories/catalog_repository.dart';
 
+/// Status filter. `all` means "everything I can see"; `hidden` is DM-only.
+enum DexStatusFilter { all, seen, caught, hidden }
+
 class DexFilter {
-  const DexFilter({this.query = '', this.type});
+  const DexFilter({
+    this.query = '',
+    this.type,
+    this.status = DexStatusFilter.all,
+  });
 
   final String query;
   final String? type;
+  final DexStatusFilter status;
+
+  DexFilter copyWith({
+    String? query,
+    String? Function()? type,
+    DexStatusFilter? status,
+  }) => DexFilter(
+    query: query ?? this.query,
+    type: type != null ? type() : this.type,
+    status: status ?? this.status,
+  );
 }
 
 class DexFilterController extends Notifier<DexFilter> {
   @override
   DexFilter build() => const DexFilter();
 
-  void setQuery(String query) =>
-      state = DexFilter(query: query, type: state.type);
+  void setQuery(String query) => state = state.copyWith(query: query);
 
-  void setType(String? type) =>
-      state = DexFilter(query: state.query, type: type);
+  void setType(String? type) => state = state.copyWith(type: () => type);
+
+  void setStatus(DexStatusFilter status) =>
+      state = state.copyWith(status: status);
 }
 
 final dexFilterProvider = NotifierProvider<DexFilterController, DexFilter>(
   DexFilterController.new,
 );
 
-/// Species matching the current filter. Name search covers all languages.
-final filteredSpeciesProvider = Provider<AsyncValue<List<Species>>>((ref) {
+class DexItem {
+  const DexItem(this.species, this.visibility);
+
+  final Species species;
+  final DexVisibility visibility;
+
+  DexEntry? get entry => visibility.entry;
+}
+
+/// Pure filtering logic, separated for testing.
+List<DexItem> filterDex({
+  required List<Species> species,
+  required Map<String, DexEntry> entries,
+  required bool isDm,
+  required DexFilter filter,
+}) {
+  final result = <DexItem>[];
+  for (final s in species) {
+    final vis = DexVisibility(entry: entries[s.key], isDm: isDm);
+    if (!vis.listed) continue;
+    final level = vis.entry?.level;
+    final statusOk = switch (filter.status) {
+      DexStatusFilter.all => true,
+      DexStatusFilter.seen => level == DexLevel.seen,
+      DexStatusFilter.caught => level == DexLevel.caught,
+      DexStatusFilter.hidden => level == null,
+    };
+    if (!statusOk) continue;
+    if (filter.type != null && !s.types.contains(filter.type)) continue;
+    if (!s.matches(filter.query)) continue;
+    result.add(DexItem(s, vis));
+  }
+  return result;
+}
+
+final filteredDexProvider = Provider<AsyncValue<List<DexItem>>>((ref) {
   final filter = ref.watch(dexFilterProvider);
-  return ref
-      .watch(catalogProvider)
-      .whenData(
-        (catalog) => [
-          for (final s in catalog.species)
-            if ((filter.type == null || s.types.contains(filter.type)) &&
-                s.matches(filter.query))
-              s,
-        ],
-      );
+  final isDm = ref.watch(isDmProvider);
+  final entries = ref.watch(dexEntriesProvider);
+  final catalog = ref.watch(catalogProvider);
+  if (catalog.hasError) return AsyncError(catalog.error!, catalog.stackTrace!);
+  if (entries.hasError) return AsyncError(entries.error!, entries.stackTrace!);
+  final c = catalog.value;
+  final e = entries.value;
+  if (c == null || e == null) return const AsyncLoading();
+  return AsyncData(
+    filterDex(species: c.species, entries: e, isDm: isDm, filter: filter),
+  );
+});
+
+/// Counts for the header: (seen only, caught).
+final dexProgressProvider = Provider<(int, int)>((ref) {
+  final entries = ref.watch(dexEntriesProvider).value ?? const {};
+  final caught = entries.values.where((e) => e.level == DexLevel.caught).length;
+  return (entries.length - caught, caught);
 });

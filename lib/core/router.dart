@@ -2,21 +2,40 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/campaign/campaign_screen.dart';
 import '../features/dex/dex_detail_screen.dart';
 import '../features/dex/dex_screen.dart';
+import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/tools/tools_screen.dart';
 import '../features/tools/type_chart_screen.dart';
 import 'responsive/breakpoints.dart';
+import 'session.dart';
+import 'session_watcher.dart';
 import 'shell/adaptive_shell.dart';
 
-final routerProvider = Provider<GoRouter>(
-  (ref) => GoRouter(
+final routerProvider = Provider<GoRouter>((ref) {
+  // Re-run redirects whenever the device joins or leaves a campaign.
+  final campaignId = ValueNotifier(ref.read(currentCampaignIdProvider));
+  ref.listen(currentCampaignIdProvider, (_, id) => campaignId.value = id);
+  ref.onDispose(campaignId.dispose);
+
+  final router = GoRouter(
     initialLocation: '/dex',
+    refreshListenable: campaignId,
+    redirect: (context, state) {
+      final atWelcome = state.matchedLocation == '/welcome';
+      if (campaignId.value == null) return atWelcome ? null : '/welcome';
+      return atWelcome ? '/dex' : null;
+    },
     routes: [
+      GoRoute(
+        path: '/welcome',
+        builder: (context, state) => const WelcomeScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) =>
-            AdaptiveShell(navigationShell: shell),
+            SessionWatcher(child: AdaptiveShell(navigationShell: shell)),
         branches: [
           StatefulShellBranch(
             routes: [
@@ -65,11 +84,19 @@ final routerProvider = Provider<GoRouter>(
               GoRoute(
                 path: '/settings',
                 builder: (context, state) => const SettingsScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'campaign',
+                    builder: (context, state) => const CampaignScreen(),
+                  ),
+                ],
               ),
             ],
           ),
         ],
       ),
     ],
-  ),
-);
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

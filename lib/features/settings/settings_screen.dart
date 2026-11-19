@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../../core/locale.dart';
+import '../../core/session.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -21,6 +24,14 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(l.navSettings)),
       body: ListView(
         children: [
+          ListTile(
+            leading: const Icon(Icons.groups_outlined),
+            title: Text(l.campaign),
+            subtitle: Text(ref.watch(campaignProvider).value?.name ?? ''),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/campaign'),
+          ),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.translate),
             title: Text(l.language),

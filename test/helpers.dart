@@ -1,0 +1,62 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pokedex/app.dart';
+import 'package:pokedex/core/firebase/firebase_setup.dart';
+import 'package:pokedex/core/locale.dart';
+import 'package:pokedex/core/session.dart';
+import 'package:pokedex/data/models/campaign.dart';
+import 'package:pokedex/data/models/dex_entry.dart';
+import 'package:pokedex/data/repositories/catalog_repository.dart';
+import 'package:pokedex/features/dex/widgets/species_artwork.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Catalog? _catalog;
+
+Future<Catalog> loadCatalog() async =>
+    _catalog ??= await Catalog.load(rootBundle);
+
+const testCampaign = Campaign(
+  id: 'c1',
+  name: 'Kanto',
+  dmUid: 'dm',
+  joinCode: 'ABC234',
+);
+
+/// Pumps the whole app without Firebase: the session providers are faked.
+Future<void> pumpApp(
+  WidgetTester tester, {
+  Size size = const Size(360, 780),
+  bool isDm = true,
+  bool inCampaign = true,
+  Map<String, DexEntry> entries = const {},
+  bool isMember = true,
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  SharedPreferences.setMockInitialValues({
+    'locale': 'de',
+    if (inCampaign) 'campaignId': testCampaign.id,
+  });
+  final prefs = await SharedPreferences.getInstance();
+  final catalog = await tester.runAsync(loadCatalog);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        networkImagesEnabledProvider.overrideWithValue(false),
+        catalogProvider.overrideWith((ref) => catalog!),
+        authUidProvider.overrideWith(
+          (ref) => Stream.value(isDm ? 'dm' : 'player'),
+        ),
+        campaignProvider.overrideWith((ref) => Stream.value(testCampaign)),
+        membersProvider.overrideWith((ref) => Stream.value(const [])),
+        membershipProvider.overrideWith((ref) => Stream.value(isMember)),
+        dexEntriesProvider.overrideWith((ref) => Stream.value(entries)),
+      ],
+      child: const PokedexApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}

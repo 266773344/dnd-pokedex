@@ -1,11 +1,23 @@
 # D&D Pokédex
 
 Private Flutter Android app for our D&D group. The DM reveals Pokémon during
-the campaign; every player's phone shows only what the party has discovered.
+the campaign; every player's phone shows only what the party has discovered,
+synced live via Firebase.
 
 - Android 7+ (minSdk 24, targetSdk 36), phone / tablet adaptive layouts
 - German first, English fallback (switch in *Einstellungen*)
 - Bundled catalog of all 1025 mainline species (PokeAPI data)
+
+## How it works
+
+- Everyone signs in anonymously. Whoever creates a campaign is its **DM** and
+  gets a 6-character **join code** for the players and a private **recovery
+  code** to reclaim the DM role on a new phone / after reinstalling.
+- The DM opens any Pokémon and sets it to *Verborgen*, *Gesichtet* (silhouette,
+  name, types) or *Gefangen* (everything). For "seen" Pokémon, single details
+  (image, description, size, …) can be unlocked.
+- Players get a snackbar / notification when something new is revealed.
+- `firebase/firestore.rules` enforces all of this server-side.
 
 ## Develop
 
@@ -13,6 +25,32 @@ the campaign; every player's phone shows only what the party has discovered.
 flutter pub get
 flutter test
 flutter run
+```
+
+### Against the local Firebase emulators
+
+```sh
+firebase emulators:start --only auth,firestore --project dnd-pokedex
+flutter run --dart-define=USE_EMULATOR=true
+```
+
+`firebase/tests/e2e.js` plays "the other phone" against the running emulators
+(`node e2e.js seed`, `node e2e.js reveal 25 1`, `node e2e.js dump`).
+
+### Security-rules tests
+
+```sh
+cd firebase/tests && npm install && cd ../..
+firebase emulators:exec --only firestore --project demo-pokedex "npm --prefix firebase/tests test"
+```
+
+The emulator needs Java; Android Studio's bundled JBR works
+(`JAVA_HOME=C:\Program Files\Android\Android Studio\jbr`).
+
+### Deploying rules
+
+```sh
+firebase deploy --only firestore --project dnd-pokedex
 ```
 
 ### Refresh the Pokémon catalog
@@ -23,11 +61,12 @@ dart run tool/fetch_pokeapi.dart   # writes assets/data/*.json
 
 Responses are cached in `.dart_tool/pokeapi_cache`.
 
-### Windows note
+### Build notes
 
-`android/gradle.properties` sets `kotlin.incremental=false` because the project
-and the pub cache live on different drives, which breaks Kotlin's incremental
-caches.
+- `android/gradle.properties` sets `kotlin.incremental=false`: project and pub
+  cache live on different drives, which breaks Kotlin's incremental caches.
+- `compileSdk = 37` is required by `flutter_local_notifications`; the app still
+  targets API 36 and runs on API 24+.
 
 ## Status
 
@@ -35,12 +74,12 @@ caches.
 |---|---|
 | 1. Scaffold, l10n, responsive shell | done |
 | 2. Catalog + Pokédex UI, type chart | done |
-| 3. Firebase: auth, create/join campaign, security rules | next |
-| 4. Live reveal sync, staged reveal, admin screens, notifications | |
-| 5. Custom species editor, DM notes & D&D stats | |
+| 3. Firebase: auth, create/join campaign, DM recovery, security rules | done |
+| 4. Live reveal sync, staged reveal, admin controls, notifications | done |
+| 5. Custom species editor, DM notes & D&D stats | next |
 | 6. Player collections, encounter log | |
 | 7. Map (upload, pins, fog of war) | |
-| 8. Quests, polish, release signing | |
+| 8. Quests, QR join, polish, release signing | |
 
 ## Legal
 

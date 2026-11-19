@@ -3,9 +3,12 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/locale.dart';
+import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/species.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../admin/reveal_panel.dart';
 import 'widgets/species_artwork.dart';
 import 'widgets/type_chip.dart';
 
@@ -18,12 +21,22 @@ class DexDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final species = ref.watch(catalogProvider).value?.byKey(speciesKey);
+    final vis = ref.watch(_visibilityProvider(speciesKey));
     return Scaffold(
-      appBar: AppBar(title: Text(species?.name(context.lang) ?? '')),
+      appBar: AppBar(
+        title: Text(vis.listed ? species?.name(context.lang) ?? '' : '???'),
+      ),
       body: DexDetailView(speciesKey: speciesKey),
     );
   }
 }
+
+final _visibilityProvider = Provider.family<DexVisibility, String>(
+  (ref, key) => DexVisibility(
+    entry: ref.watch(dexEntriesProvider).value?[key],
+    isDm: ref.watch(isDmProvider),
+  ),
+);
 
 /// The detail content, also embedded in the tablet list-detail layout.
 class DexDetailView extends ConsumerWidget {
@@ -33,20 +46,29 @@ class DexDetailView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
     final catalog = ref.watch(catalogProvider).value;
+    final vis = ref.watch(_visibilityProvider(speciesKey));
     final species = catalog?.byKey(speciesKey);
     if (catalog == null) {
       return const Center(child: CircularProgressIndicator());
     }
-    if (species == null) {
-      return Center(child: Text(AppLocalizations.of(context).noResults));
+    if (species == null) return Center(child: Text(l.noResults));
+    if (!vis.listed) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Text(l.notDiscoveredYet, textAlign: TextAlign.center),
+        ),
+      );
     }
+
     return LayoutBuilder(
       builder: (context, constraints) {
         // Side-by-side artwork and facts when there's room (e.g. landscape).
         final wide = constraints.maxWidth >= 640;
-        final art = _Header(species: species);
-        final info = _Info(species: species, catalog: catalog);
+        final art = _Header(species: species, vis: vis);
+        final info = _Info(species: species, catalog: catalog, vis: vis);
         if (wide) {
           return Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,15 +85,17 @@ class DexDetailView extends ConsumerWidget {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.species});
+  const _Header({required this.species, required this.vis});
 
   final Species species;
+  final DexVisibility vis;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final tint = typeColor(species.types.first);
     final l = AppLocalizations.of(context);
+    final showArt = vis.shows(RevealField.artwork);
     return Container(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -85,15 +109,19 @@ class _Header extends StatelessWidget {
         children: [
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 280),
-            child: AspectRatio(aspectRatio: 1, child: SpeciesArtwork(species)),
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: SpeciesArtwork(species, silhouette: !showArt),
+            ),
           ),
           Text(
             '#${species.number.toString().padLeft(4, '0')}',
             style: text.labelLarge,
           ),
           Text(species.name(context.lang), style: text.headlineMedium),
-          if (species.genus.resolve(context.lang) case final genus?)
-            Text(genus, style: text.bodyMedium),
+          if (vis.shows(RevealField.flavor))
+            if (species.genus.resolve(context.lang) case final genus?)
+              Text(genus, style: text.bodyMedium),
           const SizedBox(height: 8),
           Wrap(
             spacing: 6,
@@ -101,8 +129,10 @@ class _Header extends StatelessWidget {
             alignment: WrapAlignment.center,
             children: [
               for (final t in species.types) TypeChip(t),
-              if (species.legendary) Chip(label: Text(l.legendary)),
-              if (species.mythical) Chip(label: Text(l.mythical)),
+              if (vis.shows(RevealField.flavor) && species.legendary)
+                Chip(label: Text(l.legendary)),
+              if (vis.shows(RevealField.flavor) && species.mythical)
+                Chip(label: Text(l.mythical)),
             ],
           ),
         ],
@@ -112,10 +142,15 @@ class _Header extends StatelessWidget {
 }
 
 class _Info extends StatelessWidget {
-  const _Info({required this.species, required this.catalog});
+  const _Info({
+    required this.species,
+    required this.catalog,
+    required this.vis,
+  });
 
   final Species species;
   final Catalog catalog;
+  final DexVisibility vis;
 
   @override
   Widget build(BuildContext context) {
@@ -123,23 +158,34 @@ class _Info extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final lang = context.lang;
     final num = NumberFormat.decimalPattern(lang)..maximumFractionDigits = 1;
-    final pct = NumberFormat.decimalPattern(lang)..maximumFractionDigits = 1;
 
     final gender = species.genderless
         ? l.genderless
         : l.genderRatio(
-            pct.format((1 - species.femaleRatio) * 100),
-            pct.format(species.femaleRatio * 100),
+            num.format((1 - species.femaleRatio) * 100),
+            num.format(species.femaleRatio * 100),
           );
+
+    String gated(RevealField f, String value) => vis.shows(f) ? value : '???';
 
     return Padding(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            species.flavor.resolve(lang) ?? l.noDescription,
-            style: text.bodyLarge,
+          if (vis.isDm) ...[
+            RevealPanel(speciesKey: species.key, entry: vis.entry),
+            const SizedBox(height: 16),
+          ],
+          _Hideable(
+            field: RevealField.flavor,
+            vis: vis,
+            child: Text(
+              vis.shows(RevealField.flavor)
+                  ? species.flavor.resolve(lang) ?? l.noDescription
+                  : l.unknownEntry,
+              style: text.bodyLarge,
+            ),
           ),
           const SizedBox(height: 16),
           Card.outlined(
@@ -147,39 +193,73 @@ class _Info extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 12),
               child: Row(
                 children: [
-                  _Fact(l.height, '${num.format(species.heightM)} m'),
-                  _Fact(l.weight, '${num.format(species.weightKg)} kg'),
-                  _Fact(l.gender, gender),
+                  _Fact(
+                    l.height,
+                    gated(RevealField.size, '${num.format(species.heightM)} m'),
+                    hiddenForPlayers:
+                        vis.isDm && !vis.playersSee(RevealField.size),
+                  ),
+                  _Fact(
+                    l.weight,
+                    gated(
+                      RevealField.size,
+                      '${num.format(species.weightKg)} kg',
+                    ),
+                    hiddenForPlayers:
+                        vis.isDm && !vis.playersSee(RevealField.size),
+                  ),
+                  _Fact(
+                    l.gender,
+                    gated(RevealField.gender, gender),
+                    hiddenForPlayers:
+                        vis.isDm && !vis.playersSee(RevealField.gender),
+                  ),
                 ],
               ),
             ),
           ),
-          if (species.abilities.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(l.abilities, style: text.titleMedium),
-            const SizedBox(height: 8),
-            Wrap(
-              spacing: 6,
-              runSpacing: 6,
-              children: [
-                for (final a in species.abilities)
-                  Chip(
-                    label: Text(
-                      a.hidden
-                          ? '${catalog.abilityName(a.id, lang)} '
-                                '(${l.hiddenAbility})'
-                          : catalog.abilityName(a.id, lang),
-                    ),
+          if (species.abilities.isNotEmpty && vis.shows(RevealField.abilities))
+            _Hideable(
+              field: RevealField.abilities,
+              vis: vis,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 16),
+                  Text(l.abilities, style: text.titleMedium),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final a in species.abilities)
+                        Chip(
+                          label: Text(
+                            a.hidden
+                                ? '${catalog.abilityName(a.id, lang)} '
+                                      '(${l.hiddenAbility})'
+                                : catalog.abilityName(a.id, lang),
+                          ),
+                        ),
+                    ],
                   ),
-              ],
+                ],
+              ),
             ),
-          ],
-          if (species.stats.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(l.baseStats, style: text.titleMedium),
-            const SizedBox(height: 8),
-            _StatBars(stats: species.stats),
-          ],
+          if (species.stats.isNotEmpty && vis.shows(RevealField.stats))
+            _Hideable(
+              field: RevealField.stats,
+              vis: vis,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 16),
+                  Text(l.baseStats, style: text.titleMedium),
+                  const SizedBox(height: 8),
+                  _StatBars(stats: species.stats),
+                ],
+              ),
+            ),
           if (species.generation != null) ...[
             const SizedBox(height: 16),
             Text(
@@ -194,22 +274,76 @@ class _Info extends StatelessWidget {
   }
 }
 
+/// For the DM: marks content that players can't see yet.
+class _Hideable extends StatelessWidget {
+  const _Hideable({
+    required this.field,
+    required this.vis,
+    required this.child,
+  });
+
+  final RevealField field;
+  final DexVisibility vis;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!vis.isDm || vis.playersSee(field)) return child;
+    return Stack(
+      children: [
+        Opacity(opacity: 0.6, child: child),
+        Positioned(
+          right: 0,
+          top: 0,
+          child: Tooltip(
+            message: AppLocalizations.of(context).hiddenFromPlayers,
+            child: Icon(
+              Icons.visibility_off_outlined,
+              size: 18,
+              color: Theme.of(context).colorScheme.outline,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Fact extends StatelessWidget {
-  const _Fact(this.label, this.value);
+  const _Fact(this.label, this.value, {this.hiddenForPlayers = false});
 
   final String label;
   final String value;
+  final bool hiddenForPlayers;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     return Expanded(
-      child: Column(
-        children: [
-          Text(label, style: text.labelMedium),
-          const SizedBox(height: 4),
-          Text(value, style: text.titleSmall, textAlign: TextAlign.center),
-        ],
+      child: Opacity(
+        opacity: hiddenForPlayers ? 0.6 : 1,
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: Text(
+                    label,
+                    style: text.labelMedium,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                if (hiddenForPlayers) ...[
+                  const SizedBox(width: 4),
+                  const Icon(Icons.visibility_off_outlined, size: 14),
+                ],
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(value, style: text.titleSmall, textAlign: TextAlign.center),
+          ],
+        ),
       ),
     );
   }

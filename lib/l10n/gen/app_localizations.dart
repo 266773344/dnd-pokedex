@@ -337,6 +337,414 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Initiative'**
   String get statSpeed;
+
+  /// No description provided for @dmBadge.
+  ///
+  /// In de, this message translates to:
+  /// **'DM'**
+  String get dmBadge;
+
+  /// No description provided for @dexProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'{discovered} entdeckt · {caught} gefangen'**
+  String dexProgress(int discovered, int caught);
+
+  /// No description provided for @statusFilter.
+  ///
+  /// In de, this message translates to:
+  /// **'Status filtern'**
+  String get statusFilter;
+
+  /// No description provided for @statusAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get statusAll;
+
+  /// No description provided for @statusSeen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesichtet'**
+  String get statusSeen;
+
+  /// No description provided for @statusCaught.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefangen'**
+  String get statusCaught;
+
+  /// No description provided for @statusHidden.
+  ///
+  /// In de, this message translates to:
+  /// **'Verborgen'**
+  String get statusHidden;
+
+  /// No description provided for @nothingDiscovered.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Pokémon entdeckt.\nEuer DM schaltet sie im Laufe des Abenteuers frei.'**
+  String get nothingDiscovered;
+
+  /// No description provided for @notDiscoveredYet.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Pokémon habt ihr noch nicht entdeckt.'**
+  String get notDiscoveredYet;
+
+  /// No description provided for @unknownEntry.
+  ///
+  /// In de, this message translates to:
+  /// **'Über dieses Pokémon ist noch wenig bekannt …'**
+  String get unknownEntry;
+
+  /// No description provided for @hiddenFromPlayers.
+  ///
+  /// In de, this message translates to:
+  /// **'Für Spieler noch verborgen'**
+  String get hiddenFromPlayers;
+
+  /// No description provided for @revealTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die Gruppe freischalten'**
+  String get revealTitle;
+
+  /// No description provided for @revealFieldsHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Zusätzlich freigeschaltete Details:'**
+  String get revealFieldsHint;
+
+  /// No description provided for @fieldArtwork.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild'**
+  String get fieldArtwork;
+
+  /// No description provided for @fieldFlavor.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibung'**
+  String get fieldFlavor;
+
+  /// No description provided for @fieldSize.
+  ///
+  /// In de, this message translates to:
+  /// **'Größe & Gewicht'**
+  String get fieldSize;
+
+  /// No description provided for @fieldGender.
+  ///
+  /// In de, this message translates to:
+  /// **'Geschlecht'**
+  String get fieldGender;
+
+  /// No description provided for @fieldAbilities.
+  ///
+  /// In de, this message translates to:
+  /// **'Fähigkeiten'**
+  String get fieldAbilities;
+
+  /// No description provided for @fieldStats.
+  ///
+  /// In de, this message translates to:
+  /// **'Basiswerte'**
+  String get fieldStats;
+
+  /// No description provided for @saveFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern fehlgeschlagen: {error}'**
+  String saveFailed(String error);
+
+  /// No description provided for @welcomeTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Willkommen, Abenteurer!'**
+  String get welcomeTitle;
+
+  /// No description provided for @welcomeText.
+  ///
+  /// In de, this message translates to:
+  /// **'Tritt der Kampagne deiner Gruppe bei oder starte als DM eine neue.'**
+  String get welcomeText;
+
+  /// No description provided for @modeJoin.
+  ///
+  /// In de, this message translates to:
+  /// **'Beitreten'**
+  String get modeJoin;
+
+  /// No description provided for @modeCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Kampagne'**
+  String get modeCreate;
+
+  /// No description provided for @yourCharacterName.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Name / Charaktername'**
+  String get yourCharacterName;
+
+  /// No description provided for @yourDmName.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Name'**
+  String get yourDmName;
+
+  /// No description provided for @yourName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name'**
+  String get yourName;
+
+  /// No description provided for @campaignName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name der Kampagne'**
+  String get campaignName;
+
+  /// No description provided for @joinCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Beitrittscode'**
+  String get joinCode;
+
+  /// No description provided for @joinCodeHelp.
+  ///
+  /// In de, this message translates to:
+  /// **'Bekommst du von deinem DM'**
+  String get joinCodeHelp;
+
+  /// No description provided for @recoveryCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellungscode'**
+  String get recoveryCode;
+
+  /// No description provided for @recoveryCodeHelp.
+  ///
+  /// In de, this message translates to:
+  /// **'Den hast du beim Erstellen der Kampagne erhalten'**
+  String get recoveryCodeHelp;
+
+  /// No description provided for @required.
+  ///
+  /// In de, this message translates to:
+  /// **'Pflichtfeld'**
+  String get required;
+
+  /// No description provided for @joinAction.
+  ///
+  /// In de, this message translates to:
+  /// **'Beitreten'**
+  String get joinAction;
+
+  /// No description provided for @createAction.
+  ///
+  /// In de, this message translates to:
+  /// **'Kampagne erstellen'**
+  String get createAction;
+
+  /// No description provided for @recoverAction.
+  ///
+  /// In de, this message translates to:
+  /// **'DM-Zugang wiederherstellen'**
+  String get recoverAction;
+
+  /// No description provided for @recoverLink.
+  ///
+  /// In de, this message translates to:
+  /// **'Ich bin DM und habe einen Wiederherstellungscode'**
+  String get recoverLink;
+
+  /// No description provided for @backToCreate.
+  ///
+  /// In de, this message translates to:
+  /// **'Zurück'**
+  String get backToCreate;
+
+  /// No description provided for @errorJoinCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Diesen Beitrittscode gibt es nicht (mehr).'**
+  String get errorJoinCode;
+
+  /// No description provided for @errorRecoveryCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Wiederherstellungscode ist ungültig.'**
+  String get errorRecoveryCode;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Verbindung. Bitte prüfe dein Internet.'**
+  String get errorOffline;
+
+  /// No description provided for @errorGeneric.
+  ///
+  /// In de, this message translates to:
+  /// **'Etwas ist schiefgelaufen: {error}'**
+  String errorGeneric(String error);
+
+  /// No description provided for @recoveryDialogTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellungscode'**
+  String get recoveryDialogTitle;
+
+  /// No description provided for @recoveryDialogText.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichere diesen Code an einem sicheren Ort und teile ihn mit niemandem. Damit bekommst du deine DM-Rechte zurück, falls du die App neu installierst oder das Handy wechselst.'**
+  String get recoveryDialogText;
+
+  /// No description provided for @recoveryDialogDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespeichert'**
+  String get recoveryDialogDone;
+
+  /// No description provided for @copy.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopieren'**
+  String get copy;
+
+  /// No description provided for @copied.
+  ///
+  /// In de, this message translates to:
+  /// **'Kopiert'**
+  String get copied;
+
+  /// No description provided for @campaign.
+  ///
+  /// In de, this message translates to:
+  /// **'Kampagne'**
+  String get campaign;
+
+  /// No description provided for @youAreDm.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist DM dieser Kampagne'**
+  String get youAreDm;
+
+  /// No description provided for @youArePlayer.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist Spieler in dieser Kampagne'**
+  String get youArePlayer;
+
+  /// No description provided for @rename.
+  ///
+  /// In de, this message translates to:
+  /// **'Umbenennen'**
+  String get rename;
+
+  /// No description provided for @partyMembers.
+  ///
+  /// In de, this message translates to:
+  /// **'Gruppe ({count})'**
+  String partyMembers(int count);
+
+  /// No description provided for @you.
+  ///
+  /// In de, this message translates to:
+  /// **'Du'**
+  String get you;
+
+  /// No description provided for @removeMember.
+  ///
+  /// In de, this message translates to:
+  /// **'Aus der Kampagne entfernen'**
+  String get removeMember;
+
+  /// No description provided for @removeMemberConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'{name} aus der Kampagne entfernen? Erstelle danach am besten einen neuen Beitrittscode.'**
+  String removeMemberConfirm(String name);
+
+  /// No description provided for @newJoinCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Beitrittscode'**
+  String get newJoinCode;
+
+  /// No description provided for @newJoinCodeConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Einen neuen Beitrittscode erstellen? Der alte funktioniert dann nicht mehr; bestehende Mitglieder bleiben dabei.'**
+  String get newJoinCodeConfirm;
+
+  /// No description provided for @recoveryCodeInfo.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippen, um einen neuen Code zu erstellen (der alte wird ungültig)'**
+  String get recoveryCodeInfo;
+
+  /// No description provided for @newRecoveryCodeConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuen Wiederherstellungscode erstellen? Der alte wird sofort ungültig.'**
+  String get newRecoveryCodeConfirm;
+
+  /// No description provided for @leaveCampaign.
+  ///
+  /// In de, this message translates to:
+  /// **'Kampagne auf diesem Gerät verlassen'**
+  String get leaveCampaign;
+
+  /// No description provided for @leaveCampaignDmWarning.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit deinem Wiederherstellungscode kannst du jederzeit zurück.'**
+  String get leaveCampaignDmWarning;
+
+  /// No description provided for @leaveCampaignConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Kampagne wirklich verlassen?'**
+  String get leaveCampaignConfirm;
+
+  /// No description provided for @cancel.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern'**
+  String get save;
+
+  /// No description provided for @confirm.
+  ///
+  /// In de, this message translates to:
+  /// **'OK'**
+  String get confirm;
+
+  /// No description provided for @removedFromCampaign.
+  ///
+  /// In de, this message translates to:
+  /// **'Du bist nicht mehr Teil dieser Kampagne.'**
+  String get removedFromCampaign;
+
+  /// No description provided for @notifySeenTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Pokémon gesichtet!'**
+  String get notifySeenTitle;
+
+  /// No description provided for @notifyCaughtTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon gefangen!'**
+  String get notifyCaughtTitle;
 }
 
 class _AppLocalizationsDelegate

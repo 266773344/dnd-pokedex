@@ -133,4 +133,225 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statSpeed => 'Speed';
+
+  @override
+  String get dmBadge => 'DM';
+
+  @override
+  String dexProgress(int discovered, int caught) {
+    return '$discovered discovered · $caught caught';
+  }
+
+  @override
+  String get statusFilter => 'Filter by status';
+
+  @override
+  String get statusAll => 'All';
+
+  @override
+  String get statusSeen => 'Seen';
+
+  @override
+  String get statusCaught => 'Caught';
+
+  @override
+  String get statusHidden => 'Hidden';
+
+  @override
+  String get nothingDiscovered =>
+      'No Pokémon discovered yet.\nYour DM will unlock them during your adventure.';
+
+  @override
+  String get notDiscoveredYet => 'You haven\'t discovered this Pokémon yet.';
+
+  @override
+  String get unknownEntry => 'Little is known about this Pokémon so far …';
+
+  @override
+  String get hiddenFromPlayers => 'Still hidden from players';
+
+  @override
+  String get revealTitle => 'Reveal to the party';
+
+  @override
+  String get revealFieldsHint => 'Additionally unlocked details:';
+
+  @override
+  String get fieldArtwork => 'Image';
+
+  @override
+  String get fieldFlavor => 'Description';
+
+  @override
+  String get fieldSize => 'Height & weight';
+
+  @override
+  String get fieldGender => 'Gender';
+
+  @override
+  String get fieldAbilities => 'Abilities';
+
+  @override
+  String get fieldStats => 'Base stats';
+
+  @override
+  String saveFailed(String error) {
+    return 'Saving failed: $error';
+  }
+
+  @override
+  String get welcomeTitle => 'Welcome, adventurer!';
+
+  @override
+  String get welcomeText =>
+      'Join your group\'s campaign or start a new one as DM.';
+
+  @override
+  String get modeJoin => 'Join';
+
+  @override
+  String get modeCreate => 'New campaign';
+
+  @override
+  String get yourCharacterName => 'Your name / character name';
+
+  @override
+  String get yourDmName => 'Your name';
+
+  @override
+  String get yourName => 'Name';
+
+  @override
+  String get campaignName => 'Campaign name';
+
+  @override
+  String get joinCode => 'Join code';
+
+  @override
+  String get joinCodeHelp => 'Ask your DM for it';
+
+  @override
+  String get recoveryCode => 'Recovery code';
+
+  @override
+  String get recoveryCodeHelp => 'You received it when creating the campaign';
+
+  @override
+  String get required => 'Required';
+
+  @override
+  String get joinAction => 'Join';
+
+  @override
+  String get createAction => 'Create campaign';
+
+  @override
+  String get recoverAction => 'Recover DM access';
+
+  @override
+  String get recoverLink => 'I\'m the DM and have a recovery code';
+
+  @override
+  String get backToCreate => 'Back';
+
+  @override
+  String get errorJoinCode => 'This join code doesn\'t exist (anymore).';
+
+  @override
+  String get errorRecoveryCode => 'The recovery code is invalid.';
+
+  @override
+  String get errorOffline => 'No connection. Please check your internet.';
+
+  @override
+  String errorGeneric(String error) {
+    return 'Something went wrong: $error';
+  }
+
+  @override
+  String get recoveryDialogTitle => 'Recovery code';
+
+  @override
+  String get recoveryDialogText =>
+      'Store this code somewhere safe and don\'t share it. It gives you your DM rights back if you reinstall the app or switch phones.';
+
+  @override
+  String get recoveryDialogDone => 'Saved it';
+
+  @override
+  String get copy => 'Copy';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String get campaign => 'Campaign';
+
+  @override
+  String get youAreDm => 'You are the DM of this campaign';
+
+  @override
+  String get youArePlayer => 'You are a player in this campaign';
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String partyMembers(int count) {
+    return 'Party ($count)';
+  }
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get removeMember => 'Remove from campaign';
+
+  @override
+  String removeMemberConfirm(String name) {
+    return 'Remove $name from the campaign? You may want to create a new join code afterwards.';
+  }
+
+  @override
+  String get newJoinCode => 'New join code';
+
+  @override
+  String get newJoinCodeConfirm =>
+      'Create a new join code? The old one stops working; existing members stay.';
+
+  @override
+  String get recoveryCodeInfo =>
+      'Tap to create a new code (the old one becomes invalid)';
+
+  @override
+  String get newRecoveryCodeConfirm =>
+      'Create a new recovery code? The old one stops working immediately.';
+
+  @override
+  String get leaveCampaign => 'Leave campaign on this device';
+
+  @override
+  String get leaveCampaignDmWarning =>
+      'You can come back any time with your recovery code.';
+
+  @override
+  String get leaveCampaignConfirm => 'Really leave the campaign?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get confirm => 'OK';
+
+  @override
+  String get removedFromCampaign => 'You are no longer part of this campaign.';
+
+  @override
+  String get notifySeenTitle => 'New Pokémon spotted!';
+
+  @override
+  String get notifyCaughtTitle => 'Pokémon caught!';
 }

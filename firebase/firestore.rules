@@ -1,0 +1,109 @@
+rules_version = '2';
+
+// Data model
+//   joinCodes/{code}                 { campaignId }
+//   campaigns/{cid}                  { name, dmUid, joinCode, dmRecoveryHash, createdAt }
+//     members/{uid}                  { displayName, joinedAt, joinCode? }
+//     dex/{speciesKey}               { level: 1 seen | 2 caught, fields: [...], updatedAt, firstSeenAt }
+//
+// The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
+// campaign state; players may only manage their own membership.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function campaignPath(cid) {
+      return /databases/$(db)/documents/campaigns/$(cid);
+    }
+
+    function isDm(cid) {
+      return signedIn() && get(campaignPath(cid)).data.dmUid == request.auth.uid;
+    }
+
+    function isMember(cid) {
+      return signedIn() &&
+        exists(/databases/$(db)/documents/campaigns/$(cid)/members/$(request.auth.uid));
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function validName(s, max) {
+      return s is string && s.size() > 0 && s.size() <= max;
+    }
+
+    // Join codes resolve to a campaign. Only `get` is allowed so codes can't
+    // be enumerated.
+    match /joinCodes/{code} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['campaignId'])
+        && getAfter(campaignPath(request.resource.data.campaignId)).data.dmUid == request.auth.uid
+        && getAfter(campaignPath(request.resource.data.campaignId)).data.joinCode == code;
+      allow delete: if isDm(resource.data.campaignId);
+    }
+
+    match /campaigns/{cid} {
+      allow get: if isMember(cid) || isDm(cid);
+
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['name', 'dmUid', 'joinCode', 'dmRecoveryHash', 'createdAt'])
+        && request.resource.data.dmUid == request.auth.uid
+        && validName(request.resource.data.name, 60)
+        && request.resource.data.joinCode is string
+        && request.resource.data.dmRecoveryHash is string;
+
+      // Regular DM edits.
+      allow update: if isDm(cid)
+        && validName(request.resource.data.name, 60)
+        && request.resource.data.dmUid == resource.data.dmUid;
+
+      // DM recovery (e.g. after reinstalling the app): whoever presents the
+      // secret whose SHA-256 matches `dmRecoveryHash` becomes the DM and must
+      // rotate the hash in the same write, so the revealed proof is useless
+      // afterwards.
+      allow update: if signedIn()
+        && changedKeys().hasOnly(['dmUid', 'dmRecoveryHash', 'recoveryProof'])
+        && request.resource.data.dmUid == request.auth.uid
+        && request.resource.data.recoveryProof is string
+        && hashing.sha256(request.resource.data.recoveryProof).toHexString().lower()
+             == resource.data.dmRecoveryHash
+        && request.resource.data.dmRecoveryHash != resource.data.dmRecoveryHash;
+
+      allow delete: if isDm(cid);
+
+      match /members/{uid} {
+        allow read: if isMember(cid) || isDm(cid);
+
+        // Join with the current join code, or as the DM of the campaign
+        // (also inside the batch that creates the campaign).
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['displayName', 'joinedAt', 'joinCode'])
+          && validName(request.resource.data.displayName, 40)
+          && (request.resource.data.joinCode == getAfter(campaignPath(cid)).data.joinCode
+              || getAfter(campaignPath(cid)).data.dmUid == request.auth.uid);
+
+        allow update: if signedIn()
+          && (uid == request.auth.uid || isDm(cid))
+          && changedKeys().hasOnly(['displayName'])
+          && validName(request.resource.data.displayName, 40);
+
+        // Leave, or be removed by the DM.
+        allow delete: if signedIn() && (uid == request.auth.uid || isDm(cid));
+      }
+
+      match /dex/{speciesKey} {
+        allow read: if isMember(cid);
+        allow create, update: if isDm(cid)
+          && request.resource.data.level in [1, 2]
+          && request.resource.data.fields is list;
+        allow delete: if isDm(cid);
+      }
+    }
+  }
+}

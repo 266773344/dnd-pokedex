@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/locale.dart';
 import '../../core/responsive/breakpoints.dart';
-import '../../data/models/species.dart';
+import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'dex_detail_screen.dart';
@@ -63,7 +64,11 @@ class _DexList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final speciesAsync = ref.watch(filteredSpeciesProvider);
+    final itemsAsync = ref.watch(filteredDexProvider);
+    final isDm = ref.watch(isDmProvider);
+    final (seen, caught) = ref.watch(dexProgressProvider);
+    final filter = ref.watch(dexFilterProvider);
+    final nothingDiscovered = !isDm && seen + caught == 0;
 
     return CustomScrollView(
       slivers: [
@@ -71,13 +76,49 @@ class _DexList extends ConsumerWidget {
           floating: true,
           snap: true,
           automaticallyImplyLeading: false,
-          title: Text(l.appTitle),
+          title: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Flexible(child: Text(l.appTitle)),
+                  if (isDm) ...[
+                    const SizedBox(width: 8),
+                    Chip(
+                      label: Text(l.dmBadge),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                  ],
+                ],
+              ),
+              Text(
+                l.dexProgress(seen + caught, caught),
+                style: Theme.of(context).textTheme.labelMedium,
+              ),
+            ],
+          ),
+          actions: [
+            PopupMenuButton<DexStatusFilter>(
+              icon: Badge(
+                isLabelVisible: filter.status != DexStatusFilter.all,
+                child: const Icon(Icons.filter_list),
+              ),
+              tooltip: l.statusFilter,
+              initialValue: filter.status,
+              onSelected: ref.read(dexFilterProvider.notifier).setStatus,
+              itemBuilder: (context) => [
+                for (final s in DexStatusFilter.values)
+                  if (isDm || s != DexStatusFilter.hidden)
+                    PopupMenuItem(value: s, child: Text(_statusLabel(l, s))),
+              ],
+            ),
+          ],
           bottom: const PreferredSize(
             preferredSize: Size.fromHeight(112),
             child: _FilterBar(),
           ),
         ),
-        ...speciesAsync.when(
+        ...itemsAsync.when(
           loading: () => [
             const SliverFillRemaining(
               child: Center(child: CircularProgressIndicator()),
@@ -86,11 +127,19 @@ class _DexList extends ConsumerWidget {
           error: (e, _) => [
             SliverFillRemaining(child: Center(child: Text('$e'))),
           ],
-          data: (species) => [
-            if (species.isEmpty)
+          data: (items) => [
+            if (items.isEmpty)
               SliverFillRemaining(
                 hasScrollBody: false,
-                child: Center(child: Text(l.noResults)),
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(32),
+                    child: Text(
+                      nothingDiscovered ? l.nothingDiscovered : l.noResults,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
               )
             else
               SliverPadding(
@@ -102,10 +151,10 @@ class _DexList extends ConsumerWidget {
                     crossAxisSpacing: 8,
                     childAspectRatio: 0.78,
                   ),
-                  itemCount: species.length,
+                  itemCount: items.length,
                   itemBuilder: (context, i) => _SpeciesTile(
-                    species: species[i],
-                    selected: species[i].key == selectedKey,
+                    item: items[i],
+                    selected: items[i].species.key == selectedKey,
                   ),
                 ),
               ),
@@ -115,6 +164,13 @@ class _DexList extends ConsumerWidget {
     );
   }
 }
+
+String _statusLabel(AppLocalizations l, DexStatusFilter s) => switch (s) {
+  DexStatusFilter.all => l.statusAll,
+  DexStatusFilter.seen => l.statusSeen,
+  DexStatusFilter.caught => l.statusCaught,
+  DexStatusFilter.hidden => l.statusHidden,
+};
 
 class _FilterBar extends ConsumerStatefulWidget {
   const _FilterBar();
@@ -201,53 +257,76 @@ class _FilterBarState extends ConsumerState<_FilterBar> {
 }
 
 class _SpeciesTile extends StatelessWidget {
-  const _SpeciesTile({required this.species, required this.selected});
+  const _SpeciesTile({required this.item, required this.selected});
 
-  final Species species;
+  final DexItem item;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
+    final species = item.species;
+    final vis = item.visibility;
     final tint = typeColor(species.types.first);
+    final hiddenFromPlayers = !vis.discovered;
 
-    return Card.filled(
-      clipBehavior: Clip.antiAlias,
-      color: selected
-          ? scheme.primaryContainer
-          : Color.alphaBlend(
-              tint.withValues(alpha: 0.12),
-              scheme.surfaceContainerHighest,
+    final statusIcon = switch (item.entry?.level) {
+      DexLevel.caught => Icons.catching_pokemon,
+      DexLevel.seen => Icons.visibility_outlined,
+      null => Icons.visibility_off_outlined,
+    };
+
+    return Opacity(
+      opacity: hiddenFromPlayers ? 0.55 : 1,
+      child: Card.filled(
+        clipBehavior: Clip.antiAlias,
+        color: selected
+            ? scheme.primaryContainer
+            : Color.alphaBlend(
+                tint.withValues(alpha: 0.12),
+                scheme.surfaceContainerHighest,
+              ),
+        child: InkWell(
+          onTap: () => context.go('/dex/${species.key}'),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      '#${species.number.toString().padLeft(4, '0')}',
+                      style: text.labelSmall?.copyWith(color: scheme.outline),
+                    ),
+                    const Spacer(),
+                    Icon(statusIcon, size: 16, color: scheme.outline),
+                  ],
+                ),
+                Expanded(
+                  child: SpeciesArtwork(
+                    species,
+                    silhouette: !vis.shows(RevealField.artwork),
+                  ),
+                ),
+                Text(
+                  species.name(context.lang),
+                  style: text.titleSmall,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 4),
+                Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 4,
+                  children: [
+                    for (final t in species.types) TypeChip(t, dense: true),
+                  ],
+                ),
+              ],
             ),
-      child: InkWell(
-        onTap: () => context.go('/dex/${species.key}'),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                '#${species.number.toString().padLeft(4, '0')}',
-                style: text.labelSmall?.copyWith(color: scheme.outline),
-              ),
-              Expanded(child: SpeciesArtwork(species)),
-              Text(
-                species.name(context.lang),
-                style: text.titleSmall,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 4),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 4,
-                children: [
-                  for (final t in species.types) TypeChip(t, dense: true),
-                ],
-              ),
-            ],
           ),
         ),
       ),

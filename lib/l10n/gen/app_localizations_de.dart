@@ -133,4 +133,226 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get statSpeed => 'Initiative';
+
+  @override
+  String get dmBadge => 'DM';
+
+  @override
+  String dexProgress(int discovered, int caught) {
+    return '$discovered entdeckt · $caught gefangen';
+  }
+
+  @override
+  String get statusFilter => 'Status filtern';
+
+  @override
+  String get statusAll => 'Alle';
+
+  @override
+  String get statusSeen => 'Gesichtet';
+
+  @override
+  String get statusCaught => 'Gefangen';
+
+  @override
+  String get statusHidden => 'Verborgen';
+
+  @override
+  String get nothingDiscovered =>
+      'Noch keine Pokémon entdeckt.\nEuer DM schaltet sie im Laufe des Abenteuers frei.';
+
+  @override
+  String get notDiscoveredYet => 'Dieses Pokémon habt ihr noch nicht entdeckt.';
+
+  @override
+  String get unknownEntry => 'Über dieses Pokémon ist noch wenig bekannt …';
+
+  @override
+  String get hiddenFromPlayers => 'Für Spieler noch verborgen';
+
+  @override
+  String get revealTitle => 'Für die Gruppe freischalten';
+
+  @override
+  String get revealFieldsHint => 'Zusätzlich freigeschaltete Details:';
+
+  @override
+  String get fieldArtwork => 'Bild';
+
+  @override
+  String get fieldFlavor => 'Beschreibung';
+
+  @override
+  String get fieldSize => 'Größe & Gewicht';
+
+  @override
+  String get fieldGender => 'Geschlecht';
+
+  @override
+  String get fieldAbilities => 'Fähigkeiten';
+
+  @override
+  String get fieldStats => 'Basiswerte';
+
+  @override
+  String saveFailed(String error) {
+    return 'Speichern fehlgeschlagen: $error';
+  }
+
+  @override
+  String get welcomeTitle => 'Willkommen, Abenteurer!';
+
+  @override
+  String get welcomeText =>
+      'Tritt der Kampagne deiner Gruppe bei oder starte als DM eine neue.';
+
+  @override
+  String get modeJoin => 'Beitreten';
+
+  @override
+  String get modeCreate => 'Neue Kampagne';
+
+  @override
+  String get yourCharacterName => 'Dein Name / Charaktername';
+
+  @override
+  String get yourDmName => 'Dein Name';
+
+  @override
+  String get yourName => 'Name';
+
+  @override
+  String get campaignName => 'Name der Kampagne';
+
+  @override
+  String get joinCode => 'Beitrittscode';
+
+  @override
+  String get joinCodeHelp => 'Bekommst du von deinem DM';
+
+  @override
+  String get recoveryCode => 'Wiederherstellungscode';
+
+  @override
+  String get recoveryCodeHelp =>
+      'Den hast du beim Erstellen der Kampagne erhalten';
+
+  @override
+  String get required => 'Pflichtfeld';
+
+  @override
+  String get joinAction => 'Beitreten';
+
+  @override
+  String get createAction => 'Kampagne erstellen';
+
+  @override
+  String get recoverAction => 'DM-Zugang wiederherstellen';
+
+  @override
+  String get recoverLink => 'Ich bin DM und habe einen Wiederherstellungscode';
+
+  @override
+  String get backToCreate => 'Zurück';
+
+  @override
+  String get errorJoinCode => 'Diesen Beitrittscode gibt es nicht (mehr).';
+
+  @override
+  String get errorRecoveryCode => 'Der Wiederherstellungscode ist ungültig.';
+
+  @override
+  String get errorOffline => 'Keine Verbindung. Bitte prüfe dein Internet.';
+
+  @override
+  String errorGeneric(String error) {
+    return 'Etwas ist schiefgelaufen: $error';
+  }
+
+  @override
+  String get recoveryDialogTitle => 'Wiederherstellungscode';
+
+  @override
+  String get recoveryDialogText =>
+      'Speichere diesen Code an einem sicheren Ort und teile ihn mit niemandem. Damit bekommst du deine DM-Rechte zurück, falls du die App neu installierst oder das Handy wechselst.';
+
+  @override
+  String get recoveryDialogDone => 'Gespeichert';
+
+  @override
+  String get copy => 'Kopieren';
+
+  @override
+  String get copied => 'Kopiert';
+
+  @override
+  String get campaign => 'Kampagne';
+
+  @override
+  String get youAreDm => 'Du bist DM dieser Kampagne';
+
+  @override
+  String get youArePlayer => 'Du bist Spieler in dieser Kampagne';
+
+  @override
+  String get rename => 'Umbenennen';
+
+  @override
+  String partyMembers(int count) {
+    return 'Gruppe ($count)';
+  }
+
+  @override
+  String get you => 'Du';
+
+  @override
+  String get removeMember => 'Aus der Kampagne entfernen';
+
+  @override
+  String removeMemberConfirm(String name) {
+    return '$name aus der Kampagne entfernen? Erstelle danach am besten einen neuen Beitrittscode.';
+  }
+
+  @override
+  String get newJoinCode => 'Neuer Beitrittscode';
+
+  @override
+  String get newJoinCodeConfirm =>
+      'Einen neuen Beitrittscode erstellen? Der alte funktioniert dann nicht mehr; bestehende Mitglieder bleiben dabei.';
+
+  @override
+  String get recoveryCodeInfo =>
+      'Tippen, um einen neuen Code zu erstellen (der alte wird ungültig)';
+
+  @override
+  String get newRecoveryCodeConfirm =>
+      'Neuen Wiederherstellungscode erstellen? Der alte wird sofort ungültig.';
+
+  @override
+  String get leaveCampaign => 'Kampagne auf diesem Gerät verlassen';
+
+  @override
+  String get leaveCampaignDmWarning =>
+      'Mit deinem Wiederherstellungscode kannst du jederzeit zurück.';
+
+  @override
+  String get leaveCampaignConfirm => 'Kampagne wirklich verlassen?';
+
+  @override
+  String get cancel => 'Abbrechen';
+
+  @override
+  String get save => 'Speichern';
+
+  @override
+  String get confirm => 'OK';
+
+  @override
+  String get removedFromCampaign => 'Du bist nicht mehr Teil dieser Kampagne.';
+
+  @override
+  String get notifySeenTitle => 'Neues Pokémon gesichtet!';
+
+  @override
+  String get notifyCaughtTitle => 'Pokémon gefangen!';
 }
