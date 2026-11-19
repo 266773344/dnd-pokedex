@@ -13,6 +13,7 @@ rules_version = '2';
 //     places/{id}                    { name, kind, x, y, description, audience }
 //     routes/{id}                    { name, from, to, horizontalFirst, description, audience }
 //     markers/{id}                   { placeId, audience }  (where the party is)
+//     region/layout                  { places: [{id, x, y, kind}], routes: [{id, from, to, horizontalFirst}] }
 //   dex, encounters: `audience` is ["all"] or member uids (split party)
 //   places, routes: an empty audience means not discovered yet (fog of war)
 //
@@ -191,6 +192,13 @@ service cloud.firestore {
           && request.resource.data.to is string
           && validMapAudience(request.resource.data);
         allow delete: if isDm(cid);
+      }
+
+      // Where everything on the map is, without names, so every player can
+      // see the region's land.
+      match /region/{doc} {
+        allow read: if isMember(cid) || isDm(cid);
+        allow write: if isDm(cid);
       }
 
       match /markers/{id} {

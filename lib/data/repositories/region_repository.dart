@@ -45,6 +45,45 @@ class RegionRepository {
   Stream<List<PartyMarker>> watchMarkers(String cid, {String? playerUid}) =>
       _watch(_markers(cid), playerUid, PartyMarker.fromJson);
 
+  DocumentReference<Map<String, dynamic>> _layout(String cid) =>
+      _col(cid, 'region').doc('layout');
+
+  /// Positions of everything (no names), readable by every member.
+  Stream<RegionLayout?> watchLayout(String cid) =>
+      _layout(cid)
+          .snapshots()
+          .map((d) => d.exists ? RegionLayout.fromJson(d.data()) : null);
+
+  Future<void> saveLayout(String cid, RegionLayout layout) =>
+      _layout(cid).set(layout.toJson());
+
+  /// Shows or hides [place]; routes to places its viewers already know are
+  /// revealed with it, so they see how to get there.
+  Future<void> setPlaceAudience(
+    String cid,
+    MapPlace place,
+    List<String> audience,
+    RegionMap map,
+  ) {
+    final batch = _db.batch()
+      ..update(_places(cid).doc(place.id), {'audience': audience});
+    for (final r in map.routes) {
+      final otherId = r.fromId == place.id
+          ? r.toId
+          : r.toId == place.id
+          ? r.fromId
+          : null;
+      final other = otherId == null ? null : map.placeById(otherId);
+      if (other == null || other.hidden) continue;
+      final sees = MapAudience.intersect(audience, other.audience);
+      if (sees.isEmpty || MapAudience.covers(r.audience, sees)) continue;
+      batch.update(_routes(cid).doc(r.id), {
+        'audience': MapAudience.union(r.audience, sees),
+      });
+    }
+    return batch.commit();
+  }
+
   /// Saves [p]; a new one when its id is empty. Returns the id.
   Future<String> savePlace(String cid, MapPlace p) async {
     final ref = p.id.isEmpty ? _places(cid).doc() : _places(cid).doc(p.id);

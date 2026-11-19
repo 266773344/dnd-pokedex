@@ -170,11 +170,22 @@ final playersProvider = Provider<List<Member>>((ref) {
   ];
 });
 
-/// The region map as far as the viewer may see it.
+/// The stored layout of the whole region (positions only).
+final regionLayoutDocProvider = StreamProvider<RegionLayout?>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(null);
+  return ref.watch(regionRepositoryProvider).watchLayout(cid);
+});
+
+/// The region map as far as the viewer may see it. The DM knows the whole
+/// layout; players get it from the stored layout document.
 final regionMapProvider = Provider<AsyncValue<RegionMap>>((ref) {
   final places = ref.watch(_placesProvider);
   final routes = ref.watch(_routesProvider);
   final markers = ref.watch(_markersProvider);
+  final stored = ref.watch(isDmProvider)
+      ? null
+      : ref.watch(regionLayoutDocProvider).value;
   if (places case AsyncError(:final error, :final stackTrace)) {
     return AsyncError(error, stackTrace);
   }
@@ -186,6 +197,7 @@ final regionMapProvider = Provider<AsyncValue<RegionMap>>((ref) {
       places: places.requireValue,
       routes: routes.requireValue,
       markers: markers.requireValue,
+      layout: stored == null || stored.isEmpty ? null : stored,
     ),
   );
 });

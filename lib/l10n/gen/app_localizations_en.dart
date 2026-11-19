@@ -640,7 +640,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapEdit => 'Edit map';
 
   @override
-  String get mapEditHint => 'Tap an empty square to add a place.';
+  String get mapEditHint =>
+      'Pick a kind and tap empty squares. Press and drag to move a place.';
 
   @override
   String get mapEmptyDm =>
@@ -756,4 +757,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapFit => 'Show known area';
+
+  @override
+  String get mapSelectedHint =>
+      'Tap another place to build a route, or the same one again for details.';
+
+  @override
+  String get mapUndiscovered => 'Not explored yet.';
 }

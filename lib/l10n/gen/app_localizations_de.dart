@@ -643,7 +643,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mapEditHint =>
-      'Tippe auf ein freies Feld, um einen Ort anzulegen.';
+      'Art wählen und auf freie Felder tippen. Halten und ziehen verschiebt einen Ort.';
 
   @override
   String get mapEmptyDm =>
@@ -759,4 +759,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mapFit => 'Bekanntes Gebiet zeigen';
+
+  @override
+  String get mapSelectedHint =>
+      'Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.';
+
+  @override
+  String get mapUndiscovered => 'Noch unerforscht.';
 }

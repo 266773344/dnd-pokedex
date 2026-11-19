@@ -199,7 +199,7 @@
   "description": "Description",
   "mapNames": "Show names",
   "mapEdit": "Edit map",
-  "mapEditHint": "Tap an empty square to add a place.",
+  "mapEditHint": "Pick a kind and tap empty squares. Press and drag to move a place.",
   "mapEmptyDm": "Still empty. Tap the pencil above to build your region.",
   "mapEmpty": "Your journey begins. Your DM reveals the region bit by bit.",
   "mapPickMove": "Tap the new square for this place.",
@@ -235,5 +235,7 @@
   "placeMountain": "Mountain",
   "placeTower": "Tower",
   "placeLake": "Lake",
-  "mapFit": "Show known area"
+  "mapFit": "Show known area",
+  "mapSelectedHint": "Tap another place to build a route, or the same one again for details.",
+  "mapUndiscovered": "Not explored yet."
 }

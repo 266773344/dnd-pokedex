@@ -1295,7 +1295,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapEditHint.
   ///
   /// In de, this message translates to:
-  /// **'Tippe auf ein freies Feld, um einen Ort anzulegen.'**
+  /// **'Art wählen und auf freie Felder tippen. Halten und ziehen verschiebt einen Ort.'**
   String get mapEditHint;
 
   /// No description provided for @mapEmptyDm.
@@ -1513,6 +1513,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Bekanntes Gebiet zeigen'**
   String get mapFit;
+
+  /// No description provided for @mapSelectedHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.'**
+  String get mapSelectedHint;
+
+  /// No description provided for @mapUndiscovered.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch unerforscht.'**
+  String get mapUndiscovered;
 }
 
 class _AppLocalizationsDelegate

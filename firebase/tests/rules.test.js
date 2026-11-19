@@ -270,6 +270,14 @@ describe('region map', () => {
     await assertFails(getDocs(collection(db('p1'), `campaigns/${CID}/places`)));
   });
 
+  test('everyone sees the region layout, only the DM changes it', async () => {
+    const path = `campaigns/${CID}/region/layout`;
+    await assertFails(setDoc(doc(db('p1'), path), { places: [] }));
+    await assertSucceeds(setDoc(doc(db('dm'), path), { places: [{ id: 'a', x: 1, y: 2, kind: 'town' }] }));
+    await assertSucceeds(getDoc(doc(db('p1'), path)));
+    await assertFails(getDoc(doc(db('stranger'), path)));
+  });
+
   test('routes and party markers follow the same audience', async () => {
     const route = { name: 'Route 1', from: 'a', to: 'b', audience: ['p2'] };
     await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/routes/r`), route));

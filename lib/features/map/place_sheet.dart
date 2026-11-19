@@ -98,7 +98,7 @@ class _PlaceSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final map = ref.watch(regionMapProvider).value ?? const RegionMap();
+    final map = ref.watch(regionMapProvider).value ?? RegionMap();
     final place = map.placeById(placeId);
     if (place == null) return const SizedBox(height: 120);
     final isDm = ref.watch(isDmProvider);
@@ -180,8 +180,7 @@ class _PlaceSheet extends ConsumerWidget {
               AudienceChip(
                 audience: place.audience,
                 allowNobody: true,
-                onChanged: (a) =>
-                    repo.savePlace(cid, place.copyWith(audience: a)),
+                onChanged: (a) => repo.setPlaceAudience(cid, place, a, map),
               ),
               const SizedBox(height: 12),
               Wrap(
@@ -281,7 +280,7 @@ class _RouteSheet extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final map = ref.watch(regionMapProvider).value ?? const RegionMap();
+    final map = ref.watch(regionMapProvider).value ?? RegionMap();
     final route = map.routes.where((r) => r.id == routeId).firstOrNull;
     if (route == null) return const SizedBox(height: 120);
     final isDm = ref.watch(isDmProvider);
@@ -378,6 +377,9 @@ Future<void> showPlaceEditor(BuildContext context, MapPlace place) =>
       builder: (context) => _PlaceEditor(initial: place),
     );
 
+bool _sameAudience(List<String> a, List<String> b) =>
+    a.length == b.length && a.every(b.contains);
+
 class _PlaceEditor extends ConsumerStatefulWidget {
   const _PlaceEditor({required this.initial});
 
@@ -408,17 +410,17 @@ class _PlaceEditorState extends ConsumerState<_PlaceEditor> {
     if (cid == null || _name.text.trim().isEmpty) return;
     setState(() => _saving = true);
     try {
-      await ref
-          .read(regionRepositoryProvider)
-          .savePlace(
-            cid,
-            widget.initial.copyWith(
-              name: _name.text,
-              kind: _kind,
-              description: _description.text,
-              audience: _audience,
-            ),
-          );
+      final repo = ref.read(regionRepositoryProvider);
+      final saved = widget.initial.copyWith(
+        name: _name.text,
+        kind: _kind,
+        description: _description.text,
+      );
+      await repo.savePlace(cid, saved);
+      if (!_sameAudience(_audience, widget.initial.audience)) {
+        final map = ref.read(regionMapProvider).value ?? RegionMap();
+        await repo.setPlaceAudience(cid, saved, _audience, map);
+      }
       if (mounted) Navigator.pop(context);
     } catch (e) {
       if (mounted) {

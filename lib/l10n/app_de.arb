@@ -291,7 +291,7 @@
   "description": "Beschreibung",
   "mapNames": "Namen anzeigen",
   "mapEdit": "Karte bearbeiten",
-  "mapEditHint": "Tippe auf ein freies Feld, um einen Ort anzulegen.",
+  "mapEditHint": "Art wählen und auf freie Felder tippen. Halten und ziehen verschiebt einen Ort.",
   "mapEmptyDm": "Noch leer. Tippe oben auf den Stift, um die Region zu bauen.",
   "mapEmpty": "Eure Reise beginnt. Euer DM deckt die Region nach und nach auf.",
   "mapPickMove": "Tippe auf das neue Feld für den Ort.",
@@ -341,5 +341,7 @@
   "placeMountain": "Berg",
   "placeTower": "Turm",
   "placeLake": "See",
-  "mapFit": "Bekanntes Gebiet zeigen"
+  "mapFit": "Bekanntes Gebiet zeigen",
+  "mapSelectedHint": "Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.",
+  "mapUndiscovered": "Noch unerforscht."
 }
