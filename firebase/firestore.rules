@@ -7,7 +7,10 @@ rules_version = '2';
 //     dex/{speciesKey}               { level: 1 seen | 2 caught, fields: [...], updatedAt, firstSeenAt }
 //     customSpecies/{id}             { number, names, types, …, image (base64), cry }
 //     dmPrivate/{speciesKey}         { notes, hp, ac, cr, speed, attacks }  (DM only)
-//     live/cry                       { urls, pitch, speed, nonce, at }      (DM broadcast)
+//     live/cry                       { urls, pitch, speed, nonce, at } + audience (DM broadcast)
+//     encounters/{id}                { at, place, speciesKeys, outcome, notes, audience }
+//     team/{id}                      { ownerUid, speciesKey, nickname, level, hp, maxHp, moves, notes }
+//   dex, encounters: `audience` is ["all"] or member uids (split party)
 //
 // The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
 // campaign state; players may only manage their own membership.
@@ -37,6 +40,21 @@ service cloud.firestore {
 
     function validName(s, max) {
       return s is string && s.size() > 0 && s.size() <= max;
+    }
+
+    // Split parties: shared documents name who may see them, `['all']` or uids.
+    function sees(data) {
+      return data.audience.hasAny(['all', request.auth.uid]);
+    }
+
+    function validAudience(data) {
+      return data.audience is list && data.audience.size() > 0
+        && data.audience.size() <= 50;
+    }
+
+    function validTeamMon(data) {
+      return data.ownerUid is string && data.speciesKey is string
+        && (!('nickname' in data) || data.nickname is string && data.nickname.size() <= 40);
     }
 
     // Join codes resolve to a campaign. Only `get` is allowed so codes can't
@@ -100,19 +118,21 @@ service cloud.firestore {
         allow delete: if signedIn() && (uid == request.auth.uid || isDm(cid));
       }
 
-      // Live events from the DM, e.g. `live/cry` ("you hear a cry …").
+      // Live events from the DM, e.g. `live/cry` ("you hear a cry …"). The
+      // audience is filtered on the device: a listener on a single document
+      // would break for good once a rule stops letting it read.
       match /live/{eventId} {
         allow read: if isMember(cid);
         allow write: if isDm(cid)
-          && request.resource.data.keys().hasOnly(['urls', 'pitch', 'speed', 'nonce', 'at'])
+          && request.resource.data.keys().hasOnly(['urls', 'pitch', 'speed', 'nonce', 'at', 'audience'])
           && request.resource.data.urls is list;
       }
 
-      // DM-made Pokémon. Players may read one only once it's revealed, i.e.
-      // its dex entry `custom-<id>` exists (so they fetch them one by one).
+      // DM-made Pokémon. Players may read one only once it's revealed to
+      // them (its dex entry `custom-<id>`), so they fetch them one by one.
       match /customSpecies/{id} {
-        allow get: if isDm(cid) || (isMember(cid)
-          && exists(/databases/$(db)/documents/campaigns/$(cid)/dex/$('custom-' + id)));
+        allow get: if isDm(cid) || (isMember(cid) && sees(
+          get(/databases/$(db)/documents/campaigns/$(cid)/dex/$('custom-' + id)).data));
         allow list: if isDm(cid);
         allow create, update: if isDm(cid)
           && request.resource.data.types is list
@@ -126,12 +146,36 @@ service cloud.firestore {
         allow read, write: if isDm(cid);
       }
 
+      // Players query with `audience array-contains-any ['all', uid]`.
       match /dex/{speciesKey} {
-        allow read: if isMember(cid);
+        allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
         allow create, update: if isDm(cid)
           && request.resource.data.level in [1, 2]
-          && request.resource.data.fields is list;
+          && request.resource.data.fields is list
+          && validAudience(request.resource.data);
         allow delete: if isDm(cid);
+      }
+
+      // The DM's session log: who met what, where.
+      match /encounters/{id} {
+        allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
+        allow create, update: if isDm(cid)
+          && request.resource.data.speciesKeys is list
+          && validAudience(request.resource.data);
+        allow delete: if isDm(cid);
+      }
+
+      // The players' own Pokémon. Everyone in the party sees every team;
+      // each player manages their own, the DM may manage all.
+      match /team/{id} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && validTeamMon(request.resource.data)
+          && (request.resource.data.ownerUid == request.auth.uid || isDm(cid));
+        allow update: if isMember(cid) && validTeamMon(request.resource.data)
+          && request.resource.data.ownerUid == resource.data.ownerUid
+          && (resource.data.ownerUid == request.auth.uid || isDm(cid));
+        allow delete: if signedIn()
+          && (resource.data.ownerUid == request.auth.uid || isDm(cid));
       }
     }
   }

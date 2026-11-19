@@ -494,4 +494,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discard => 'Discard';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get navLog => 'Log';
+
+  @override
+  String get yourTeam => 'Your team';
+
+  @override
+  String get formerMember => 'Former member';
+
+  @override
+  String get addTeamMon => 'Add Pokémon';
+
+  @override
+  String get editTeamMon => 'Edit Pokémon';
+
+  @override
+  String get noPlayersYet => 'No players in this campaign yet.';
+
+  @override
+  String get teamEmpty => 'No Pokémon in this team yet.';
+
+  @override
+  String levelShort(int level) {
+    return 'Lv. $level';
+  }
+
+  @override
+  String get hpMinus => 'Lose 1 HP';
+
+  @override
+  String get hpPlus => 'Heal 1 HP';
+
+  @override
+  String get pickSpecies => 'Pick a Pokémon';
+
+  @override
+  String get pickSpeciesMulti => 'Add Pokémon';
+
+  @override
+  String get owner => 'Trainer';
+
+  @override
+  String get nickname => 'Nickname';
+
+  @override
+  String get level => 'Level';
+
+  @override
+  String get maxHp => 'Max HP';
+
+  @override
+  String get moves => 'Moves';
+
+  @override
+  String get releaseTeamMon => 'Release';
+
+  @override
+  String get addEncounter => 'Log encounter';
+
+  @override
+  String get editEncounter => 'Edit encounter';
+
+  @override
+  String get logEmpty =>
+      'No encounters yet. Your DM logs them during your adventure.';
+
+  @override
+  String get logEmptyDm => 'No encounters yet. Log what the party ran into.';
+
+  @override
+  String get place => 'Place';
+
+  @override
+  String get placeHint => 'e.g. Route 3, Viridian Forest';
+
+  @override
+  String get outcome => 'Outcome';
+
+  @override
+  String get outcomeSeen => 'Spotted';
+
+  @override
+  String get outcomeFought => 'Fought';
+
+  @override
+  String get outcomeCaught => 'Caught';
+
+  @override
+  String get outcomeFled => 'Fled';
+
+  @override
+  String get outcomeBefriended => 'Befriended';
+
+  @override
+  String get revealFromEncounter => 'Reveal new Pokémon in the Pokédex';
+
+  @override
+  String get audienceTitle => 'Who sees this?';
+
+  @override
+  String get audienceVisibleTo => 'Visible to';
+
+  @override
+  String get audienceAll => 'Everyone';
+
+  @override
+  String get audienceNobody => 'Nobody';
+
+  @override
+  String get audienceSome => 'Only some players';
+
+  @override
+  String get audienceSomeHint => 'E.g. when the party has split up';
+
+  @override
+  String get audienceNoPlayers => 'No players have joined yet.';
+
+  @override
+  String get broadcastToAll => 'Play for everyone';
+
+  @override
+  String get broadcastToSome => 'Play for some players …';
 }

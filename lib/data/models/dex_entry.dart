@@ -44,12 +44,19 @@ class DexEntry {
     required this.level,
     this.fields = const {},
     this.firstSeenAt,
+    this.audience = Audience.all,
+    this.audienceMissing = false,
   });
 
   final String key;
   final DexLevel level;
   final Set<RevealField> fields;
   final DateTime? firstSeenAt;
+
+  /// Who knows about it. Entries from before split parties have none
+  /// stored ([audienceMissing]) and count as everyone's.
+  final List<String> audience;
+  final bool audienceMissing;
 
   bool reveals(RevealField field) =>
       level == DexLevel.caught || fields.contains(field);
@@ -62,6 +69,8 @@ class DexEntry {
         ?RevealField.tryParse(f as String),
     },
     firstSeenAt: (json['firstSeenAt'] as Timestamp?)?.toDate(),
+    audience: Audience.parse(json['audience']),
+    audienceMissing: json['audience'] == null,
   );
 }
 
@@ -81,4 +90,21 @@ class DexVisibility {
 
   /// Whether players can see [field] — used to mark hidden info for the DM.
   bool playersSee(RevealField field) => entry?.reveals(field) ?? false;
+}
+
+/// Who may see shared campaign content when the party splits up: everyone
+/// (`['all']`) or a list of member uids. Stored as `audience` on documents.
+abstract final class Audience {
+  static const everyone = 'all';
+  static const all = [everyone];
+
+  static List<String> parse(Object? json) {
+    final list = [...?(json as List?)?.cast<String>()];
+    return list.isEmpty ? all : list;
+  }
+
+  static bool isEveryone(List<String> audience) => audience.contains(everyone);
+
+  static bool includes(List<String> audience, String? uid) =>
+      isEveryone(audience) || (uid != null && audience.contains(uid));
 }

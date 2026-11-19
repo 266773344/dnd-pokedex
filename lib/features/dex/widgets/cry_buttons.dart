@@ -7,6 +7,7 @@ import '../../../data/models/dex_entry.dart';
 import '../../../data/models/species.dart';
 import '../../../data/repositories/dex_repository.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../../admin/audience_picker.dart';
 
 /// Play button for a species' cry, a modern/retro toggle where both exist,
 /// and for the DM a "play for the party" broadcast button.
@@ -35,12 +36,14 @@ class _CryButtonsState extends ConsumerState<CryButtons> {
     }
   }
 
-  Future<void> _broadcast(CrySource source) async {
+  Future<void> _broadcast(CrySource source, List<String> audience) async {
     final l = AppLocalizations.of(context);
     final cid = ref.read(currentCampaignIdProvider);
     if (cid == null) return;
     try {
-      await ref.read(dexRepositoryProvider).broadcastCry(cid, source);
+      await ref
+          .read(dexRepositoryProvider)
+          .broadcastCry(cid, source, audience: audience);
       if (mounted) _snack(l.broadcastSent);
     } catch (e) {
       if (mounted) _snack(l.saveFailed('$e'));
@@ -83,11 +86,30 @@ class _CryButtonsState extends ConsumerState<CryButtons> {
             selected: {_legacy},
             onSelectionChanged: (s) => setState(() => _legacy = s.first),
           ),
-        if (vis.isDm)
-          IconButton.outlined(
+        if (vis.isDm && source != null)
+          PopupMenuButton<bool>(
             tooltip: l.broadcastCry,
-            onPressed: source == null ? null : () => _broadcast(source),
             icon: const Icon(Icons.campaign_outlined),
+            style: IconButton.styleFrom(
+              side: BorderSide(color: Theme.of(context).colorScheme.outline),
+            ),
+            onSelected: (some) async {
+              var audience = Audience.all;
+              if (some) {
+                final picked = await showAudiencePicker(
+                  context,
+                  current: const [],
+                  players: ref.read(playersProvider),
+                );
+                if (picked == null) return;
+                audience = picked;
+              }
+              await _broadcast(source, audience);
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem(value: false, child: Text(l.broadcastToAll)),
+              PopupMenuItem(value: true, child: Text(l.broadcastToSome)),
+            ],
           ),
       ],
     );

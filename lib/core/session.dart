@@ -7,7 +7,9 @@ import '../data/models/dm_notes.dart';
 import '../data/models/species.dart';
 import '../data/repositories/catalog_repository.dart';
 import '../data/repositories/custom_species_repository.dart';
+import '../data/models/party.dart';
 import '../data/repositories/dex_repository.dart';
+import '../data/repositories/party_repository.dart';
 import 'firebase/firebase_setup.dart';
 import 'locale.dart';
 
@@ -65,7 +67,12 @@ final isDmProvider = Provider<bool>((ref) {
 final dexEntriesProvider = StreamProvider<Map<String, DexEntry>>((ref) {
   final cid = ref.watch(currentCampaignIdProvider);
   if (cid == null) return Stream.value(const {});
-  return ref.watch(dexRepositoryProvider).watch(cid);
+  final uid = ref.watch(authUidProvider).value;
+  if (uid == null) return const Stream.empty();
+  final isDm = ref.watch(isDmProvider);
+  return ref
+      .watch(dexRepositoryProvider)
+      .watch(cid, playerUid: isDm ? null : uid);
 });
 
 /// The DM's latest cry broadcast ("you hear a cry …").
@@ -127,4 +134,36 @@ final dmNotesProvider = StreamProvider.family<DmNotes, String>((ref, key) {
     return Stream.value(const DmNotes());
   }
   return ref.watch(customSpeciesRepositoryProvider).watchNotes(cid, key);
+});
+
+/// This device's uid once signed in.
+final _uidProvider = Provider<String?>(
+  (ref) => ref.watch(authUidProvider).value,
+);
+
+/// The encounter log: everything for the DM, the shared part for players.
+final encountersProvider = StreamProvider<List<Encounter>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  final uid = ref.watch(_uidProvider);
+  if (cid == null) return Stream.value(const []);
+  if (uid == null) return const Stream.empty();
+  return ref
+      .watch(partyRepositoryProvider)
+      .watchEncounters(cid, playerUid: ref.watch(isDmProvider) ? null : uid);
+});
+
+/// Every player's Pokémon.
+final teamProvider = StreamProvider<List<TeamMon>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(partyRepositoryProvider).watchTeam(cid);
+});
+
+/// Members except the DM, i.e. who an audience can be picked from.
+final playersProvider = Provider<List<Member>>((ref) {
+  final dmUid = ref.watch(campaignProvider).value?.dmUid;
+  return [
+    for (final m in ref.watch(membersProvider).value ?? const <Member>[])
+      if (m.uid != dmUid) m,
+  ];
 });

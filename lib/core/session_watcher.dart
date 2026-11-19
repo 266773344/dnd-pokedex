@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/models/dex_entry.dart';
 import '../data/repositories/dex_repository.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'firebase/firebase_setup.dart';
 import 'audio/cry_player.dart';
 import 'locale.dart';
 import 'media_cache.dart';
@@ -49,6 +50,7 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
     final before = prev?.value;
     final after = next.value;
     _prefetch(before, after);
+    _backfillAudience(after);
     // Skip the initial load and the DM's own changes.
     if (before == null || after == null || ref.read(isDmProvider)) return;
     final found = dexDiscoveries(before, after);
@@ -95,6 +97,7 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
       broadcast,
       initialLoad: !(prev?.hasValue ?? false),
       isDm: ref.read(isDmProvider),
+      uid: ref.read(authUidProvider).value,
     )) {
       return;
     }
@@ -107,6 +110,27 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
     } else {
       DiscoveryNotifications.show(l.heardCry, l.heardCryBody);
     }
+  }
+
+  var _backfilling = false;
+
+  /// Entries from before split parties need an audience so players' queries
+  /// find them; only the DM may write it.
+  void _backfillAudience(Map<String, DexEntry>? entries) {
+    final cid = ref.read(currentCampaignIdProvider);
+    if (_backfilling || entries == null || cid == null) return;
+    if (!ref.read(isDmProvider)) return;
+    final missing = [
+      for (final e in entries.values)
+        if (e.audienceMissing) e.key,
+    ];
+    if (missing.isEmpty) return;
+    _backfilling = true;
+    ref
+        .read(dexRepositoryProvider)
+        .backfillAudience(cid, missing)
+        .catchError((Object _) {})
+        .whenComplete(() => _backfilling = false);
   }
 
   void _onCampaignError(Object error) {

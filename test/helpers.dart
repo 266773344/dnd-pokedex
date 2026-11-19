@@ -36,6 +36,7 @@ Future<void> pumpApp(
   bool isMember = true,
   FakeCryPlayer? cryPlayer,
   FakeFirebaseFirestore? firestore,
+  List<Member> members = const [],
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -59,7 +60,7 @@ Future<void> pumpApp(
           (ref) => Stream.value(isDm ? 'dm' : 'player'),
         ),
         campaignProvider.overrideWith((ref) => Stream.value(testCampaign)),
-        membersProvider.overrideWith((ref) => Stream.value(const [])),
+        membersProvider.overrideWith((ref) => Stream.value(members)),
         membershipProvider.overrideWith((ref) => Stream.value(isMember)),
         dexEntriesProvider.overrideWith((ref) => Stream.value(entries)),
         cryBroadcastProvider.overrideWith((ref) => Stream.value(null)),

@@ -495,4 +495,131 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discard => 'Verwerfen';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get navLog => 'Logbuch';
+
+  @override
+  String get yourTeam => 'Dein Team';
+
+  @override
+  String get formerMember => 'Ehemaliges Mitglied';
+
+  @override
+  String get addTeamMon => 'Pokémon hinzufügen';
+
+  @override
+  String get editTeamMon => 'Pokémon bearbeiten';
+
+  @override
+  String get noPlayersYet => 'Noch keine Spieler in der Kampagne.';
+
+  @override
+  String get teamEmpty => 'Noch keine Pokémon im Team.';
+
+  @override
+  String levelShort(int level) {
+    return 'Lv. $level';
+  }
+
+  @override
+  String get hpMinus => '1 TP abziehen';
+
+  @override
+  String get hpPlus => '1 TP heilen';
+
+  @override
+  String get pickSpecies => 'Pokémon wählen';
+
+  @override
+  String get pickSpeciesMulti => 'Pokémon hinzufügen';
+
+  @override
+  String get owner => 'Trainer';
+
+  @override
+  String get nickname => 'Spitzname';
+
+  @override
+  String get level => 'Level';
+
+  @override
+  String get maxHp => 'Max. TP';
+
+  @override
+  String get moves => 'Attacken';
+
+  @override
+  String get releaseTeamMon => 'Freilassen';
+
+  @override
+  String get addEncounter => 'Begegnung eintragen';
+
+  @override
+  String get editEncounter => 'Begegnung bearbeiten';
+
+  @override
+  String get logEmpty =>
+      'Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.';
+
+  @override
+  String get logEmptyDm =>
+      'Noch keine Begegnungen. Trage ein, wem die Gruppe begegnet ist.';
+
+  @override
+  String get place => 'Ort';
+
+  @override
+  String get placeHint => 'z. B. Route 3, Vertania-Wald';
+
+  @override
+  String get outcome => 'Ausgang';
+
+  @override
+  String get outcomeSeen => 'Gesichtet';
+
+  @override
+  String get outcomeFought => 'Gekämpft';
+
+  @override
+  String get outcomeCaught => 'Gefangen';
+
+  @override
+  String get outcomeFled => 'Geflohen';
+
+  @override
+  String get outcomeBefriended => 'Angefreundet';
+
+  @override
+  String get revealFromEncounter => 'Neue Pokémon im Pokédex freischalten';
+
+  @override
+  String get audienceTitle => 'Wer sieht das?';
+
+  @override
+  String get audienceVisibleTo => 'Sichtbar für';
+
+  @override
+  String get audienceAll => 'Alle';
+
+  @override
+  String get audienceNobody => 'Niemand';
+
+  @override
+  String get audienceSome => 'Nur bestimmte Spieler';
+
+  @override
+  String get audienceSomeHint => 'Z. B. wenn sich die Gruppe getrennt hat';
+
+  @override
+  String get audienceNoPlayers => 'Noch keine Spieler beigetreten.';
+
+  @override
+  String get broadcastToAll => 'Für alle abspielen';
+
+  @override
+  String get broadcastToSome => 'Für bestimmte Spieler …';
 }

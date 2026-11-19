@@ -5,6 +5,7 @@ import '../../core/session.dart';
 import '../../data/models/dex_entry.dart';
 import '../../data/repositories/dex_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'audience_picker.dart';
 
 String revealFieldLabel(AppLocalizations l, RevealField f) => switch (f) {
   RevealField.artwork => l.fieldArtwork,
@@ -96,6 +97,19 @@ class RevealPanel extends ConsumerWidget {
                 ),
               ),
             ),
+            if (entry case final e?) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: AudienceChip(
+                  audience: e.audience,
+                  onChanged: (a) => _run(
+                    context,
+                    () => repo().setAudience(cid, speciesKey, a),
+                  ),
+                ),
+              ),
+            ],
             if (level == DexLevel.seen) ...[
               const SizedBox(height: 12),
               Text(

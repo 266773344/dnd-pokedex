@@ -19,11 +19,15 @@ class SpeciesArtwork extends ConsumerWidget {
     super.key,
     this.size,
     this.silhouette = false,
+    this.hero = true,
   });
 
   final Species species;
   final double? size;
   final bool silhouette;
+
+  /// Off where a species can appear more than once on a screen.
+  final bool hero;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,15 +79,15 @@ class SpeciesArtwork extends ConsumerWidget {
     return _wrap(image);
   }
 
-  Widget _wrap(Widget image) => Hero(
-    tag: 'art-${species.key}',
-    child: silhouette
+  Widget _wrap(Widget image) {
+    final shaped = silhouette
         ? ColorFiltered(
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),
             child: image,
           )
-        : image,
-  );
+        : image;
+    return hero ? Hero(tag: 'art-${species.key}', child: shaped) : shaped;
+  }
 
   static bool _isPng(List<int> b) =>
       b.length > 4 &&

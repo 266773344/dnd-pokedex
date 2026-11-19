@@ -6,6 +6,8 @@ import '../features/admin/custom_species_editor.dart';
 import '../features/campaign/campaign_screen.dart';
 import '../features/dex/dex_detail_screen.dart';
 import '../features/dex/dex_screen.dart';
+import '../features/party/encounter_log_screen.dart';
+import '../features/party/team_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/tools/tools_screen.dart';
@@ -73,6 +75,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                     },
                   ),
                 ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/team',
+                builder: (context, state) => const TeamScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/log',
+                builder: (context, state) => const EncounterLogScreen(),
               ),
             ],
           ),

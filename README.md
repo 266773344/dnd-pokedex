@@ -87,8 +87,8 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 | 4. Live reveal sync, staged reveal, admin controls, notifications | done |
 | 4b. Cries (play, retro toggle, unlockable, DM broadcast), offline download | done |
 | 5. Custom species editor, DM notes & D&D stats | done |
-| 6. Player collections, encounter log, split-party visibility | next |
-| 7. Classic region map (cities, routes, party markers, fog of war) | |
+| 6. Player collections, encounter log, split-party visibility | done |
+| 7. Classic region map (cities, routes, party markers, fog of war) | next |
 | 8. Quests, QR join, polish | |
 
 ## Legal

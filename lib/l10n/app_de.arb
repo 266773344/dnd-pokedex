@@ -15,8 +15,12 @@
   "genderRatio": "{male} % ♂\n{female} % ♀",
   "@genderRatio": {
     "placeholders": {
-      "male": {"type": "String"},
-      "female": {"type": "String"}
+      "male": {
+        "type": "String"
+      },
+      "female": {
+        "type": "String"
+      }
     }
   },
   "types": "Typen",
@@ -25,7 +29,11 @@
   "baseStats": "Basiswerte",
   "generation": "Generation {gen}",
   "@generation": {
-    "placeholders": {"gen": {"type": "int"}}
+    "placeholders": {
+      "gen": {
+        "type": "int"
+      }
+    }
   },
   "legendary": "Legendär",
   "mythical": "Mysteriös",
@@ -49,11 +57,17 @@
   "statSpAttack": "Sp.-Angriff",
   "statSpDefense": "Sp.-Verteidigung",
   "statSpeed": "Initiative",
-
   "dmBadge": "DM",
   "dexProgress": "{discovered} entdeckt · {caught} gefangen",
   "@dexProgress": {
-    "placeholders": {"discovered": {"type": "int"}, "caught": {"type": "int"}}
+    "placeholders": {
+      "discovered": {
+        "type": "int"
+      },
+      "caught": {
+        "type": "int"
+      }
+    }
   },
   "statusFilter": "Status filtern",
   "statusAll": "Alle",
@@ -73,8 +87,13 @@
   "fieldAbilities": "Fähigkeiten",
   "fieldStats": "Basiswerte",
   "saveFailed": "Speichern fehlgeschlagen: {error}",
-  "@saveFailed": {"placeholders": {"error": {"type": "String"}}},
-
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeTitle": "Willkommen, Abenteurer!",
   "welcomeText": "Tritt der Kampagne deiner Gruppe bei oder starte als DM eine neue.",
   "modeJoin": "Beitreten",
@@ -97,23 +116,40 @@
   "errorRecoveryCode": "Der Wiederherstellungscode ist ungültig.",
   "errorOffline": "Keine Verbindung. Bitte prüfe dein Internet.",
   "errorGeneric": "Etwas ist schiefgelaufen: {error}",
-  "@errorGeneric": {"placeholders": {"error": {"type": "String"}}},
+  "@errorGeneric": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "recoveryDialogTitle": "Wiederherstellungscode",
   "recoveryDialogText": "Speichere diesen Code an einem sicheren Ort und teile ihn mit niemandem. Damit bekommst du deine DM-Rechte zurück, falls du die App neu installierst oder das Handy wechselst.",
   "recoveryDialogDone": "Gespeichert",
   "copy": "Kopieren",
   "copied": "Kopiert",
-
   "campaign": "Kampagne",
   "youAreDm": "Du bist DM dieser Kampagne",
   "youArePlayer": "Du bist Spieler in dieser Kampagne",
   "rename": "Umbenennen",
   "partyMembers": "Gruppe ({count})",
-  "@partyMembers": {"placeholders": {"count": {"type": "int"}}},
+  "@partyMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "you": "Du",
   "removeMember": "Aus der Kampagne entfernen",
   "removeMemberConfirm": "{name} aus der Kampagne entfernen? Erstelle danach am besten einen neuen Beitrittscode.",
-  "@removeMemberConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@removeMemberConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newJoinCode": "Neuer Beitrittscode",
   "newJoinCodeConfirm": "Einen neuen Beitrittscode erstellen? Der alte funktioniert dann nicht mehr; bestehende Mitglieder bleiben dabei.",
   "recoveryCodeInfo": "Tippen, um einen neuen Code zu erstellen (der alte wird ungültig)",
@@ -127,7 +163,6 @@
   "removedFromCampaign": "Du bist nicht mehr Teil dieser Kampagne.",
   "notifySeenTitle": "Neues Pokémon gesichtet!",
   "notifyCaughtTitle": "Pokémon gefangen!",
-
   "fieldCry": "Ruf",
   "playCry": "Ruf abspielen",
   "cryLocked": "Ruf noch unbekannt",
@@ -143,14 +178,28 @@
   "offlineImages": "Alle Bilder herunterladen",
   "offlineImagesSize": "ca. 130 MB – am besten im WLAN",
   "offlineProgress": "{done} / {total}",
-  "@offlineProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@offlineProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "offlineDone": "Fertig – alles offline verfügbar.",
-
   "newCustomSpecies": "Eigenes Pokémon",
   "editCustomSpecies": "Pokémon bearbeiten",
   "delete": "Löschen",
   "deleteCustomConfirm": "„{name}“ endgültig löschen? Auch die Freischaltung und deine Notizen dazu werden entfernt.",
-  "@deleteCustomConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteCustomConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "imageTooLarge": "Das Bild ist zu groß. Bitte ein kleineres wählen.",
   "imageHint": "Tippen, um ein Bild zu wählen. PNG mit transparentem Hintergrund ergibt die schönste Silhouette.",
   "removeImage": "Bild entfernen",
@@ -162,7 +211,19 @@
   "abilitiesHint": "Mit Komma trennen",
   "noCry": "Kein Ruf",
   "cryRecipe": "Aus {bases} · Tonhöhe {pitch} · Tempo {speed}",
-  "@cryRecipe": {"placeholders": {"bases": {"type": "String"}, "pitch": {"type": "String"}, "speed": {"type": "String"}}},
+  "@cryRecipe": {
+    "placeholders": {
+      "bases": {
+        "type": "String"
+      },
+      "pitch": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
   "rollCry": "Würfeln",
   "removeCry": "Ohne Ruf",
   "dmNotes": "Notizen",
@@ -175,5 +236,53 @@
   "dndAttacks": "Angriffe / Aktionen",
   "discardChanges": "Ungespeicherte Änderungen verwerfen?",
   "keepEditing": "Weiter bearbeiten",
-  "discard": "Verwerfen"
+  "discard": "Verwerfen",
+  "navTeam": "Team",
+  "navLog": "Logbuch",
+  "yourTeam": "Dein Team",
+  "formerMember": "Ehemaliges Mitglied",
+  "addTeamMon": "Pokémon hinzufügen",
+  "editTeamMon": "Pokémon bearbeiten",
+  "noPlayersYet": "Noch keine Spieler in der Kampagne.",
+  "teamEmpty": "Noch keine Pokémon im Team.",
+  "levelShort": "Lv. {level}",
+  "@levelShort": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "hpMinus": "1 TP abziehen",
+  "hpPlus": "1 TP heilen",
+  "pickSpecies": "Pokémon wählen",
+  "pickSpeciesMulti": "Pokémon hinzufügen",
+  "owner": "Trainer",
+  "nickname": "Spitzname",
+  "level": "Level",
+  "maxHp": "Max. TP",
+  "moves": "Attacken",
+  "releaseTeamMon": "Freilassen",
+  "addEncounter": "Begegnung eintragen",
+  "editEncounter": "Begegnung bearbeiten",
+  "logEmpty": "Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.",
+  "logEmptyDm": "Noch keine Begegnungen. Trage ein, wem die Gruppe begegnet ist.",
+  "place": "Ort",
+  "placeHint": "z. B. Route 3, Vertania-Wald",
+  "outcome": "Ausgang",
+  "outcomeSeen": "Gesichtet",
+  "outcomeFought": "Gekämpft",
+  "outcomeCaught": "Gefangen",
+  "outcomeFled": "Geflohen",
+  "outcomeBefriended": "Angefreundet",
+  "revealFromEncounter": "Neue Pokémon im Pokédex freischalten",
+  "audienceTitle": "Wer sieht das?",
+  "audienceVisibleTo": "Sichtbar für",
+  "audienceAll": "Alle",
+  "audienceNobody": "Niemand",
+  "audienceSome": "Nur bestimmte Spieler",
+  "audienceSomeHint": "Z. B. wenn sich die Gruppe getrennt hat",
+  "audienceNoPlayers": "Noch keine Spieler beigetreten.",
+  "broadcastToAll": "Für alle abspielen",
+  "broadcastToSome": "Für bestimmte Spieler …"
 }

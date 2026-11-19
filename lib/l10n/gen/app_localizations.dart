@@ -1009,6 +1009,252 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Verwerfen'**
   String get discard;
+
+  /// No description provided for @navTeam.
+  ///
+  /// In de, this message translates to:
+  /// **'Team'**
+  String get navTeam;
+
+  /// No description provided for @navLog.
+  ///
+  /// In de, this message translates to:
+  /// **'Logbuch'**
+  String get navLog;
+
+  /// No description provided for @yourTeam.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Team'**
+  String get yourTeam;
+
+  /// No description provided for @formerMember.
+  ///
+  /// In de, this message translates to:
+  /// **'Ehemaliges Mitglied'**
+  String get formerMember;
+
+  /// No description provided for @addTeamMon.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon hinzufügen'**
+  String get addTeamMon;
+
+  /// No description provided for @editTeamMon.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon bearbeiten'**
+  String get editTeamMon;
+
+  /// No description provided for @noPlayersYet.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Spieler in der Kampagne.'**
+  String get noPlayersYet;
+
+  /// No description provided for @teamEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Pokémon im Team.'**
+  String get teamEmpty;
+
+  /// No description provided for @levelShort.
+  ///
+  /// In de, this message translates to:
+  /// **'Lv. {level}'**
+  String levelShort(int level);
+
+  /// No description provided for @hpMinus.
+  ///
+  /// In de, this message translates to:
+  /// **'1 TP abziehen'**
+  String get hpMinus;
+
+  /// No description provided for @hpPlus.
+  ///
+  /// In de, this message translates to:
+  /// **'1 TP heilen'**
+  String get hpPlus;
+
+  /// No description provided for @pickSpecies.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon wählen'**
+  String get pickSpecies;
+
+  /// No description provided for @pickSpeciesMulti.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon hinzufügen'**
+  String get pickSpeciesMulti;
+
+  /// No description provided for @owner.
+  ///
+  /// In de, this message translates to:
+  /// **'Trainer'**
+  String get owner;
+
+  /// No description provided for @nickname.
+  ///
+  /// In de, this message translates to:
+  /// **'Spitzname'**
+  String get nickname;
+
+  /// No description provided for @level.
+  ///
+  /// In de, this message translates to:
+  /// **'Level'**
+  String get level;
+
+  /// No description provided for @maxHp.
+  ///
+  /// In de, this message translates to:
+  /// **'Max. TP'**
+  String get maxHp;
+
+  /// No description provided for @moves.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacken'**
+  String get moves;
+
+  /// No description provided for @releaseTeamMon.
+  ///
+  /// In de, this message translates to:
+  /// **'Freilassen'**
+  String get releaseTeamMon;
+
+  /// No description provided for @addEncounter.
+  ///
+  /// In de, this message translates to:
+  /// **'Begegnung eintragen'**
+  String get addEncounter;
+
+  /// No description provided for @editEncounter.
+  ///
+  /// In de, this message translates to:
+  /// **'Begegnung bearbeiten'**
+  String get editEncounter;
+
+  /// No description provided for @logEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.'**
+  String get logEmpty;
+
+  /// No description provided for @logEmptyDm.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Begegnungen. Trage ein, wem die Gruppe begegnet ist.'**
+  String get logEmptyDm;
+
+  /// No description provided for @place.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort'**
+  String get place;
+
+  /// No description provided for @placeHint.
+  ///
+  /// In de, this message translates to:
+  /// **'z. B. Route 3, Vertania-Wald'**
+  String get placeHint;
+
+  /// No description provided for @outcome.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausgang'**
+  String get outcome;
+
+  /// No description provided for @outcomeSeen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesichtet'**
+  String get outcomeSeen;
+
+  /// No description provided for @outcomeFought.
+  ///
+  /// In de, this message translates to:
+  /// **'Gekämpft'**
+  String get outcomeFought;
+
+  /// No description provided for @outcomeCaught.
+  ///
+  /// In de, this message translates to:
+  /// **'Gefangen'**
+  String get outcomeCaught;
+
+  /// No description provided for @outcomeFled.
+  ///
+  /// In de, this message translates to:
+  /// **'Geflohen'**
+  String get outcomeFled;
+
+  /// No description provided for @outcomeBefriended.
+  ///
+  /// In de, this message translates to:
+  /// **'Angefreundet'**
+  String get outcomeBefriended;
+
+  /// No description provided for @revealFromEncounter.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Pokémon im Pokédex freischalten'**
+  String get revealFromEncounter;
+
+  /// No description provided for @audienceTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Wer sieht das?'**
+  String get audienceTitle;
+
+  /// No description provided for @audienceVisibleTo.
+  ///
+  /// In de, this message translates to:
+  /// **'Sichtbar für'**
+  String get audienceVisibleTo;
+
+  /// No description provided for @audienceAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get audienceAll;
+
+  /// No description provided for @audienceNobody.
+  ///
+  /// In de, this message translates to:
+  /// **'Niemand'**
+  String get audienceNobody;
+
+  /// No description provided for @audienceSome.
+  ///
+  /// In de, this message translates to:
+  /// **'Nur bestimmte Spieler'**
+  String get audienceSome;
+
+  /// No description provided for @audienceSomeHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Z. B. wenn sich die Gruppe getrennt hat'**
+  String get audienceSomeHint;
+
+  /// No description provided for @audienceNoPlayers.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Spieler beigetreten.'**
+  String get audienceNoPlayers;
+
+  /// No description provided for @broadcastToAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Für alle abspielen'**
+  String get broadcastToAll;
+
+  /// No description provided for @broadcastToSome.
+  ///
+  /// In de, this message translates to:
+  /// **'Für bestimmte Spieler …'**
+  String get broadcastToSome;
 }
 
 class _AppLocalizationsDelegate
