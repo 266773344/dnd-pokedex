@@ -26,7 +26,8 @@ enum RevealField {
   size,
   gender,
   abilities,
-  stats;
+  stats,
+  cry;
 
   static RevealField? tryParse(String s) {
     for (final f in values) {

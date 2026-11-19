@@ -355,4 +355,54 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get notifyCaughtTitle => 'Pokémon gefangen!';
+
+  @override
+  String get fieldCry => 'Ruf';
+
+  @override
+  String get playCry => 'Ruf abspielen';
+
+  @override
+  String get cryLocked => 'Ruf noch unbekannt';
+
+  @override
+  String get cryModern => 'Modern';
+
+  @override
+  String get cryRetro => 'Retro';
+
+  @override
+  String get cryFailed => 'Ruf konnte nicht geladen werden.';
+
+  @override
+  String get broadcastCry => 'Für die Gruppe abspielen';
+
+  @override
+  String get broadcastSent => 'Der Ruf erklingt bei der Gruppe.';
+
+  @override
+  String get heardCry => 'Ihr hört einen Ruf …';
+
+  @override
+  String get heardCryBody => 'Irgendwo in der Nähe ist ein Pokémon.';
+
+  @override
+  String get offlineCries => 'Alle Rufe herunterladen';
+
+  @override
+  String get offlineCriesSize => 'ca. 17 MB';
+
+  @override
+  String get offlineImages => 'Alle Bilder herunterladen';
+
+  @override
+  String get offlineImagesSize => 'ca. 130 MB – am besten im WLAN';
+
+  @override
+  String offlineProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get offlineDone => 'Fertig – alles offline verfügbar.';
 }

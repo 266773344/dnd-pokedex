@@ -147,6 +147,20 @@ describe('the dex', () => {
   });
 });
 
+describe('cry broadcast', () => {
+  const cry = { speciesKey: '25', legacy: false, nonce: '1', at: serverTimestamp() };
+
+  test('the DM can broadcast and members can listen', async () => {
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/live/cry`), cry));
+    await assertSucceeds(getDoc(doc(db('p1'), `campaigns/${CID}/live/cry`)));
+  });
+
+  test('players cannot broadcast, strangers cannot listen', async () => {
+    await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/live/cry`), cry));
+    await assertFails(getDoc(doc(db('stranger'), `campaigns/${CID}/live/cry`)));
+  });
+});
+
 describe('admin privileges', () => {
   test('players cannot make themselves DM or rename the campaign', async () => {
     await assertFails(updateDoc(doc(db('p1'), 'campaigns', CID), { dmUid: 'p1' }));

@@ -97,6 +97,13 @@ service cloud.firestore {
         allow delete: if signedIn() && (uid == request.auth.uid || isDm(cid));
       }
 
+      // Live events from the DM, e.g. `live/cry` ("you hear a cry …").
+      match /live/{eventId} {
+        allow read: if isMember(cid);
+        allow write: if isDm(cid)
+          && request.resource.data.keys().hasOnly(['speciesKey', 'legacy', 'nonce', 'at']);
+      }
+
       match /dex/{speciesKey} {
         allow read: if isMember(cid);
         allow create, update: if isDm(cid)

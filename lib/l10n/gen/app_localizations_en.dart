@@ -354,4 +354,54 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifyCaughtTitle => 'Pokémon caught!';
+
+  @override
+  String get fieldCry => 'Cry';
+
+  @override
+  String get playCry => 'Play cry';
+
+  @override
+  String get cryLocked => 'Cry still unknown';
+
+  @override
+  String get cryModern => 'Modern';
+
+  @override
+  String get cryRetro => 'Retro';
+
+  @override
+  String get cryFailed => 'Couldn\'t load the cry.';
+
+  @override
+  String get broadcastCry => 'Play for the party';
+
+  @override
+  String get broadcastSent => 'The cry sounds for the party.';
+
+  @override
+  String get heardCry => 'You hear a cry …';
+
+  @override
+  String get heardCryBody => 'A Pokémon is somewhere nearby.';
+
+  @override
+  String get offlineCries => 'Download all cries';
+
+  @override
+  String get offlineCriesSize => 'approx. 17 MB';
+
+  @override
+  String get offlineImages => 'Download all images';
+
+  @override
+  String get offlineImagesSize => 'approx. 130 MB – best on Wi-Fi';
+
+  @override
+  String offlineProgress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String get offlineDone => 'Done – everything is available offline.';
 }

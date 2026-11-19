@@ -13,6 +13,7 @@ String revealFieldLabel(AppLocalizations l, RevealField f) => switch (f) {
   RevealField.gender => l.fieldGender,
   RevealField.abilities => l.fieldAbilities,
   RevealField.stats => l.fieldStats,
+  RevealField.cry => l.fieldCry,
 };
 
 /// DM controls on the detail page: hide / seen / caught, plus individual

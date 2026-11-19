@@ -42,7 +42,56 @@ class DexRepository {
     'fields': [for (final f in fields) f.name],
     'updatedAt': FieldValue.serverTimestamp(),
   });
+
+  DocumentReference<Map<String, dynamic>> _cryDoc(String cid) =>
+      _db.collection('campaigns').doc(cid).collection('live').doc('cry');
+
+  /// Plays a cry on every player's phone (one overwritten doc, no history).
+  Future<void> broadcastCry(
+    String cid,
+    String speciesKey, {
+    bool legacy = false,
+  }) => _cryDoc(cid).set({
+    'speciesKey': speciesKey,
+    'legacy': legacy,
+    'nonce': DateTime.now().microsecondsSinceEpoch.toString(),
+    'at': FieldValue.serverTimestamp(),
+  });
+
+  Stream<CryBroadcast?> watchCryBroadcast(String cid) =>
+      _cryDoc(cid)
+          .snapshots()
+          .map((s) => s.exists ? CryBroadcast.fromJson(s.data()!) : null);
 }
+
+/// The DM's latest "you hear a cry …" broadcast.
+class CryBroadcast {
+  const CryBroadcast({
+    required this.speciesKey,
+    required this.nonce,
+    this.legacy = false,
+  });
+
+  final String speciesKey;
+  final String nonce;
+  final bool legacy;
+
+  factory CryBroadcast.fromJson(Map<String, dynamic> json) => CryBroadcast(
+    speciesKey: json['speciesKey'] as String,
+    nonce: json['nonce'] as String,
+    legacy: json['legacy'] as bool? ?? false,
+  );
+}
+
+/// Whether a broadcast change should be played on this device: never for the
+/// DM, never the value already there when the app connected (so old cries
+/// don't replay on launch), and only once per nonce.
+bool shouldPlayBroadcast(
+  CryBroadcast? previous,
+  CryBroadcast? next, {
+  required bool initialLoad,
+  required bool isDm,
+}) => !isDm && !initialLoad && next != null && next.nonce != previous?.nonce;
 
 final dexRepositoryProvider = Provider<DexRepository>(
   (ref) => DexRepository(ref.watch(firestoreProvider)),

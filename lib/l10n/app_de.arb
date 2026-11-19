@@ -126,5 +126,23 @@
   "confirm": "OK",
   "removedFromCampaign": "Du bist nicht mehr Teil dieser Kampagne.",
   "notifySeenTitle": "Neues Pokémon gesichtet!",
-  "notifyCaughtTitle": "Pokémon gefangen!"
+  "notifyCaughtTitle": "Pokémon gefangen!",
+
+  "fieldCry": "Ruf",
+  "playCry": "Ruf abspielen",
+  "cryLocked": "Ruf noch unbekannt",
+  "cryModern": "Modern",
+  "cryRetro": "Retro",
+  "cryFailed": "Ruf konnte nicht geladen werden.",
+  "broadcastCry": "Für die Gruppe abspielen",
+  "broadcastSent": "Der Ruf erklingt bei der Gruppe.",
+  "heardCry": "Ihr hört einen Ruf …",
+  "heardCryBody": "Irgendwo in der Nähe ist ein Pokémon.",
+  "offlineCries": "Alle Rufe herunterladen",
+  "offlineCriesSize": "ca. 17 MB",
+  "offlineImages": "Alle Bilder herunterladen",
+  "offlineImagesSize": "ca. 130 MB – am besten im WLAN",
+  "offlineProgress": "{done} / {total}",
+  "@offlineProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "offlineDone": "Fertig – alles offline verfügbar."
 }

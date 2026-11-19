@@ -2,8 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app.dart';
+import 'package:pokedex/core/audio/cry_player.dart';
 import 'package:pokedex/core/firebase/firebase_setup.dart';
 import 'package:pokedex/core/locale.dart';
+import 'package:pokedex/core/media_cache.dart';
 import 'package:pokedex/core/session.dart';
 import 'package:pokedex/data/models/campaign.dart';
 import 'package:pokedex/data/models/dex_entry.dart';
@@ -31,6 +33,7 @@ Future<void> pumpApp(
   bool inCampaign = true,
   Map<String, DexEntry> entries = const {},
   bool isMember = true,
+  FakeCryPlayer? cryPlayer,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -54,9 +57,23 @@ Future<void> pumpApp(
         membersProvider.overrideWith((ref) => Stream.value(const [])),
         membershipProvider.overrideWith((ref) => Stream.value(isMember)),
         dexEntriesProvider.overrideWith((ref) => Stream.value(entries)),
+        cryBroadcastProvider.overrideWith((ref) => Stream.value(null)),
+        cryPlayerProvider.overrideWithValue(cryPlayer ?? FakeCryPlayer()),
+        mediaPrefetchEnabledProvider.overrideWithValue(false),
       ],
       child: const PokedexApp(),
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Records what would have been played.
+class FakeCryPlayer implements CryPlayer {
+  final played = <CrySource>[];
+
+  @override
+  Future<void> play(CrySource source) async => played.add(source);
+
+  @override
+  Future<void> stop() async {}
 }

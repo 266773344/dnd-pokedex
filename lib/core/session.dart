@@ -63,3 +63,10 @@ final dexEntriesProvider = StreamProvider<Map<String, DexEntry>>((ref) {
   if (cid == null) return Stream.value(const {});
   return ref.watch(dexRepositoryProvider).watch(cid);
 });
+
+/// The DM's latest cry broadcast ("you hear a cry …").
+final cryBroadcastProvider = StreamProvider<CryBroadcast?>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(null);
+  return ref.watch(dexRepositoryProvider).watchCryBroadcast(cid);
+});

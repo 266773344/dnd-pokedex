@@ -9,6 +9,7 @@ import '../../data/models/species.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../admin/reveal_panel.dart';
+import 'widgets/cry_buttons.dart';
 import 'widgets/species_artwork.dart';
 import 'widgets/type_chip.dart';
 
@@ -119,6 +120,7 @@ class _Header extends StatelessWidget {
             style: text.labelLarge,
           ),
           Text(species.name(context.lang), style: text.headlineMedium),
+          CryButtons(species: species, vis: vis),
           if (vis.shows(RevealField.flavor))
             if (species.genus.resolve(context.lang) case final genus?)
               Text(genus, style: text.bodyMedium),

@@ -110,5 +110,22 @@
   "confirm": "OK",
   "removedFromCampaign": "You are no longer part of this campaign.",
   "notifySeenTitle": "New Pokémon spotted!",
-  "notifyCaughtTitle": "Pokémon caught!"
+  "notifyCaughtTitle": "Pokémon caught!",
+
+  "fieldCry": "Cry",
+  "playCry": "Play cry",
+  "cryLocked": "Cry still unknown",
+  "cryModern": "Modern",
+  "cryRetro": "Retro",
+  "cryFailed": "Couldn't load the cry.",
+  "broadcastCry": "Play for the party",
+  "broadcastSent": "The cry sounds for the party.",
+  "heardCry": "You hear a cry …",
+  "heardCryBody": "A Pokémon is somewhere nearby.",
+  "offlineCries": "Download all cries",
+  "offlineCriesSize": "approx. 17 MB",
+  "offlineImages": "Download all images",
+  "offlineImagesSize": "approx. 130 MB – best on Wi-Fi",
+  "offlineProgress": "{done} / {total}",
+  "offlineDone": "Done – everything is available offline."
 }

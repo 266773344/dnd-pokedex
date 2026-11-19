@@ -745,6 +745,102 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Pokémon gefangen!'**
   String get notifyCaughtTitle;
+
+  /// No description provided for @fieldCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruf'**
+  String get fieldCry;
+
+  /// No description provided for @playCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruf abspielen'**
+  String get playCry;
+
+  /// No description provided for @cryLocked.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruf noch unbekannt'**
+  String get cryLocked;
+
+  /// No description provided for @cryModern.
+  ///
+  /// In de, this message translates to:
+  /// **'Modern'**
+  String get cryModern;
+
+  /// No description provided for @cryRetro.
+  ///
+  /// In de, this message translates to:
+  /// **'Retro'**
+  String get cryRetro;
+
+  /// No description provided for @cryFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Ruf konnte nicht geladen werden.'**
+  String get cryFailed;
+
+  /// No description provided for @broadcastCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Für die Gruppe abspielen'**
+  String get broadcastCry;
+
+  /// No description provided for @broadcastSent.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ruf erklingt bei der Gruppe.'**
+  String get broadcastSent;
+
+  /// No description provided for @heardCry.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihr hört einen Ruf …'**
+  String get heardCry;
+
+  /// No description provided for @heardCryBody.
+  ///
+  /// In de, this message translates to:
+  /// **'Irgendwo in der Nähe ist ein Pokémon.'**
+  String get heardCryBody;
+
+  /// No description provided for @offlineCries.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Rufe herunterladen'**
+  String get offlineCries;
+
+  /// No description provided for @offlineCriesSize.
+  ///
+  /// In de, this message translates to:
+  /// **'ca. 17 MB'**
+  String get offlineCriesSize;
+
+  /// No description provided for @offlineImages.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Bilder herunterladen'**
+  String get offlineImages;
+
+  /// No description provided for @offlineImagesSize.
+  ///
+  /// In de, this message translates to:
+  /// **'ca. 130 MB – am besten im WLAN'**
+  String get offlineImagesSize;
+
+  /// No description provided for @offlineProgress.
+  ///
+  /// In de, this message translates to:
+  /// **'{done} / {total}'**
+  String offlineProgress(int done, int total);
+
+  /// No description provided for @offlineDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertig – alles offline verfügbar.'**
+  String get offlineDone;
 }
 
 class _AppLocalizationsDelegate

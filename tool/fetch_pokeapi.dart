@@ -156,6 +156,7 @@ Future<void> main() async {
       'mythical': s['is_mythical'],
       'abilities': abilities,
       'stats': stats,
+      'legacyCry': (p['cries'] as Map?)?['legacy'] != null,
     };
   });
 

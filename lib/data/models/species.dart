@@ -32,6 +32,7 @@ class Species {
     this.stats = const {},
     this.isCustom = false,
     this.imageUrl,
+    this.legacyCry = false,
   });
 
   /// Stable identifier used for syncing: the dex number as a string for
@@ -59,6 +60,9 @@ class Species {
   final bool isCustom;
   final String? imageUrl;
 
+  /// Whether an original (Gen 1–5) cry exists besides the modern one.
+  final bool legacyCry;
+
   String name(String lang) => names.resolve(lang) ?? '#$number';
 
   double get heightM => heightDm / 10;
@@ -70,6 +74,16 @@ class Species {
       imageUrl ??
       'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/'
           'pokemon/other/official-artwork/$number.png';
+
+  static const _criesBase =
+      'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon';
+
+  /// Modern cry (all mainline species). Null for custom species.
+  String? get cryUrl => isCustom ? null : '$_criesBase/latest/$number.ogg';
+
+  /// Original Gen 1–5 cry, if any.
+  String? get legacyCryUrl =>
+      isCustom || !legacyCry ? null : '$_criesBase/legacy/$number.ogg';
 
   factory Species.fromCatalogJson(Map<String, dynamic> json) {
     final id = json['id'] as int;
@@ -90,6 +104,7 @@ class Species {
         for (final a in json['abilities'] as List? ?? const [])
           SpeciesAbility.fromJson(a as Map<String, dynamic>),
       ],
+      legacyCry: json['legacyCry'] as bool? ?? false,
       stats: (json['stats'] as Map<String, dynamic>? ?? const {}).map(
         (k, v) => MapEntry(k, v as int),
       ),
