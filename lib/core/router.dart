@@ -10,7 +10,7 @@ import '../features/party/encounter_log_screen.dart';
 import '../features/party/team_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/settings/settings_screen.dart';
-import '../features/tools/tools_screen.dart';
+import '../features/map/map_screen.dart';
 import '../features/tools/type_chart_screen.dart';
 import 'responsive/breakpoints.dart';
 import 'session.dart';
@@ -89,22 +89,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/log',
-                builder: (context, state) => const EncounterLogScreen(),
+                path: '/map',
+                builder: (context, state) => const MapScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/tools',
-                builder: (context, state) => const ToolsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'types',
-                    builder: (context, state) => const TypeChartScreen(),
-                  ),
-                ],
+                path: '/log',
+                builder: (context, state) => const EncounterLogScreen(),
               ),
             ],
           ),
@@ -117,6 +111,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'campaign',
                     builder: (context, state) => const CampaignScreen(),
+                  ),
+                  GoRoute(
+                    path: 'types',
+                    builder: (context, state) => const TypeChartScreen(),
                   ),
                 ],
               ),

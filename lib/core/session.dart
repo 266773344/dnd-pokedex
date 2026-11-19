@@ -10,6 +10,8 @@ import '../data/repositories/custom_species_repository.dart';
 import '../data/models/party.dart';
 import '../data/repositories/dex_repository.dart';
 import '../data/repositories/party_repository.dart';
+import '../data/models/region.dart';
+import '../data/repositories/region_repository.dart';
 import 'firebase/firebase_setup.dart';
 import 'locale.dart';
 
@@ -167,3 +169,58 @@ final playersProvider = Provider<List<Member>>((ref) {
       if (m.uid != dmUid) m,
   ];
 });
+
+/// The region map as far as the viewer may see it.
+final regionMapProvider = Provider<AsyncValue<RegionMap>>((ref) {
+  final places = ref.watch(_placesProvider);
+  final routes = ref.watch(_routesProvider);
+  final markers = ref.watch(_markersProvider);
+  if (places case AsyncError(:final error, :final stackTrace)) {
+    return AsyncError(error, stackTrace);
+  }
+  if (!places.hasValue || !routes.hasValue || !markers.hasValue) {
+    return const AsyncLoading();
+  }
+  return AsyncData(
+    RegionMap(
+      places: places.requireValue,
+      routes: routes.requireValue,
+      markers: markers.requireValue,
+    ),
+  );
+});
+
+/// For a player, their uid (queries filter by audience); null for the DM.
+String? _audienceFilter(Ref ref) =>
+    ref.watch(isDmProvider) ? null : ref.watch(_uidProvider);
+
+Stream<List<T>> _regionStream<T>(
+  Ref ref,
+  Stream<List<T>> Function(RegionRepository, String, String?) watch,
+) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  if (ref.watch(_uidProvider) == null) return const Stream.empty();
+  return watch(ref.watch(regionRepositoryProvider), cid, _audienceFilter(ref));
+}
+
+final _placesProvider = StreamProvider<List<MapPlace>>(
+  (ref) => _regionStream(
+    ref,
+    (repo, cid, uid) => repo.watchPlaces(cid, playerUid: uid),
+  ),
+);
+
+final _routesProvider = StreamProvider<List<MapRoute>>(
+  (ref) => _regionStream(
+    ref,
+    (repo, cid, uid) => repo.watchRoutes(cid, playerUid: uid),
+  ),
+);
+
+final _markersProvider = StreamProvider<List<PartyMarker>>(
+  (ref) => _regionStream(
+    ref,
+    (repo, cid, uid) => repo.watchMarkers(cid, playerUid: uid),
+  ),
+);

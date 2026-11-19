@@ -21,9 +21,9 @@ class AdaptiveShell extends StatelessWidget {
     final destinations = [
       (Icons.catching_pokemon_outlined, Icons.catching_pokemon, l.navDex),
       (Icons.backpack_outlined, Icons.backpack, l.navTeam),
+      (Icons.map_outlined, Icons.map, l.navMap),
       (Icons.menu_book_outlined, Icons.menu_book, l.navLog),
-      (Icons.handyman_outlined, Icons.handyman, l.navTools),
-      (Icons.settings_outlined, Icons.settings, l.navSettings),
+      (Icons.more_horiz, Icons.more_horiz, l.navMore),
     ];
     final size = WindowSize.of(context);
 

@@ -284,5 +284,62 @@
   "audienceSomeHint": "Z. B. wenn sich die Gruppe getrennt hat",
   "audienceNoPlayers": "Noch keine Spieler beigetreten.",
   "broadcastToAll": "Für alle abspielen",
-  "broadcastToSome": "Für bestimmte Spieler …"
+  "broadcastToSome": "Für bestimmte Spieler …",
+  "navMap": "Karte",
+  "navMore": "Mehr",
+  "edit": "Bearbeiten",
+  "description": "Beschreibung",
+  "mapNames": "Namen anzeigen",
+  "mapEdit": "Karte bearbeiten",
+  "mapEditHint": "Tippe auf ein freies Feld, um einen Ort anzulegen.",
+  "mapEmptyDm": "Noch leer. Tippe oben auf den Stift, um die Region zu bauen.",
+  "mapEmpty": "Eure Reise beginnt. Euer DM deckt die Region nach und nach auf.",
+  "mapPickMove": "Tippe auf das neue Feld für den Ort.",
+  "mapPickRoute": "Tippe auf den Ort, zu dem die Route führt.",
+  "mapCellTaken": "Dort ist schon ein Ort.",
+  "mapRouteExists": "Diese Orte sind schon verbunden.",
+  "mapNobodyHint": "Ohne Auswahl bleibt es für alle Spieler unentdeckt.",
+  "mapMetHere": "Begegnungen hier",
+  "mapYouAreHere": "Ihr seid hier",
+  "mapGroupHere": "Hier: {names}",
+  "@mapGroupHere": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "mapMoveParty": "Gruppe hierher",
+  "mapMoveSome": "Einzelne Spieler hierher …",
+  "mapMovePlace": "Verschieben",
+  "mapBuildRoute": "Route bauen",
+  "mapRemoveParty": "Gruppe von der Karte nehmen",
+  "mapDeleteTitle": "„{name}“ löschen?",
+  "@mapDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDeleteBody": "Verbundene Routen werden mitgelöscht.",
+  "mapRoute": "Route",
+  "mapFlipRoute": "Knick umdrehen",
+  "mapNewPlace": "Neuer Ort",
+  "mapEditPlace": "Ort bearbeiten",
+  "mapPlaceName": "Name",
+  "mapPlaceKind": "Art",
+  "mapNewRoute": "Neue Route",
+  "mapEditRoute": "Route bearbeiten",
+  "mapRouteName": "Name",
+  "mapRouteNameHint": "z. B. Route 1",
+  "placeCity": "Stadt",
+  "placeTown": "Dorf",
+  "placeLandmark": "Sehenswürdigkeit",
+  "placeCave": "Höhle",
+  "placeForest": "Wald",
+  "placeMountain": "Berg",
+  "placeTower": "Turm",
+  "placeLake": "See",
+  "mapFit": "Bekanntes Gebiet zeigen"
 }

@@ -622,4 +622,141 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get broadcastToSome => 'Für bestimmte Spieler …';
+
+  @override
+  String get navMap => 'Karte';
+
+  @override
+  String get navMore => 'Mehr';
+
+  @override
+  String get edit => 'Bearbeiten';
+
+  @override
+  String get description => 'Beschreibung';
+
+  @override
+  String get mapNames => 'Namen anzeigen';
+
+  @override
+  String get mapEdit => 'Karte bearbeiten';
+
+  @override
+  String get mapEditHint =>
+      'Tippe auf ein freies Feld, um einen Ort anzulegen.';
+
+  @override
+  String get mapEmptyDm =>
+      'Noch leer. Tippe oben auf den Stift, um die Region zu bauen.';
+
+  @override
+  String get mapEmpty =>
+      'Eure Reise beginnt. Euer DM deckt die Region nach und nach auf.';
+
+  @override
+  String get mapPickMove => 'Tippe auf das neue Feld für den Ort.';
+
+  @override
+  String get mapPickRoute => 'Tippe auf den Ort, zu dem die Route führt.';
+
+  @override
+  String get mapCellTaken => 'Dort ist schon ein Ort.';
+
+  @override
+  String get mapRouteExists => 'Diese Orte sind schon verbunden.';
+
+  @override
+  String get mapNobodyHint =>
+      'Ohne Auswahl bleibt es für alle Spieler unentdeckt.';
+
+  @override
+  String get mapMetHere => 'Begegnungen hier';
+
+  @override
+  String get mapYouAreHere => 'Ihr seid hier';
+
+  @override
+  String mapGroupHere(String names) {
+    return 'Hier: $names';
+  }
+
+  @override
+  String get mapMoveParty => 'Gruppe hierher';
+
+  @override
+  String get mapMoveSome => 'Einzelne Spieler hierher …';
+
+  @override
+  String get mapMovePlace => 'Verschieben';
+
+  @override
+  String get mapBuildRoute => 'Route bauen';
+
+  @override
+  String get mapRemoveParty => 'Gruppe von der Karte nehmen';
+
+  @override
+  String mapDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String get mapDeleteBody => 'Verbundene Routen werden mitgelöscht.';
+
+  @override
+  String get mapRoute => 'Route';
+
+  @override
+  String get mapFlipRoute => 'Knick umdrehen';
+
+  @override
+  String get mapNewPlace => 'Neuer Ort';
+
+  @override
+  String get mapEditPlace => 'Ort bearbeiten';
+
+  @override
+  String get mapPlaceName => 'Name';
+
+  @override
+  String get mapPlaceKind => 'Art';
+
+  @override
+  String get mapNewRoute => 'Neue Route';
+
+  @override
+  String get mapEditRoute => 'Route bearbeiten';
+
+  @override
+  String get mapRouteName => 'Name';
+
+  @override
+  String get mapRouteNameHint => 'z. B. Route 1';
+
+  @override
+  String get placeCity => 'Stadt';
+
+  @override
+  String get placeTown => 'Dorf';
+
+  @override
+  String get placeLandmark => 'Sehenswürdigkeit';
+
+  @override
+  String get placeCave => 'Höhle';
+
+  @override
+  String get placeForest => 'Wald';
+
+  @override
+  String get placeMountain => 'Berg';
+
+  @override
+  String get placeTower => 'Turm';
+
+  @override
+  String get placeLake => 'See';
+
+  @override
+  String get mapFit => 'Bekanntes Gebiet zeigen';
 }

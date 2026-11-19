@@ -21,21 +21,32 @@ String audienceLabel(
 }
 
 /// Lets the DM choose who sees something: everyone, or some players.
-/// Returns null when cancelled.
+/// Returns null when cancelled. With [allowNobody] (map places not yet
+/// discovered) no player may be picked, which returns an empty list.
 Future<List<String>?> showAudiencePicker(
   BuildContext context, {
   required List<String> current,
   required List<Member> players,
+  bool allowNobody = false,
 }) => showDialog<List<String>>(
   context: context,
-  builder: (context) => _AudienceDialog(current: current, players: players),
+  builder: (context) => _AudienceDialog(
+    current: current,
+    players: players,
+    allowNobody: allowNobody,
+  ),
 );
 
 class _AudienceDialog extends StatefulWidget {
-  const _AudienceDialog({required this.current, required this.players});
+  const _AudienceDialog({
+    required this.current,
+    required this.players,
+    required this.allowNobody,
+  });
 
   final List<String> current;
   final List<Member> players;
+  final bool allowNobody;
 
   @override
   State<_AudienceDialog> createState() => _AudienceDialogState();
@@ -51,7 +62,7 @@ class _AudienceDialogState extends State<_AudienceDialog> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final valid = _everyone || _selected.isNotEmpty;
+    final valid = _everyone || _selected.isNotEmpty || widget.allowNobody;
     return AlertDialog(
       title: Text(l.audienceTitle),
       contentPadding: const EdgeInsets.symmetric(vertical: 16),
@@ -76,6 +87,14 @@ class _AudienceDialogState extends State<_AudienceDialog> {
             ),
             if (!_everyone) ...[
               const Divider(),
+              if (widget.allowNobody && _selected.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                  child: Text(
+                    l.mapNobodyHint,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ),
               if (widget.players.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(24),
@@ -118,10 +137,12 @@ class AudienceChip extends ConsumerWidget {
     super.key,
     required this.audience,
     required this.onChanged,
+    this.allowNobody = false,
   });
 
   final List<String> audience;
   final ValueChanged<List<String>> onChanged;
+  final bool allowNobody;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -129,7 +150,13 @@ class AudienceChip extends ConsumerWidget {
     final players = ref.watch(playersProvider);
     final everyone = Audience.isEveryone(audience);
     return ActionChip(
-      avatar: Icon(everyone ? Icons.groups_outlined : Icons.person_outline),
+      avatar: Icon(
+        everyone
+            ? Icons.groups_outlined
+            : audience.isEmpty
+            ? Icons.visibility_off_outlined
+            : Icons.person_outline,
+      ),
       label: Text(
         '${l.audienceVisibleTo}: ${audienceLabel(l, audience, players)}',
         overflow: TextOverflow.ellipsis,
@@ -139,6 +166,7 @@ class AudienceChip extends ConsumerWidget {
           context,
           current: audience,
           players: players,
+          allowNobody: allowNobody,
         );
         if (result != null) onChanged(result);
       },

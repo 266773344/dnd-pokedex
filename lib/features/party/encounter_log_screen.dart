@@ -7,6 +7,7 @@ import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../data/models/dex_entry.dart';
 import '../../data/models/party.dart';
+import '../../data/models/region.dart';
 import '../../data/repositories/dex_repository.dart';
 import '../../data/repositories/party_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -109,8 +110,6 @@ class _EncounterCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
-    final catalog = ref.watch(dexCatalogProvider).value;
-    final entries = ref.watch(dexEntriesProvider).value ?? const {};
     final e = encounter;
 
     return Card.outlined(
@@ -138,21 +137,7 @@ class _EncounterCard extends ConsumerWidget {
               ),
               if (e.speciesKeys.isNotEmpty) ...[
                 const SizedBox(height: 8),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final key in e.speciesKeys)
-                      if (catalog?.byKey(key) case final s?
-                          when isDm || entries.containsKey(key))
-                        ActionChip(
-                          label: Text(s.name(context.lang)),
-                          onPressed: () => context.go('/dex/$key'),
-                        )
-                      else
-                        const Chip(label: Text('???')),
-                  ],
-                ),
+                SpeciesChips(e.speciesKeys),
               ],
               if (e.notes.isNotEmpty) ...[
                 const SizedBox(height: 8),
@@ -204,6 +189,7 @@ class _EncounterEditor extends ConsumerStatefulWidget {
 class _EncounterEditorState extends ConsumerState<_EncounterEditor> {
   late var _at = widget.initial.at;
   late final _place = TextEditingController(text: widget.initial.place);
+  final _placeFocus = FocusNode();
   late final _notes = TextEditingController(text: widget.initial.notes);
   late var _species = [...widget.initial.speciesKeys];
   late var _outcome = widget.initial.outcome;
@@ -216,6 +202,7 @@ class _EncounterEditorState extends ConsumerState<_EncounterEditor> {
   @override
   void dispose() {
     _place.dispose();
+    _placeFocus.dispose();
     _notes.dispose();
     super.dispose();
   }
@@ -296,13 +283,58 @@ class _EncounterEditorState extends ConsumerState<_EncounterEditor> {
                   if (picked != null) setState(() => _at = picked);
                 },
               ),
-              TextField(
-                controller: _place,
-                decoration: InputDecoration(
-                  labelText: l.place,
-                  hintText: l.placeHint,
+              RawAutocomplete<String>(
+                textEditingController: _place,
+                focusNode: _placeFocus,
+                optionsBuilder: (value) {
+                  final q = value.text.trim().toLowerCase();
+                  if (q.isEmpty) return const [];
+                  final map = ref.read(regionMapProvider).value;
+                  return {
+                    for (final p in map?.places ?? const <MapPlace>[]) p.name,
+                    for (final r in map?.routes ?? const <MapRoute>[])
+                      if (r.name.isNotEmpty) r.name,
+                  }.where(
+                    (n) => n.toLowerCase().contains(q) && n.toLowerCase() != q,
+                  );
+                },
+                fieldViewBuilder: (context, controller, focus, onSubmit) =>
+                    TextField(
+                      controller: controller,
+                      focusNode: focus,
+                      decoration: InputDecoration(
+                        labelText: l.place,
+                        hintText: l.placeHint,
+                      ),
+                      maxLength: 60,
+                      onSubmitted: (_) => onSubmit(),
+                    ),
+                optionsViewBuilder: (context, onSelected, options) => Align(
+                  alignment: Alignment.topLeft,
+                  child: Material(
+                    elevation: 4,
+                    borderRadius: BorderRadius.circular(8),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxHeight: 200,
+                        maxWidth: 400,
+                      ),
+                      child: ListView(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        children: [
+                          for (final o in options)
+                            ListTile(
+                              dense: true,
+                              leading: const Icon(Icons.place_outlined),
+                              title: Text(o),
+                              onTap: () => onSelected(o),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                maxLength: 60,
               ),
               Wrap(
                 spacing: 6,
@@ -399,6 +431,36 @@ class _EncounterEditorState extends ConsumerState<_EncounterEditor> {
           child: Text(l.cancel),
         ),
         FilledButton(onPressed: _saving ? null : _save, child: Text(l.save)),
+      ],
+    );
+  }
+}
+
+/// Chips for the Pokémon in an encounter; ones the viewer doesn't know yet
+/// show as "???". Tapping a known one opens it in the Pokédex.
+class SpeciesChips extends ConsumerWidget {
+  const SpeciesChips(this.keys, {super.key});
+
+  final List<String> keys;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isDm = ref.watch(isDmProvider);
+    final catalog = ref.watch(dexCatalogProvider).value;
+    final entries = ref.watch(dexEntriesProvider).value ?? const {};
+    return Wrap(
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final key in keys)
+          if (catalog?.byKey(key) case final s?
+              when isDm || entries.containsKey(key))
+            ActionChip(
+              label: Text(s.name(context.lang)),
+              onPressed: () => context.go('/dex/$key'),
+            )
+          else
+            const Chip(label: Text('???')),
       ],
     );
   }

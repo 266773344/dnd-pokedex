@@ -23,9 +23,17 @@ class SettingsScreen extends ConsumerWidget {
     ];
 
     return Scaffold(
-      appBar: AppBar(title: Text(l.navSettings)),
+      appBar: AppBar(title: Text(l.navMore)),
       body: ListView(
         children: [
+          ListTile(
+            leading: const Icon(Icons.grid_on),
+            title: Text(l.typeChart),
+            subtitle: Text(l.typeChartSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/types'),
+          ),
+          const Divider(),
           ListTile(
             leading: const Icon(Icons.groups_outlined),
             title: Text(l.campaign),
