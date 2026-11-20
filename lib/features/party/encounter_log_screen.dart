@@ -292,8 +292,6 @@ class _EncounterEditorState extends ConsumerState<_EncounterEditor> {
                   final map = ref.read(regionMapProvider).value;
                   return {
                     for (final p in map?.places ?? const <MapPlace>[]) p.name,
-                    for (final r in map?.routes ?? const <MapRoute>[])
-                      if (r.name.isNotEmpty) r.name,
                   }.where(
                     (n) => n.toLowerCase().contains(q) && n.toLowerCase() != q,
                   );

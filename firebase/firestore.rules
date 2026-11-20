@@ -10,12 +10,10 @@ rules_version = '2';
 //     live/cry                       { urls, pitch, speed, nonce, at } + audience (DM broadcast)
 //     encounters/{id}                { at, place, speciesKeys, outcome, notes, audience }
 //     team/{id}                      { ownerUid, speciesKey, nickname, level, hp, maxHp, moves, notes }
-//     places/{id}                    { name, kind, x, y, description, audience }
-//     routes/{id}                    { name, from, to, horizontalFirst, description, audience }
-//     markers/{id}                   { placeId, audience }  (where the party is)
-//     region/layout                  { places: [{id, x, y, kind}], routes: [{id, from, to, horizontalFirst}] }
+//     places/{id}                    { name, x, y, description, audience }  (x, y: 0–1 on the region image)
+//     markers/{id}                   { x, y, audience }  (where the party is)
 //   dex, encounters: `audience` is ["all"] or member uids (split party)
-//   places, routes: an empty audience means not discovered yet (fog of war)
+//   places: an empty audience means not discovered yet (fog of war)
 //
 // The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
 // campaign state; players may only manage their own membership.
@@ -64,6 +62,12 @@ service cloud.firestore {
     // Map items may be known to nobody yet.
     function validMapAudience(data) {
       return data.audience is list && data.audience.size() <= 50;
+    }
+
+    // A position on the region image, as fractions of its size.
+    function validSpot(data) {
+      return data.x is number && data.y is number
+        && data.x >= 0 && data.x <= 1 && data.y >= 0 && data.y <= 1;
     }
 
     function validTeamMon(data) {
@@ -186,31 +190,15 @@ service cloud.firestore {
         allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
         allow create, update: if isDm(cid)
           && validName(request.resource.data.name, 60)
-          && request.resource.data.x is int && request.resource.data.y is int
+          && validSpot(request.resource.data)
           && validMapAudience(request.resource.data);
         allow delete: if isDm(cid);
-      }
-
-      match /routes/{id} {
-        allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
-        allow create, update: if isDm(cid)
-          && request.resource.data.from is string
-          && request.resource.data.to is string
-          && validMapAudience(request.resource.data);
-        allow delete: if isDm(cid);
-      }
-
-      // Where everything on the map is, without names, so every player can
-      // see the region's land.
-      match /region/{doc} {
-        allow read: if isMember(cid) || isDm(cid);
-        allow write: if isDm(cid);
       }
 
       match /markers/{id} {
         allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
         allow create, update: if isDm(cid)
-          && request.resource.data.placeId is string
+          && validSpot(request.resource.data)
           && validAudience(request.resource.data);
         allow delete: if isDm(cid);
       }

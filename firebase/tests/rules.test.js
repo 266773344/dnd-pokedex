@@ -257,7 +257,7 @@ describe('trainer icon', () => {
 });
 
 describe('region map', () => {
-  const place = { name: 'Alabastia', kind: 'town', x: 3, y: 4, description: '', audience: [] };
+  const place = { name: 'Alabastia', x: 0.3, y: 0.4, description: '', audience: [] };
   const seen = (uid, col) => getDocs(query(
     collection(db(uid), `campaigns/${CID}/${col}`),
     where('audience', 'array-contains-any', ['all', uid]),
@@ -269,33 +269,21 @@ describe('region map', () => {
   test('undiscovered places stay hidden until the DM reveals them', async () => {
     await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/places/a`), place));
     await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/places/a`), { ...place, x: 'left' }));
+    await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/places/a`), { ...place, x: 3 }));
     await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/places/a`), place));
     await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/places/b`), { ...place, audience: ['p1'] }));
-    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/places/c`), { ...place, audience: ['all'] }));
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/places/c`), { ...place, x: 1, audience: ['all'] }));
     assert.deepEqual((await seen('p1', 'places')).docs.map((d) => d.id).sort(), ['b', 'c']);
     assert.deepEqual((await seen('p2', 'places')).docs.map((d) => d.id), ['c']);
     await assertFails(getDoc(doc(db('p1'), `campaigns/${CID}/places/a`)));
     await assertFails(getDocs(collection(db('p1'), `campaigns/${CID}/places`)));
   });
 
-  test('everyone sees the region layout, only the DM changes it', async () => {
-    const path = `campaigns/${CID}/region/layout`;
-    await assertFails(setDoc(doc(db('p1'), path), { places: [] }));
-    await assertSucceeds(setDoc(doc(db('dm'), path), { places: [{ id: 'a', x: 1, y: 2, kind: 'town' }] }));
-    await assertSucceeds(getDoc(doc(db('p1'), path)));
-    await assertFails(getDoc(doc(db('stranger'), path)));
-  });
-
-  test('routes and party markers follow the same audience', async () => {
-    const route = { name: 'Route 1', from: 'a', to: 'b', audience: ['p2'] };
-    await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/routes/r`), route));
-    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/routes/r`), route));
-    assert.equal((await seen('p1', 'routes')).size, 0);
-    assert.equal((await seen('p2', 'routes')).size, 1);
-
-    const marker = { placeId: 'a', audience: ['p1'] };
+  test('party markers are only seen by their group', async () => {
+    const marker = { x: 0.5, y: 0.25, audience: ['p1'] };
     await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/markers/m`), marker));
     await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/markers/m`), { ...marker, audience: [] }));
+    await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/markers/m`), { audience: ['p1'] }));
     await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/markers/m`), marker));
     assert.equal((await seen('p1', 'markers')).size, 1);
     assert.equal((await seen('p2', 'markers')).size, 0);

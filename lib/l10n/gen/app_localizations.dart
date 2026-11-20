@@ -1295,44 +1295,14 @@ abstract class AppLocalizations {
   /// No description provided for @mapEditHint.
   ///
   /// In de, this message translates to:
-  /// **'Art wählen und auf freie Felder tippen. Halten und ziehen verschiebt einen Ort.'**
+  /// **'Tippe auf die Karte, um eine Stelle zu benennen. Namen lassen sich verschieben.'**
   String get mapEditHint;
 
   /// No description provided for @mapEmptyDm.
   ///
   /// In de, this message translates to:
-  /// **'Noch leer. Tippe oben auf den Stift, um die Region zu bauen.'**
+  /// **'Tippe auf den Stift, um Orte zu benennen, und auf die Stecknadel, um die Gruppe auf die Karte zu setzen.'**
   String get mapEmptyDm;
-
-  /// No description provided for @mapEmpty.
-  ///
-  /// In de, this message translates to:
-  /// **'Eure Reise beginnt. Euer DM deckt die Region nach und nach auf.'**
-  String get mapEmpty;
-
-  /// No description provided for @mapPickMove.
-  ///
-  /// In de, this message translates to:
-  /// **'Tippe auf das neue Feld für den Ort.'**
-  String get mapPickMove;
-
-  /// No description provided for @mapPickRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Tippe auf den Ort, zu dem die Route führt.'**
-  String get mapPickRoute;
-
-  /// No description provided for @mapCellTaken.
-  ///
-  /// In de, this message translates to:
-  /// **'Dort ist schon ein Ort.'**
-  String get mapCellTaken;
-
-  /// No description provided for @mapRouteExists.
-  ///
-  /// In de, this message translates to:
-  /// **'Diese Orte sind schon verbunden.'**
-  String get mapRouteExists;
 
   /// No description provided for @mapNobodyHint.
   ///
@@ -1358,30 +1328,6 @@ abstract class AppLocalizations {
   /// **'Hier: {names}'**
   String mapGroupHere(String names);
 
-  /// No description provided for @mapMoveParty.
-  ///
-  /// In de, this message translates to:
-  /// **'Gruppe hierher'**
-  String get mapMoveParty;
-
-  /// No description provided for @mapMoveSome.
-  ///
-  /// In de, this message translates to:
-  /// **'Einzelne Spieler hierher …'**
-  String get mapMoveSome;
-
-  /// No description provided for @mapMovePlace.
-  ///
-  /// In de, this message translates to:
-  /// **'Verschieben'**
-  String get mapMovePlace;
-
-  /// No description provided for @mapBuildRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Route bauen'**
-  String get mapBuildRoute;
-
   /// No description provided for @mapRemoveParty.
   ///
   /// In de, this message translates to:
@@ -1397,20 +1343,8 @@ abstract class AppLocalizations {
   /// No description provided for @mapDeleteBody.
   ///
   /// In de, this message translates to:
-  /// **'Verbundene Routen werden mitgelöscht.'**
+  /// **'Begegnungen an diesem Ort bleiben erhalten.'**
   String get mapDeleteBody;
-
-  /// No description provided for @mapRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Route'**
-  String get mapRoute;
-
-  /// No description provided for @mapFlipRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Knick umdrehen'**
-  String get mapFlipRoute;
 
   /// No description provided for @mapNewPlace.
   ///
@@ -1430,107 +1364,47 @@ abstract class AppLocalizations {
   /// **'Name'**
   String get mapPlaceName;
 
-  /// No description provided for @mapPlaceKind.
-  ///
-  /// In de, this message translates to:
-  /// **'Art'**
-  String get mapPlaceKind;
-
-  /// No description provided for @mapNewRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Neue Route'**
-  String get mapNewRoute;
-
-  /// No description provided for @mapEditRoute.
-  ///
-  /// In de, this message translates to:
-  /// **'Route bearbeiten'**
-  String get mapEditRoute;
-
-  /// No description provided for @mapRouteName.
-  ///
-  /// In de, this message translates to:
-  /// **'Name'**
-  String get mapRouteName;
-
-  /// No description provided for @mapRouteNameHint.
-  ///
-  /// In de, this message translates to:
-  /// **'z. B. Route 1'**
-  String get mapRouteNameHint;
-
-  /// No description provided for @placeCity.
-  ///
-  /// In de, this message translates to:
-  /// **'Stadt'**
-  String get placeCity;
-
-  /// No description provided for @placeTown.
-  ///
-  /// In de, this message translates to:
-  /// **'Dorf'**
-  String get placeTown;
-
-  /// No description provided for @placeLandmark.
-  ///
-  /// In de, this message translates to:
-  /// **'Sehenswürdigkeit'**
-  String get placeLandmark;
-
-  /// No description provided for @placeCave.
-  ///
-  /// In de, this message translates to:
-  /// **'Höhle'**
-  String get placeCave;
-
-  /// No description provided for @placeForest.
-  ///
-  /// In de, this message translates to:
-  /// **'Wald'**
-  String get placeForest;
-
-  /// No description provided for @placeMountain.
-  ///
-  /// In de, this message translates to:
-  /// **'Berg'**
-  String get placeMountain;
-
-  /// No description provided for @placeTower.
-  ///
-  /// In de, this message translates to:
-  /// **'Turm'**
-  String get placeTower;
-
-  /// No description provided for @placeLake.
-  ///
-  /// In de, this message translates to:
-  /// **'See'**
-  String get placeLake;
-
   /// No description provided for @mapFit.
   ///
   /// In de, this message translates to:
-  /// **'Bekanntes Gebiet zeigen'**
+  /// **'Ganze Karte'**
   String get mapFit;
-
-  /// No description provided for @mapSelectedHint.
-  ///
-  /// In de, this message translates to:
-  /// **'Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.'**
-  String get mapSelectedHint;
-
-  /// No description provided for @mapUndiscovered.
-  ///
-  /// In de, this message translates to:
-  /// **'Noch unerforscht.'**
-  String get mapUndiscovered;
 
   /// No description provided for @pickTrainerIcon.
   ///
   /// In de, this message translates to:
   /// **'Dein Symbol auf der Karte'**
   String get pickTrainerIcon;
+
+  /// No description provided for @mapShowParty.
+  ///
+  /// In de, this message translates to:
+  /// **'Zur Gruppe'**
+  String get mapShowParty;
+
+  /// No description provided for @mapPlaceParty.
+  ///
+  /// In de, this message translates to:
+  /// **'Gruppe auf die Karte setzen'**
+  String get mapPlaceParty;
+
+  /// No description provided for @mapDragPin.
+  ///
+  /// In de, this message translates to:
+  /// **'Zieh die Nadel, um die Gruppe zu bewegen.'**
+  String get mapDragPin;
+
+  /// No description provided for @mapSplit.
+  ///
+  /// In de, this message translates to:
+  /// **'Spieler abspalten …'**
+  String get mapSplit;
+
+  /// No description provided for @mapGather.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle hier sammeln'**
+  String get mapGather;
 }
 
 class _AppLocalizationsDelegate

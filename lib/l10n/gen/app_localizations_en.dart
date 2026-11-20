@@ -641,27 +641,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapEditHint =>
-      'Pick a kind and tap empty squares. Press and drag to move a place.';
+      'Tap the map to name a spot. Drag a name to move it.';
 
   @override
   String get mapEmptyDm =>
-      'Still empty. Tap the pencil above to build your region.';
-
-  @override
-  String get mapEmpty =>
-      'Your journey begins. Your DM reveals the region bit by bit.';
-
-  @override
-  String get mapPickMove => 'Tap the new square for this place.';
-
-  @override
-  String get mapPickRoute => 'Tap the place this route leads to.';
-
-  @override
-  String get mapCellTaken => 'There\'s already a place there.';
-
-  @override
-  String get mapRouteExists => 'These places are already connected.';
+      'Tap the pencil to name places, and the pin to put the party on the map.';
 
   @override
   String get mapNobodyHint =>
@@ -679,18 +663,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mapMoveParty => 'Move party here';
-
-  @override
-  String get mapMoveSome => 'Move some players here …';
-
-  @override
-  String get mapMovePlace => 'Move';
-
-  @override
-  String get mapBuildRoute => 'Build route';
-
-  @override
   String get mapRemoveParty => 'Take party off the map';
 
   @override
@@ -699,13 +671,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get mapDeleteBody => 'Connected routes are deleted too.';
-
-  @override
-  String get mapRoute => 'Route';
-
-  @override
-  String get mapFlipRoute => 'Flip bend';
+  String get mapDeleteBody => 'Encounters logged here are kept.';
 
   @override
   String get mapNewPlace => 'New place';
@@ -717,54 +683,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mapPlaceName => 'Name';
 
   @override
-  String get mapPlaceKind => 'Kind';
-
-  @override
-  String get mapNewRoute => 'New route';
-
-  @override
-  String get mapEditRoute => 'Edit route';
-
-  @override
-  String get mapRouteName => 'Name';
-
-  @override
-  String get mapRouteNameHint => 'e.g. Route 1';
-
-  @override
-  String get placeCity => 'City';
-
-  @override
-  String get placeTown => 'Town';
-
-  @override
-  String get placeLandmark => 'Landmark';
-
-  @override
-  String get placeCave => 'Cave';
-
-  @override
-  String get placeForest => 'Forest';
-
-  @override
-  String get placeMountain => 'Mountain';
-
-  @override
-  String get placeTower => 'Tower';
-
-  @override
-  String get placeLake => 'Lake';
-
-  @override
-  String get mapFit => 'Show known area';
-
-  @override
-  String get mapSelectedHint =>
-      'Tap another place to build a route, or the same one again for details.';
-
-  @override
-  String get mapUndiscovered => 'Not explored yet.';
+  String get mapFit => 'Whole map';
 
   @override
   String get pickTrainerIcon => 'Your symbol on the map';
+
+  @override
+  String get mapShowParty => 'Go to party';
+
+  @override
+  String get mapPlaceParty => 'Put the party on the map';
+
+  @override
+  String get mapDragPin => 'Drag the pin to move the party.';
+
+  @override
+  String get mapSplit => 'Split off players …';
+
+  @override
+  String get mapGather => 'Gather everyone here';
 }

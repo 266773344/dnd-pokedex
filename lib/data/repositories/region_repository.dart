@@ -5,7 +5,7 @@ import '../../core/firebase/firebase_setup.dart';
 import '../models/dex_entry.dart';
 import '../models/region.dart';
 
-/// The region map: places, routes and party markers (DM writes).
+/// The region map: named places and party markers (DM writes).
 class RegionRepository {
   RegionRepository(this._db);
 
@@ -16,8 +16,6 @@ class RegionRepository {
 
   CollectionReference<Map<String, dynamic>> _places(String cid) =>
       _col(cid, 'places');
-  CollectionReference<Map<String, dynamic>> _routes(String cid) =>
-      _col(cid, 'routes');
   CollectionReference<Map<String, dynamic>> _markers(String cid) =>
       _col(cid, 'markers');
 
@@ -39,50 +37,8 @@ class RegionRepository {
   Stream<List<MapPlace>> watchPlaces(String cid, {String? playerUid}) =>
       _watch(_places(cid), playerUid, MapPlace.fromJson);
 
-  Stream<List<MapRoute>> watchRoutes(String cid, {String? playerUid}) =>
-      _watch(_routes(cid), playerUid, MapRoute.fromJson);
-
   Stream<List<PartyMarker>> watchMarkers(String cid, {String? playerUid}) =>
       _watch(_markers(cid), playerUid, PartyMarker.fromJson);
-
-  DocumentReference<Map<String, dynamic>> _layout(String cid) =>
-      _col(cid, 'region').doc('layout');
-
-  /// Positions of everything (no names), readable by every member.
-  Stream<RegionLayout?> watchLayout(String cid) =>
-      _layout(cid)
-          .snapshots()
-          .map((d) => d.exists ? RegionLayout.fromJson(d.data()) : null);
-
-  Future<void> saveLayout(String cid, RegionLayout layout) =>
-      _layout(cid).set(layout.toJson());
-
-  /// Shows or hides [place]; routes to places its viewers already know are
-  /// revealed with it, so they see how to get there.
-  Future<void> setPlaceAudience(
-    String cid,
-    MapPlace place,
-    List<String> audience,
-    RegionMap map,
-  ) {
-    final batch = _db.batch()
-      ..update(_places(cid).doc(place.id), {'audience': audience});
-    for (final r in map.routes) {
-      final otherId = r.fromId == place.id
-          ? r.toId
-          : r.toId == place.id
-          ? r.fromId
-          : null;
-      final other = otherId == null ? null : map.placeById(otherId);
-      if (other == null || other.hidden) continue;
-      final sees = MapAudience.intersect(audience, other.audience);
-      if (sees.isEmpty || MapAudience.covers(r.audience, sees)) continue;
-      batch.update(_routes(cid).doc(r.id), {
-        'audience': MapAudience.union(r.audience, sees),
-      });
-    }
-    return batch.commit();
-  }
 
   /// Saves [p]; a new one when its id is empty. Returns the id.
   Future<String> savePlace(String cid, MapPlace p) async {
@@ -91,97 +47,57 @@ class RegionRepository {
     return ref.id;
   }
 
-  Future<String> saveRoute(String cid, MapRoute r) async {
-    final ref = r.id.isEmpty ? _routes(cid).doc() : _routes(cid).doc(r.id);
-    await ref.set(r.toJson());
-    return ref.id;
-  }
+  Future<void> movePlace(String cid, String id, double x, double y) =>
+      _places(cid).doc(id).update({'x': x, 'y': y});
 
-  Future<void> deleteRoute(String cid, String id) =>
-      _routes(cid).doc(id).delete();
+  Future<void> setPlaceAudience(String cid, String id, List<String> a) =>
+      _places(cid).doc(id).update({'audience': a});
 
-  /// Deletes a place with its routes and any party marker on it.
-  Future<void> deletePlace(String cid, String id, RegionMap map) {
-    final batch = _db.batch()..delete(_places(cid).doc(id));
-    for (final r in map.routes) {
-      if (r.fromId == id || r.toId == id) batch.delete(_routes(cid).doc(r.id));
-    }
+  Future<void> deletePlace(String cid, String id) =>
+      _places(cid).doc(id).delete();
+
+  /// Puts the whole party, as one group, at ([x], [y]).
+  Future<void> placeParty(String cid, double x, double y, RegionMap map) {
+    final batch = _db.batch();
     for (final m in map.markers) {
-      if (m.placeId == id) batch.delete(_markers(cid).doc(m.id));
+      if (m.id != 'party') batch.delete(_markers(cid).doc(m.id));
     }
+    batch.set(
+      _markers(cid).doc('party'),
+      PartyMarker(id: 'party', x: x, y: y).toJson(),
+    );
     return batch.commit();
   }
 
-  /// Moves [group] (everyone, or some player uids) to [placeId].
-  ///
-  /// Those players leave their current markers, and groups that end up all
-  /// in one place merge back into a single party. The place, and a route
-  /// from where the group was, are revealed to the group.
-  Future<void> moveParty(
+  Future<void> moveMarker(String cid, String id, double x, double y) =>
+      _markers(cid).doc(id).update({'x': x, 'y': y});
+
+  /// Splits [group] off the players at [from] into a pin of their own,
+  /// right next to it.
+  Future<void> splitParty(
     String cid, {
-    required String placeId,
+    required PartyMarker from,
     required List<String> group,
     required List<String> playerUids,
-    required RegionMap map,
   }) {
-    final everyone = Audience.isEveryone(group);
-    Set<String> members(List<String> a) =>
-        Audience.isEveryone(a) ? playerUids.toSet() : a.toSet();
-    final moving = everyone ? playerUids.toSet() : group.toSet();
-
-    // Groups after the move: placeId -> uids.
-    final from = <String>{};
-    final next = <(String, Set<String>)>[];
-    for (final m in map.markers) {
-      final inGroup = members(m.audience);
-      if (inGroup.any(moving.contains) || everyone) from.add(m.placeId);
-      final rest = inGroup.difference(moving);
-      if (rest.isNotEmpty) next.add((m.placeId, rest));
-    }
-    next.add((placeId, moving));
-
-    final batch = _db.batch();
-    final places = {for (final (p, _) in next) p};
-    final merged = everyone || places.length == 1;
-    for (final m in map.markers) {
-      if (!(merged && m.id == 'party')) batch.delete(_markers(cid).doc(m.id));
-    }
-    if (merged) {
-      batch.set(
-        _markers(cid).doc('party'),
-        PartyMarker(id: 'party', placeId: placeId).toJson(),
-      );
-    } else {
-      // One marker per place, merging groups that share it.
-      for (final p in places) {
-        final uids = {
-          for (final (q, u) in next)
-            if (q == p) ...u,
-        }.toList()..sort();
-        batch.set(
-          _markers(cid).doc(),
-          PartyMarker(id: '', placeId: p, audience: uids).toJson(),
-        );
-      }
-    }
-
-    final seenBy = everyone ? Audience.all : (moving.toList()..sort());
-    if (map.placeById(placeId) case final place?) {
-      if (!MapAudience.covers(place.audience, seenBy)) {
-        batch.update(_places(cid).doc(placeId), {
-          'audience': MapAudience.union(place.audience, seenBy),
-        });
-      }
-    }
-    for (final r in map.routes) {
-      if (from.any((f) => r.connects(f, placeId)) &&
-          !MapAudience.covers(r.audience, seenBy)) {
-        batch.update(_routes(cid).doc(r.id), {
-          'audience': MapAudience.union(r.audience, seenBy),
-        });
-      }
-    }
-    return batch.commit();
+    final here = from.members(playerUids);
+    final moving = [
+      for (final u in here)
+        if (group.contains(u)) u,
+    ]..sort();
+    final staying = [
+      for (final u in here)
+        if (!group.contains(u)) u,
+    ]..sort();
+    if (moving.isEmpty || staying.isEmpty) return Future.value();
+    final x = from.x < 0.95 ? from.x + 0.03 : from.x - 0.03;
+    return (_db.batch()
+          ..update(_markers(cid).doc(from.id), {'audience': staying})
+          ..set(
+            _markers(cid).doc(),
+            PartyMarker(id: '', x: x, y: from.y, audience: moving).toJson(),
+          ))
+        .commit();
   }
 
   /// Takes the party off the map.

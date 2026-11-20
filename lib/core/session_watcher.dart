@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/models/dex_entry.dart';
 import '../data/repositories/dex_repository.dart';
-import '../data/repositories/region_repository.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'firebase/firebase_setup.dart';
 import 'audio/cry_player.dart';
@@ -134,26 +133,6 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
         .whenComplete(() => _backfilling = false);
   }
 
-  var _syncingLayout = false;
-
-  /// Keeps the shared layout (what players' land is drawn from) in step
-  /// with the DM's map.
-  void _syncLayout() {
-    final cid = ref.read(currentCampaignIdProvider);
-    if (_syncingLayout || cid == null || !ref.read(isDmProvider)) return;
-    final map = ref.read(regionMapProvider).value;
-    final stored = ref.read(regionLayoutDocProvider);
-    if (map == null || !stored.hasValue) return;
-    if (stored.value == map.layout) return;
-    if (stored.value == null && map.layout.isEmpty) return;
-    _syncingLayout = true;
-    ref
-        .read(regionRepositoryProvider)
-        .saveLayout(cid, map.layout)
-        .catchError((Object _) {})
-        .whenComplete(() => _syncingLayout = false);
-  }
-
   void _onCampaignError(Object error) {
     if (error is FirebaseException && error.code == 'permission-denied') {
       _onRemoved();
@@ -177,8 +156,6 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
         _prefetch(null, ref.read(dexEntriesProvider).value);
       }
     });
-    ref.listen(regionMapProvider, (_, _) => _syncLayout());
-    ref.listen(regionLayoutDocProvider, (_, _) => _syncLayout());
     ref.listen(campaignProvider, (_, next) {
       if (next.hasError) _onCampaignError(next.error!);
     });

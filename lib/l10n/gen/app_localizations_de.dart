@@ -643,27 +643,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mapEditHint =>
-      'Art wählen und auf freie Felder tippen. Halten und ziehen verschiebt einen Ort.';
+      'Tippe auf die Karte, um eine Stelle zu benennen. Namen lassen sich verschieben.';
 
   @override
   String get mapEmptyDm =>
-      'Noch leer. Tippe oben auf den Stift, um die Region zu bauen.';
-
-  @override
-  String get mapEmpty =>
-      'Eure Reise beginnt. Euer DM deckt die Region nach und nach auf.';
-
-  @override
-  String get mapPickMove => 'Tippe auf das neue Feld für den Ort.';
-
-  @override
-  String get mapPickRoute => 'Tippe auf den Ort, zu dem die Route führt.';
-
-  @override
-  String get mapCellTaken => 'Dort ist schon ein Ort.';
-
-  @override
-  String get mapRouteExists => 'Diese Orte sind schon verbunden.';
+      'Tippe auf den Stift, um Orte zu benennen, und auf die Stecknadel, um die Gruppe auf die Karte zu setzen.';
 
   @override
   String get mapNobodyHint =>
@@ -681,18 +665,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get mapMoveParty => 'Gruppe hierher';
-
-  @override
-  String get mapMoveSome => 'Einzelne Spieler hierher …';
-
-  @override
-  String get mapMovePlace => 'Verschieben';
-
-  @override
-  String get mapBuildRoute => 'Route bauen';
-
-  @override
   String get mapRemoveParty => 'Gruppe von der Karte nehmen';
 
   @override
@@ -701,13 +673,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get mapDeleteBody => 'Verbundene Routen werden mitgelöscht.';
-
-  @override
-  String get mapRoute => 'Route';
-
-  @override
-  String get mapFlipRoute => 'Knick umdrehen';
+  String get mapDeleteBody => 'Begegnungen an diesem Ort bleiben erhalten.';
 
   @override
   String get mapNewPlace => 'Neuer Ort';
@@ -719,54 +685,23 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mapPlaceName => 'Name';
 
   @override
-  String get mapPlaceKind => 'Art';
-
-  @override
-  String get mapNewRoute => 'Neue Route';
-
-  @override
-  String get mapEditRoute => 'Route bearbeiten';
-
-  @override
-  String get mapRouteName => 'Name';
-
-  @override
-  String get mapRouteNameHint => 'z. B. Route 1';
-
-  @override
-  String get placeCity => 'Stadt';
-
-  @override
-  String get placeTown => 'Dorf';
-
-  @override
-  String get placeLandmark => 'Sehenswürdigkeit';
-
-  @override
-  String get placeCave => 'Höhle';
-
-  @override
-  String get placeForest => 'Wald';
-
-  @override
-  String get placeMountain => 'Berg';
-
-  @override
-  String get placeTower => 'Turm';
-
-  @override
-  String get placeLake => 'See';
-
-  @override
-  String get mapFit => 'Bekanntes Gebiet zeigen';
-
-  @override
-  String get mapSelectedHint =>
-      'Tippe einen anderen Ort an, um eine Route zu bauen – oder denselben nochmal für Details.';
-
-  @override
-  String get mapUndiscovered => 'Noch unerforscht.';
+  String get mapFit => 'Ganze Karte';
 
   @override
   String get pickTrainerIcon => 'Dein Symbol auf der Karte';
+
+  @override
+  String get mapShowParty => 'Zur Gruppe';
+
+  @override
+  String get mapPlaceParty => 'Gruppe auf die Karte setzen';
+
+  @override
+  String get mapDragPin => 'Zieh die Nadel, um die Gruppe zu bewegen.';
+
+  @override
+  String get mapSplit => 'Spieler abspalten …';
+
+  @override
+  String get mapGather => 'Alle hier sammeln';
 }

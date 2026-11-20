@@ -26,6 +26,10 @@ synced live via Firebase.
   custom Pokémon once it has been revealed.
 - Artwork and cries are cached on disk; Settings can pre-download all of them
   for offline play.
+- The **region map** is the artwork in `assets/images/region.webp`. The DM
+  names spots on it (floating labels, hidden until revealed to some or all
+  players) and drags the party's pin around; a split party gets one pin per
+  group. Positions are stored as fractions of the image.
 - `firebase/firestore.rules` enforces all of this server-side.
 
 ## Develop
@@ -88,7 +92,7 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 | 4b. Cries (play, retro toggle, unlockable, DM broadcast), offline download | done |
 | 5. Custom species editor, DM notes & D&D stats | done |
 | 6. Player collections, encounter log, split-party visibility | done |
-| 7. Classic region map (cities, routes, party markers, fog of war) | done |
+| 7. Region map (image, floating place names, party pins, fog of war) | done |
 | 8. Quests, QR join, polish | next |
 
 ## Legal

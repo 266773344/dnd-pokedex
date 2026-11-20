@@ -170,35 +170,16 @@ final playersProvider = Provider<List<Member>>((ref) {
   ];
 });
 
-/// The stored layout of the whole region (positions only).
-final regionLayoutDocProvider = StreamProvider<RegionLayout?>((ref) {
-  final cid = ref.watch(currentCampaignIdProvider);
-  if (cid == null) return Stream.value(null);
-  return ref.watch(regionRepositoryProvider).watchLayout(cid);
-});
-
-/// The region map as far as the viewer may see it. The DM knows the whole
-/// layout; players get it from the stored layout document.
+/// The region map as far as the viewer may see it.
 final regionMapProvider = Provider<AsyncValue<RegionMap>>((ref) {
   final places = ref.watch(_placesProvider);
-  final routes = ref.watch(_routesProvider);
   final markers = ref.watch(_markersProvider);
-  final stored = ref.watch(isDmProvider)
-      ? null
-      : ref.watch(regionLayoutDocProvider).value;
   if (places case AsyncError(:final error, :final stackTrace)) {
     return AsyncError(error, stackTrace);
   }
-  if (!places.hasValue || !routes.hasValue || !markers.hasValue) {
-    return const AsyncLoading();
-  }
+  if (!places.hasValue || !markers.hasValue) return const AsyncLoading();
   return AsyncData(
-    RegionMap(
-      places: places.requireValue,
-      routes: routes.requireValue,
-      markers: markers.requireValue,
-      layout: stored == null || stored.isEmpty ? null : stored,
-    ),
+    RegionMap(places: places.requireValue, markers: markers.requireValue),
   );
 });
 
@@ -220,13 +201,6 @@ final _placesProvider = StreamProvider<List<MapPlace>>(
   (ref) => _regionStream(
     ref,
     (repo, cid, uid) => repo.watchPlaces(cid, playerUid: uid),
-  ),
-);
-
-final _routesProvider = StreamProvider<List<MapRoute>>(
-  (ref) => _regionStream(
-    ref,
-    (repo, cid, uid) => repo.watchRoutes(cid, playerUid: uid),
   ),
 );
 
