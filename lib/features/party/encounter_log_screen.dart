@@ -31,8 +31,8 @@ IconData outcomeIcon(EncounterOutcome o) => switch (o) {
 };
 
 /// The session log: what the party met, where and how it ended.
-class EncounterLogScreen extends ConsumerWidget {
-  const EncounterLogScreen({super.key});
+class EncounterList extends ConsumerWidget {
+  const EncounterList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -41,62 +41,47 @@ class EncounterLogScreen extends ConsumerWidget {
     final log = ref.watch(encountersProvider);
     final day = DateFormat.yMMMMEEEEd(context.lang);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.navLog)),
-      floatingActionButton: isDm
-          ? FloatingActionButton.extended(
-              onPressed: () => showEncounterEditor(
-                context,
-                Encounter(id: '', at: DateTime.now()),
-              ),
-              icon: const Icon(Icons.add),
-              label: Text(l.addEncounter),
-            )
-          : null,
-      body: switch (log) {
-        AsyncError(:final error) => Center(
-          child: Text(l.errorGeneric('$error')),
-        ),
-        AsyncData(value: final list) when list.isEmpty => Center(
-          child: Padding(
-            padding: const EdgeInsets.all(32),
-            child: Text(
-              isDm ? l.logEmptyDm : l.logEmpty,
-              textAlign: TextAlign.center,
-            ),
+    return switch (log) {
+      AsyncError(:final error) => Center(child: Text(l.errorGeneric('$error'))),
+      AsyncData(value: final list) when list.isEmpty => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Text(
+            isDm ? l.logEmptyDm : l.logEmpty,
+            textAlign: TextAlign.center,
           ),
         ),
-        AsyncData(value: final list) => Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 900),
-            child: ListView.builder(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
-              itemCount: list.length,
-              itemBuilder: (context, i) {
-                final e = list[i];
-                final newDay =
-                    i == 0 || !DateUtils.isSameDay(list[i - 1].at, e.at);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (newDay)
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-                        child: Text(
-                          day.format(e.at),
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
+      ),
+      AsyncData(value: final list) => Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView.builder(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 96),
+            itemCount: list.length,
+            itemBuilder: (context, i) {
+              final e = list[i];
+              final newDay =
+                  i == 0 || !DateUtils.isSameDay(list[i - 1].at, e.at);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (newDay)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
+                      child: Text(
+                        day.format(e.at),
+                        style: Theme.of(context).textTheme.titleSmall,
                       ),
-                    _EncounterCard(encounter: e, isDm: isDm),
-                  ],
-                );
-              },
-            ),
+                    ),
+                  _EncounterCard(encounter: e, isDm: isDm),
+                ],
+              );
+            },
           ),
         ),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
-    );
+      ),
+      _ => const Center(child: CircularProgressIndicator()),
+    };
   }
 }
 

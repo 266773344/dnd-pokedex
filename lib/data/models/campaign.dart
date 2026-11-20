@@ -32,6 +32,7 @@ class Member {
     required this.displayName,
     this.joinedAt,
     this.icon = TrainerIcon.pokeball,
+    this.joinCode,
   });
 
   final String uid;
@@ -41,6 +42,9 @@ class Member {
   /// Shown in the player's map pin.
   final TrainerIcon icon;
 
+  /// The code a player joined with; null for whoever joined as the DM.
+  final String? joinCode;
+
   factory Member.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data()!;
     return Member(
@@ -48,6 +52,7 @@ class Member {
       displayName: d['displayName'] as String,
       joinedAt: (d['joinedAt'] as Timestamp?)?.toDate(),
       icon: TrainerIcon.parse(d['icon']),
+      joinCode: d['joinCode'] as String?,
     );
   }
 }

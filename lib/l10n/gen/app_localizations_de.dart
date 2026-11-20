@@ -704,4 +704,112 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mapGather => 'Alle hier sammeln';
+
+  @override
+  String get logEncounters => 'Begegnungen';
+
+  @override
+  String get logQuests => 'Aufträge';
+
+  @override
+  String get questAdd => 'Auftrag eintragen';
+
+  @override
+  String get questNew => 'Neuer Eintrag';
+
+  @override
+  String get questEdit => 'Eintrag bearbeiten';
+
+  @override
+  String get questTitle => 'Titel';
+
+  @override
+  String get questKindQuest => 'Auftrag';
+
+  @override
+  String get questKindRumor => 'Gerücht';
+
+  @override
+  String get questOpen => 'Offen';
+
+  @override
+  String get questDone => 'Erledigt';
+
+  @override
+  String get questFailed => 'Gescheitert';
+
+  @override
+  String get questsOpen => 'Offene Aufträge';
+
+  @override
+  String get questsRumors => 'Gerüchte';
+
+  @override
+  String questsFinished(int count) {
+    return 'Abgeschlossen ($count)';
+  }
+
+  @override
+  String get questsEmpty => 'Noch keine Aufträge. Haltet die Ohren offen!';
+
+  @override
+  String get questsEmptyDm =>
+      'Noch leer. Trag Aufträge und Gerüchte ein, die die Gruppe aufschnappt.';
+
+  @override
+  String get questDraft => 'Entwurf – noch für niemanden sichtbar';
+
+  @override
+  String questDeleteTitle(String title) {
+    return '„$title“ löschen?';
+  }
+
+  @override
+  String get notifyQuestTitle => 'Logbuch';
+
+  @override
+  String notifyNewQuest(String title) {
+    return 'Neuer Auftrag: $title';
+  }
+
+  @override
+  String notifyNewRumor(String title) {
+    return 'Neues Gerücht: $title';
+  }
+
+  @override
+  String notifyQuestDone(String title) {
+    return 'Auftrag erledigt: $title';
+  }
+
+  @override
+  String notifyQuestFailed(String title) {
+    return 'Auftrag gescheitert: $title';
+  }
+
+  @override
+  String get showJoinQr => 'QR-Code zeigen';
+
+  @override
+  String get joinQrHint =>
+      'Neue Spieler scannen den Code auf dem Startbildschirm.';
+
+  @override
+  String get scanJoinQr => 'QR-Code scannen';
+
+  @override
+  String get scanHint => 'Halte die Kamera auf den QR-Code deines DMs.';
+
+  @override
+  String get scanWrongCode => 'Das ist kein Beitrittscode für diese App.';
+
+  @override
+  String get cameraDenied =>
+      'Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.';
+
+  @override
+  String get cameraError => 'Die Kamera konnte nicht gestartet werden.';
+
+  @override
+  String get close => 'Schließen';
 }

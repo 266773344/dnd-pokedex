@@ -2,7 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/models/campaign.dart';
 import '../data/models/dex_entry.dart';
+import '../data/models/quest.dart';
+import '../data/repositories/campaign_repository.dart';
 import '../data/repositories/dex_repository.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'firebase/firebase_setup.dart';
@@ -23,9 +26,18 @@ List<(String key, DexLevel level)> dexDiscoveries(
       (key, e.level),
 ];
 
+/// Members left behind by an earlier DM device: they joined as the DM (no
+/// join code) but aren't the DM any more, e.g. after a recovery.
+List<Member> formerDmMembers(List<Member> members, String dmUid) => [
+  for (final m in members)
+    if (m.uid != dmUid && m.joinCode == null) m,
+];
+
 /// Wraps the signed-in part of the app:
 /// - tells players about newly revealed Pokémon (snackbar in foreground,
 ///   system notification in background),
+/// - tells players about new and finished quests,
+/// - removes the DM's old devices from the party after a recovery,
 /// - drops the campaign locally when this device was removed from it.
 class SessionWatcher extends ConsumerStatefulWidget {
   const SessionWatcher({super.key, required this.child});
@@ -133,6 +145,52 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
         .whenComplete(() => _backfilling = false);
   }
 
+  void _onQuestsChanged(
+    AsyncValue<List<Quest>>? prev,
+    AsyncValue<List<Quest>> next,
+  ) {
+    final before = prev?.value;
+    final after = next.value;
+    if (before == null || after == null || ref.read(isDmProvider)) return;
+    final news = questNews(before, after);
+    if (news.isEmpty) return;
+    final l = AppLocalizations.of(context);
+    final lines = [
+      for (final (q, what) in news)
+        switch (what) {
+          QuestNews.added when q.kind == QuestKind.rumor => l.notifyNewRumor(
+            q.title,
+          ),
+          QuestNews.added => l.notifyNewQuest(q.title),
+          QuestNews.done => l.notifyQuestDone(q.title),
+          QuestNews.failed => l.notifyQuestFailed(q.title),
+        },
+    ];
+    if (WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed) {
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(lines.join('\n'))));
+    } else {
+      DiscoveryNotifications.show(l.notifyQuestTitle, lines.join('\n'));
+    }
+  }
+
+  final _removing = <String>{};
+
+  void _removeFormerDm() {
+    final cid = ref.read(currentCampaignIdProvider);
+    final campaign = ref.read(campaignProvider).value;
+    final members = ref.read(membersProvider).value;
+    if (cid == null || campaign == null || members == null) return;
+    if (!ref.read(isDmProvider)) return;
+    final repo = ref.read(campaignRepositoryProvider);
+    for (final m in formerDmMembers(members, campaign.dmUid)) {
+      if (!_removing.add(m.uid)) continue;
+      repo.removeMember(cid, m.uid).catchError((Object _) {
+        _removing.remove(m.uid);
+      });
+    }
+  }
+
   void _onCampaignError(Object error) {
     if (error is FirebaseException && error.code == 'permission-denied') {
       _onRemoved();
@@ -156,8 +214,11 @@ class _SessionWatcherState extends ConsumerState<SessionWatcher> {
         _prefetch(null, ref.read(dexEntriesProvider).value);
       }
     });
+    ref.listen(questsProvider, _onQuestsChanged);
+    ref.listen(membersProvider, (_, _) => _removeFormerDm());
     ref.listen(campaignProvider, (_, next) {
       if (next.hasError) _onCampaignError(next.error!);
+      _removeFormerDm();
     });
     ref.listen(membershipProvider, (_, next) {
       if (next.value == false) _onRemoved();

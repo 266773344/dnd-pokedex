@@ -12,8 +12,9 @@ rules_version = '2';
 //     team/{id}                      { ownerUid, speciesKey, nickname, level, hp, maxHp, moves, notes }
 //     places/{id}                    { name, x, y, description, audience }  (x, y: 0–1 on the region image)
 //     markers/{id}                   { x, y, audience }  (where the party is)
+//     quests/{id}                    { title, kind, status, description, place, audience, createdAt }
 //   dex, encounters: `audience` is ["all"] or member uids (split party)
-//   places: an empty audience means not discovered yet (fog of war)
+//   places, quests: an empty audience means not discovered yet (fog of war)
 //
 // The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
 // campaign state; players may only manage their own membership.
@@ -182,6 +183,17 @@ service cloud.firestore {
         allow create, update: if isDm(cid)
           && request.resource.data.speciesKeys is list
           && validAudience(request.resource.data);
+        allow delete: if isDm(cid);
+      }
+
+      // The quest and rumour log. An empty audience is a DM draft.
+      match /quests/{id} {
+        allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
+        allow create, update: if isDm(cid)
+          && validName(request.resource.data.title, 80)
+          && request.resource.data.kind in ['quest', 'rumor']
+          && request.resource.data.status in ['open', 'done', 'failed']
+          && validMapAudience(request.resource.data);
         allow delete: if isDm(cid);
       }
 

@@ -69,6 +69,23 @@ class CampaignRepository {
   static String normalizeJoinCode(String code) =>
       code.toUpperCase().replaceAll(RegExp(r'[^A-Z0-9]'), '');
 
+  /// What a join QR code holds.
+  static const joinLinkPrefix = 'pokedex-join:';
+
+  static String joinLink(String code) => '$joinLinkPrefix$code';
+
+  /// The join code in a scanned QR code (a join link or a bare code), or
+  /// null if it isn't one.
+  static String? joinCodeFromScan(String raw) {
+    final text = raw.trim();
+    final code = normalizeJoinCode(
+      text.startsWith(joinLinkPrefix)
+          ? text.substring(joinLinkPrefix.length)
+          : text,
+    );
+    return code.length == joinCodeLength && text.length <= 40 ? code : null;
+  }
+
   Future<DmCredentials> create({
     required String name,
     required String displayName,

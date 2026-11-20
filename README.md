@@ -30,6 +30,14 @@ synced live via Firebase.
   names spots on it (floating labels, hidden until revealed to some or all
   players) and drags the party's pin around; a split party gets one pin per
   group. Positions are stored as fractions of the image.
+- The **Logbuch** tab has the encounter log and the **quest log**: quests and
+  rumours the DM writes (open / done / failed), shared with everyone, some
+  players, or nobody yet (draft). Players get a snackbar or notification when
+  one is added or finished.
+- Players can **join by QR code**: the DM shows it next to the join code
+  (*Kampagne*), players scan it from the welcome screen.
+- After a DM recovery, the DM's old device is removed from the party
+  automatically.
 - `firebase/firestore.rules` enforces all of this server-side.
 
 ## Develop
@@ -93,7 +101,7 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 | 5. Custom species editor, DM notes & D&D stats | done |
 | 6. Player collections, encounter log, split-party visibility | done |
 | 7. Region map (image, floating place names, party pins, fog of war) | done |
-| 8. Quests, QR join, polish | next |
+| 8. Quests & rumours, QR join, app icon, DM cleanup after recovery | done |
 
 ## Legal
 

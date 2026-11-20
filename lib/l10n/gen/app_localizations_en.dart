@@ -702,4 +702,111 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapGather => 'Gather everyone here';
+
+  @override
+  String get logEncounters => 'Encounters';
+
+  @override
+  String get logQuests => 'Quests';
+
+  @override
+  String get questAdd => 'Add quest';
+
+  @override
+  String get questNew => 'New entry';
+
+  @override
+  String get questEdit => 'Edit entry';
+
+  @override
+  String get questTitle => 'Title';
+
+  @override
+  String get questKindQuest => 'Quest';
+
+  @override
+  String get questKindRumor => 'Rumour';
+
+  @override
+  String get questOpen => 'Open';
+
+  @override
+  String get questDone => 'Done';
+
+  @override
+  String get questFailed => 'Failed';
+
+  @override
+  String get questsOpen => 'Open quests';
+
+  @override
+  String get questsRumors => 'Rumours';
+
+  @override
+  String questsFinished(int count) {
+    return 'Finished ($count)';
+  }
+
+  @override
+  String get questsEmpty => 'No quests yet. Keep your ears open!';
+
+  @override
+  String get questsEmptyDm =>
+      'Still empty. Add the quests and rumours the party picks up.';
+
+  @override
+  String get questDraft => 'Draft – not visible to anyone yet';
+
+  @override
+  String questDeleteTitle(String title) {
+    return 'Delete “$title”?';
+  }
+
+  @override
+  String get notifyQuestTitle => 'Log';
+
+  @override
+  String notifyNewQuest(String title) {
+    return 'New quest: $title';
+  }
+
+  @override
+  String notifyNewRumor(String title) {
+    return 'New rumour: $title';
+  }
+
+  @override
+  String notifyQuestDone(String title) {
+    return 'Quest done: $title';
+  }
+
+  @override
+  String notifyQuestFailed(String title) {
+    return 'Quest failed: $title';
+  }
+
+  @override
+  String get showJoinQr => 'Show QR code';
+
+  @override
+  String get joinQrHint => 'New players scan this on the welcome screen.';
+
+  @override
+  String get scanJoinQr => 'Scan QR code';
+
+  @override
+  String get scanHint => 'Point the camera at your DM\'s QR code.';
+
+  @override
+  String get scanWrongCode => 'That isn\'t a join code for this app.';
+
+  @override
+  String get cameraDenied =>
+      'Scanning needs camera access. You can type the code in instead.';
+
+  @override
+  String get cameraError => 'The camera couldn\'t be started.';
+
+  @override
+  String get close => 'Close';
 }

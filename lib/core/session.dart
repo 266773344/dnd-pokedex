@@ -10,7 +10,9 @@ import '../data/repositories/custom_species_repository.dart';
 import '../data/models/party.dart';
 import '../data/repositories/dex_repository.dart';
 import '../data/repositories/party_repository.dart';
+import '../data/models/quest.dart';
 import '../data/models/region.dart';
+import '../data/repositories/quest_repository.dart';
 import '../data/repositories/region_repository.dart';
 import 'firebase/firebase_setup.dart';
 import 'locale.dart';
@@ -152,6 +154,17 @@ final encountersProvider = StreamProvider<List<Encounter>>((ref) {
   return ref
       .watch(partyRepositoryProvider)
       .watchEncounters(cid, playerUid: ref.watch(isDmProvider) ? null : uid);
+});
+
+/// Quests and rumours: everything for the DM, the shared part for players.
+final questsProvider = StreamProvider<List<Quest>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  final uid = ref.watch(_uidProvider);
+  if (cid == null) return Stream.value(const []);
+  if (uid == null) return const Stream.empty();
+  return ref
+      .watch(questRepositoryProvider)
+      .watchQuests(cid, playerUid: ref.watch(isDmProvider) ? null : uid);
 });
 
 /// Every player's Pokémon.

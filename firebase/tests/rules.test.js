@@ -290,6 +290,31 @@ describe('region map', () => {
   });
 });
 
+describe('quests', () => {
+  const quest = { title: 'Find the lost Evoli', kind: 'quest', status: 'open', description: '', place: '', audience: ['all'] };
+  const seen = (uid) => getDocs(query(
+    collection(db(uid), `campaigns/${CID}/quests`),
+    where('audience', 'array-contains-any', ['all', uid]),
+  ));
+
+  beforeEach(() => env.withSecurityRulesDisabled((ctx) =>
+    setDoc(doc(ctx.firestore(), `campaigns/${CID}/members/p2`), { displayName: 'Misty' })));
+
+  test('only the DM writes quests; players see what is shared with them', async () => {
+    await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/quests/a`), quest));
+    await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/quests/a`), { ...quest, kind: 'side' }));
+    await assertFails(setDoc(doc(db('dm'), `campaigns/${CID}/quests/a`), { ...quest, title: '' }));
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/quests/a`), quest));
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/quests/b`), { ...quest, kind: 'rumor', audience: ['p2'] }));
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/quests/draft`), { ...quest, audience: [] }));
+    assert.deepEqual((await seen('p1')).docs.map((d) => d.id), ['a']);
+    assert.deepEqual((await seen('p2')).docs.map((d) => d.id).sort(), ['a', 'b']);
+    await assertFails(getDoc(doc(db('p1'), `campaigns/${CID}/quests/draft`)));
+    await assertFails(deleteDoc(doc(db('p1'), `campaigns/${CID}/quests/a`)));
+    await assertSucceeds(deleteDoc(doc(db('dm'), `campaigns/${CID}/quests/a`)));
+  });
+});
+
 describe('team', () => {
   const mon = { ownerUid: 'p1', speciesKey: '25', nickname: 'Blitz', level: 5 };
   const path = `campaigns/${CID}/team/t1`;

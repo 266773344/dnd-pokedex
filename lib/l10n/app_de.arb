@@ -323,5 +323,78 @@
   "mapPlaceParty": "Gruppe auf die Karte setzen",
   "mapDragPin": "Zieh die Nadel, um die Gruppe zu bewegen.",
   "mapSplit": "Spieler abspalten …",
-  "mapGather": "Alle hier sammeln"
+  "mapGather": "Alle hier sammeln",
+  "logEncounters": "Begegnungen",
+  "logQuests": "Aufträge",
+  "questAdd": "Auftrag eintragen",
+  "questNew": "Neuer Eintrag",
+  "questEdit": "Eintrag bearbeiten",
+  "questTitle": "Titel",
+  "questKindQuest": "Auftrag",
+  "questKindRumor": "Gerücht",
+  "questOpen": "Offen",
+  "questDone": "Erledigt",
+  "questFailed": "Gescheitert",
+  "questsOpen": "Offene Aufträge",
+  "questsRumors": "Gerüchte",
+  "questsFinished": "Abgeschlossen ({count})",
+  "@questsFinished": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questsEmpty": "Noch keine Aufträge. Haltet die Ohren offen!",
+  "questsEmptyDm": "Noch leer. Trag Aufträge und Gerüchte ein, die die Gruppe aufschnappt.",
+  "questDraft": "Entwurf – noch für niemanden sichtbar",
+  "questDeleteTitle": "„{title}“ löschen?",
+  "@questDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestTitle": "Logbuch",
+  "notifyNewQuest": "Neuer Auftrag: {title}",
+  "@notifyNewQuest": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyNewRumor": "Neues Gerücht: {title}",
+  "@notifyNewRumor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestDone": "Auftrag erledigt: {title}",
+  "@notifyQuestDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestFailed": "Auftrag gescheitert: {title}",
+  "@notifyQuestFailed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "showJoinQr": "QR-Code zeigen",
+  "joinQrHint": "Neue Spieler scannen den Code auf dem Startbildschirm.",
+  "scanJoinQr": "QR-Code scannen",
+  "scanHint": "Halte die Kamera auf den QR-Code deines DMs.",
+  "scanWrongCode": "Das ist kein Beitrittscode für diese App.",
+  "cameraDenied": "Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.",
+  "cameraError": "Die Kamera konnte nicht gestartet werden.",
+  "close": "Schließen"
 }

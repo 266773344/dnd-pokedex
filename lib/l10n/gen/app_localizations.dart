@@ -1405,6 +1405,192 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Alle hier sammeln'**
   String get mapGather;
+
+  /// No description provided for @logEncounters.
+  ///
+  /// In de, this message translates to:
+  /// **'Begegnungen'**
+  String get logEncounters;
+
+  /// No description provided for @logQuests.
+  ///
+  /// In de, this message translates to:
+  /// **'Aufträge'**
+  String get logQuests;
+
+  /// No description provided for @questAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag eintragen'**
+  String get questAdd;
+
+  /// No description provided for @questNew.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Eintrag'**
+  String get questNew;
+
+  /// No description provided for @questEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Eintrag bearbeiten'**
+  String get questEdit;
+
+  /// No description provided for @questTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Titel'**
+  String get questTitle;
+
+  /// No description provided for @questKindQuest.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag'**
+  String get questKindQuest;
+
+  /// No description provided for @questKindRumor.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerücht'**
+  String get questKindRumor;
+
+  /// No description provided for @questOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offen'**
+  String get questOpen;
+
+  /// No description provided for @questDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Erledigt'**
+  String get questDone;
+
+  /// No description provided for @questFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Gescheitert'**
+  String get questFailed;
+
+  /// No description provided for @questsOpen.
+  ///
+  /// In de, this message translates to:
+  /// **'Offene Aufträge'**
+  String get questsOpen;
+
+  /// No description provided for @questsRumors.
+  ///
+  /// In de, this message translates to:
+  /// **'Gerüchte'**
+  String get questsRumors;
+
+  /// No description provided for @questsFinished.
+  ///
+  /// In de, this message translates to:
+  /// **'Abgeschlossen ({count})'**
+  String questsFinished(int count);
+
+  /// No description provided for @questsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Aufträge. Haltet die Ohren offen!'**
+  String get questsEmpty;
+
+  /// No description provided for @questsEmptyDm.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch leer. Trag Aufträge und Gerüchte ein, die die Gruppe aufschnappt.'**
+  String get questsEmptyDm;
+
+  /// No description provided for @questDraft.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwurf – noch für niemanden sichtbar'**
+  String get questDraft;
+
+  /// No description provided for @questDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'„{title}“ löschen?'**
+  String questDeleteTitle(String title);
+
+  /// No description provided for @notifyQuestTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Logbuch'**
+  String get notifyQuestTitle;
+
+  /// No description provided for @notifyNewQuest.
+  ///
+  /// In de, this message translates to:
+  /// **'Neuer Auftrag: {title}'**
+  String notifyNewQuest(String title);
+
+  /// No description provided for @notifyNewRumor.
+  ///
+  /// In de, this message translates to:
+  /// **'Neues Gerücht: {title}'**
+  String notifyNewRumor(String title);
+
+  /// No description provided for @notifyQuestDone.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag erledigt: {title}'**
+  String notifyQuestDone(String title);
+
+  /// No description provided for @notifyQuestFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Auftrag gescheitert: {title}'**
+  String notifyQuestFailed(String title);
+
+  /// No description provided for @showJoinQr.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code zeigen'**
+  String get showJoinQr;
+
+  /// No description provided for @joinQrHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Spieler scannen den Code auf dem Startbildschirm.'**
+  String get joinQrHint;
+
+  /// No description provided for @scanJoinQr.
+  ///
+  /// In de, this message translates to:
+  /// **'QR-Code scannen'**
+  String get scanJoinQr;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Halte die Kamera auf den QR-Code deines DMs.'**
+  String get scanHint;
+
+  /// No description provided for @scanWrongCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ist kein Beitrittscode für diese App.'**
+  String get scanWrongCode;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.'**
+  String get cameraDenied;
+
+  /// No description provided for @cameraError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kamera konnte nicht gestartet werden.'**
+  String get cameraError;
+
+  /// No description provided for @close.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate
