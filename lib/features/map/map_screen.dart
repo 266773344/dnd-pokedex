@@ -15,7 +15,7 @@ import 'place_sheet.dart';
 
 /// The region artwork. Places and pins are stored as fractions of it, so
 /// another image of the same shape can replace it.
-const regionImageAsset = 'assets/images/region.webp';
+const regionImageAsset = 'assets/images/region.jpg';
 const regionImageSize = Size(1080, 1080);
 
 /// The icon in a party marker's pin: the player's own when the group is a

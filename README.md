@@ -26,7 +26,7 @@ synced live via Firebase.
   custom Pokémon once it has been revealed.
 - Artwork and cries are cached on disk; Settings can pre-download all of them
   for offline play.
-- The **region map** is the artwork in `assets/images/region.webp`. The DM
+- The **region map** is the artwork in `assets/images/region.jpg`. The DM
   names spots on it (floating labels, hidden until revealed to some or all
   players) and drags the party's pin around; a split party gets one pin per
   group. Positions are stored as fractions of the image.
