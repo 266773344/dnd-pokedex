@@ -1,21 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A d20 die: the app's own mark (dice + dex). -->
+<!-- A d20 die dressed as a ball: red top, white bottom, a dark band and a
+     button across the middle (dice + dex). Fits the 66dp adaptive safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group android:translateX="0" android:translateY="0">
-        <path
-            android:fillColor="#FFFFFFFF"
-            android:fillAlpha="0.35"
-            android:pathData="M54,38 L68,63 L40,63 Z" />
-        <path
-            android:fillColor="#00000000"
-            android:strokeColor="#FFFFFFFF"
-            android:strokeWidth="3.5"
-            android:strokeLineJoin="round"
-            android:strokeLineCap="round"
-            android:pathData="M54,24 L79.98,39 L79.98,69 L54,84 L28.02,69 L28.02,39 Z M54,38 L54,24 M54,38 L28.02,39 M54,38 L79.98,39 M68,63 L79.98,39 M68,63 L79.98,69 M68,63 L54,84 M40,63 L28.02,39 M40,63 L28.02,69 M40,63 L54,84" />
-    </group>
+    <!-- Upper half: red. -->
+    <path
+        android:fillColor="#FFE3350D"
+        android:pathData="M54,24 L79.98,39 L79.98,54 L28.02,54 L28.02,39 Z" />
+    <!-- Lower half: white. -->
+    <path
+        android:fillColor="#FFF4F4F4"
+        android:pathData="M28.02,54 L79.98,54 L79.98,69 L54,84 L28.02,69 Z" />
+    <!-- The front face, slightly shaded for depth. -->
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.14"
+        android:pathData="M54,38 L68,63 L40,63 Z" />
+    <!-- Facet edges. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF1E1E24"
+        android:strokeWidth="2.2"
+        android:strokeLineJoin="round"
+        android:strokeLineCap="round"
+        android:pathData="M54,38 L54,24 M54,38 L28.02,39 M54,38 L79.98,39 M54,38 L68,63 L40,63 Z M68,63 L79.98,39 M68,63 L79.98,69 M68,63 L54,84 M40,63 L28.02,39 M40,63 L28.02,69 M40,63 L54,84" />
+    <!-- Outline. -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF1E1E24"
+        android:strokeWidth="3.5"
+        android:strokeLineJoin="round"
+        android:pathData="M54,24 L79.98,39 L79.98,69 L54,84 L28.02,69 L28.02,39 Z" />
+    <!-- The band. -->
+    <path
+        android:fillColor="#FF1E1E24"
+        android:pathData="M28.02,51.4 L79.98,51.4 L79.98,56.6 L28.02,56.6 Z" />
+    <!-- The button: dark ring, white centre. -->
+    <path
+        android:fillColor="#FF1E1E24"
+        android:pathData="M45,54 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0 Z" />
+    <path
+        android:fillColor="#FFF4F4F4"
+        android:pathData="M48.5,54 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0 Z" />
 </vector>
