@@ -2,7 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/audio/sound_effects.dart';
 import '../../core/locale.dart';
 import '../../core/media_cache.dart';
 import '../../data/repositories/catalog_repository.dart';
@@ -11,6 +13,11 @@ import '../../core/firebase/firebase_setup.dart';
 import '../../data/models/trainer_icon.dart';
 import '../../data/repositories/campaign_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+
+/// The developer's Discord profile (opens in the Discord app if installed).
+final _discordProfile = Uri.parse(
+  'https://discord.com/users/290885717171634186',
+);
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -80,6 +87,13 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           const Divider(),
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_up_outlined),
+            title: Text(l.soundEffects),
+            subtitle: Text(l.soundEffectsSubtitle),
+            value: ref.watch(soundEffectsEnabledProvider),
+            onChanged: ref.read(soundEffectsEnabledProvider.notifier).set,
+          ),
           ListTile(
             leading: const Icon(Icons.music_note_outlined),
             title: Text(l.offlineCries),
@@ -98,7 +112,22 @@ class SettingsScreen extends ConsumerWidget {
           AboutListTile(
             icon: const Icon(Icons.info_outline),
             applicationName: l.appTitle,
-            aboutBoxChildren: [Text(l.aboutText)],
+            aboutBoxChildren: [
+              Text(l.aboutText),
+              const SizedBox(height: 16),
+              Text(l.aboutDiscord),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: TextButton.icon(
+                  icon: const Icon(Icons.discord),
+                  label: const Text('Discord'),
+                  onPressed: () => launchUrl(
+                    _discordProfile,
+                    mode: LaunchMode.externalApplication,
+                  ),
+                ),
+              ),
+            ],
             child: Text(l.about),
           ),
         ],

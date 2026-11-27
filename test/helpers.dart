@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pokedex/app.dart';
 import 'package:pokedex/core/audio/cry_player.dart';
+import 'package:pokedex/core/audio/sound_effects.dart';
 import 'package:pokedex/core/firebase/firebase_setup.dart';
 import 'package:pokedex/core/locale.dart';
 import 'package:pokedex/core/media_cache.dart';
@@ -35,6 +36,7 @@ Future<void> pumpApp(
   Map<String, DexEntry> entries = const {},
   bool isMember = true,
   FakeCryPlayer? cryPlayer,
+  FakeSoundEffects? soundEffects,
   FakeFirebaseFirestore? firestore,
   List<Member> members = const [],
 }) async {
@@ -65,12 +67,23 @@ Future<void> pumpApp(
         dexEntriesProvider.overrideWith((ref) => Stream.value(entries)),
         cryBroadcastProvider.overrideWith((ref) => Stream.value(null)),
         cryPlayerProvider.overrideWithValue(cryPlayer ?? FakeCryPlayer()),
+        soundEffectsProvider.overrideWithValue(
+          soundEffects ?? FakeSoundEffects(),
+        ),
         mediaPrefetchEnabledProvider.overrideWithValue(false),
       ],
       child: const PokedexApp(),
     ),
   );
   await tester.pumpAndSettle();
+}
+
+/// Records which Pokédex sounds would have played.
+class FakeSoundEffects implements SoundEffects {
+  final played = <SoundEffect>[];
+
+  @override
+  Future<void> play(SoundEffect effect) async => played.add(effect);
 }
 
 /// Records what would have been played.

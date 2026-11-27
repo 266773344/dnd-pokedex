@@ -114,7 +114,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI.';
+      'Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI.';
+
+  @override
+  String get aboutDiscord => 'Fragen oder Feedback? Schreib mir auf Discord';
 
   @override
   String get statHp => 'KP';
@@ -385,6 +388,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get heardCryBody => 'Irgendwo in der Nähe ist ein Pokémon.';
+
+  @override
+  String get soundEffects => 'Pokédex-Töne';
+
+  @override
+  String get soundEffectsSubtitle =>
+      'Beim Start und beim Ansehen eines Pokémon';
 
   @override
   String get offlineCries => 'Alle Rufe herunterladen';

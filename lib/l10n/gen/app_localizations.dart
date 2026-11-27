@@ -299,8 +299,14 @@ abstract class AppLocalizations {
   /// No description provided for @aboutText.
   ///
   /// In de, this message translates to:
-  /// **'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI.'**
+  /// **'Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI.'**
   String get aboutText;
+
+  /// No description provided for @aboutDiscord.
+  ///
+  /// In de, this message translates to:
+  /// **'Fragen oder Feedback? Schreib mir auf Discord'**
+  String get aboutDiscord;
 
   /// No description provided for @statHp.
   ///
@@ -805,6 +811,18 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Irgendwo in der Nähe ist ein Pokémon.'**
   String get heardCryBody;
+
+  /// No description provided for @soundEffects.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokédex-Töne'**
+  String get soundEffects;
+
+  /// No description provided for @soundEffectsSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Beim Start und beim Ansehen eines Pokémon'**
+  String get soundEffectsSubtitle;
 
   /// No description provided for @offlineCries.
   ///

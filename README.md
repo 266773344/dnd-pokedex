@@ -1,8 +1,8 @@
-# D&D Pokédex
+# Tabletop Pokédex
 
-Private Flutter Android app for our D&D group. The DM reveals Pokémon during
-the campaign; every player's phone shows only what the party has discovered,
-synced live via Firebase.
+Unofficial, non-commercial Flutter Android app for tabletop role-playing groups
+of friends. The DM reveals Pokémon during the campaign; every player's phone
+shows only what the party has discovered, synced live via Firebase.
 
 - Android 7+ (minSdk 24, targetSdk 36), phone / tablet adaptive layouts
 - German first, English fallback (switch in *Einstellungen*)

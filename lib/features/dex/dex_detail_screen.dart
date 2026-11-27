@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/audio/sound_effects.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../data/models/dex_entry.dart';
@@ -42,13 +43,22 @@ final _visibilityProvider = Provider.family<DexVisibility, String>(
 );
 
 /// The detail content, also embedded in the tablet list-detail layout.
-class DexDetailView extends ConsumerWidget {
+/// Plays the scan sound once the Pokémon shows up.
+class DexDetailView extends ConsumerStatefulWidget {
   const DexDetailView({super.key, required this.speciesKey});
 
   final String speciesKey;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DexDetailView> createState() => _DexDetailViewState();
+}
+
+class _DexDetailViewState extends ConsumerState<DexDetailView> {
+  String? _scanned;
+
+  @override
+  Widget build(BuildContext context) {
+    final speciesKey = widget.speciesKey;
     final l = AppLocalizations.of(context);
     final catalog = ref.watch(dexCatalogProvider).value;
     final vis = ref.watch(_visibilityProvider(speciesKey));
@@ -57,6 +67,10 @@ class DexDetailView extends ConsumerWidget {
       return const Center(child: CircularProgressIndicator());
     }
     if (species == null) return Center(child: Text(l.noResults));
+    if (vis.listed && _scanned != speciesKey) {
+      _scanned = speciesKey;
+      ref.read(soundEffectsProvider).play(SoundEffect.scan);
+    }
     if (!vis.listed) {
       return Center(
         child: Padding(
