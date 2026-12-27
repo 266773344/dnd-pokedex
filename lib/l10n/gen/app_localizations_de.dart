@@ -646,8 +646,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get higherLevels => 'Höhere Level';
 
   @override
-  String get rulesInEnglish =>
-      'Regeltext von poke5e.app, dort nur auf Englisch.';
+  String get rulesInEnglish => 'D&D-Regeltext (Englisch)';
 
   @override
   String get values5e => 'D&D-5e-Werte';

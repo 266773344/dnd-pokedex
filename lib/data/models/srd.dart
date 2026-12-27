@@ -107,6 +107,7 @@ class SrdMove {
     required this.dice,
     required this.attack,
     required this.save,
+    required this.flavorDe,
     required this.description,
     required this.higherLevels,
     required this.tableHeaders,
@@ -135,6 +136,11 @@ class SrdMove {
 
   /// Attribute of the target's saving throw.
   final String? save;
+
+  /// The games' official German description. Doesn't cover the 5e rules.
+  final String? flavorDe;
+
+  /// The 5e rules text, in English.
   final String description;
   final String? higherLevels;
   final List<String> tableHeaders;
@@ -174,6 +180,7 @@ class SrdMove {
       dice: dice == null ? null : MoveDice.fromJson(dice),
       attack: json['attack'] as String?,
       save: json['save'] as String?,
+      flavorDe: json['flavorDe'] as String?,
       description: json['description'] as String,
       higherLevels: json['higherLevels'] as String?,
       tableHeaders: _strings(table?['headers']),

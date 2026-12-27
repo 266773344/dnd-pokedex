@@ -51,6 +51,18 @@ void main() {
       expect(srd.item('tm-13')!.name('de'), 'TM 013 – Eisstrahl');
     });
 
+    test('moves have official German names and descriptions', () {
+      expect(srd.move('swords-dance')!.name('de'), 'Schwerttanz');
+      expect(srd.move('draco-power')!.name('de'), 'Drachenmacht');
+      for (final m in srd.moves) {
+        // Not from the games.
+        if (const {'draco-power', 'halo-song'}.contains(m.id)) continue;
+        expect(m.flavorDe, isNotEmpty, reason: m.id);
+        expect(m.flavorDe, isNot(contains('vergessen lassen')), reason: m.id);
+        expect(m.flavorDe, isNot(contains('\u00ad')), reason: m.id);
+      }
+    });
+
     test('every TM teaches a known move', () {
       expect(srd.tms, hasLength(256));
       for (final t in srd.tms) {

@@ -107,6 +107,13 @@ class MoveDetails extends StatelessWidget {
         if (dice != null && level == null && {...dice.tiers}.length > 1)
           Text(l.damageTiers, style: text.bodySmall),
         const SizedBox(height: 8),
+        if (lang == 'de') ...[
+          if (move.flavorDe case final flavor?) ...[
+            Text(flavor),
+            const SizedBox(height: 8),
+          ],
+          Text(l.rulesInEnglish, style: text.labelLarge),
+        ],
         Text(move.rulesText(level)),
         if (move.tableRows.isNotEmpty) ...[
           const SizedBox(height: 8),
@@ -146,8 +153,6 @@ class MoveDetails extends StatelessWidget {
             ),
           ),
         ],
-        const SizedBox(height: 4),
-        Text(l.rulesInEnglish, style: text.bodySmall),
       ],
     );
   }

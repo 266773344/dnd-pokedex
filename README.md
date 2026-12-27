@@ -83,7 +83,8 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 dart run tool/fetch_poke5e.dart    # items, moves, TMs, stat blocks
 ```
 
-poke5e.app's rules texts are English. The German item texts are ours and live
+poke5e.app's rules texts are English. The German move descriptions are the
+games' own (from PokeAPI). The German item texts are ours and live
 in `tool/poke5e_items_de.json`; the script lists items that aren't translated.
 
 ### Build notes

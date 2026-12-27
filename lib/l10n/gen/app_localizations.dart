@@ -1298,7 +1298,7 @@ abstract class AppLocalizations {
   /// No description provided for @rulesInEnglish.
   ///
   /// In de, this message translates to:
-  /// **'Regeltext von poke5e.app, dort nur auf Englisch.'**
+  /// **'D&D-Regeltext (Englisch)'**
   String get rulesInEnglish;
 
   /// No description provided for @values5e.

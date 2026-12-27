@@ -7,6 +7,9 @@
 // texts live in tool/poke5e_items_de.json and are merged in here, so edit that
 // file (not the generated asset) to change a translation. Items that are new
 // on poke5e.app are listed at the end and stay English until translated.
+//
+// The German move descriptions are the games' official ones (from PokeAPI).
+// They don't cover the 5e rules, so the app shows both.
 import 'dart:convert';
 import 'dart:io';
 
@@ -40,6 +43,77 @@ const _damageClasses = {
 
 typedef Json = Map<String, dynamic>;
 
+const _pokeApiCsv =
+    'https://raw.githubusercontent.com/PokeAPI/pokeapi/master/data/v2/csv';
+const _german = '6';
+
+/// Rows of a PokeAPI table without the header. Fields may be quoted and
+/// contain line breaks.
+Future<List<List<String>>> _loadCsv(String table) async {
+  final url = '$_pokeApiCsv/$table.csv';
+  final res = await http.get(Uri.parse(url));
+  if (res.statusCode != 200) {
+    throw HttpException('HTTP ${res.statusCode} for $url');
+  }
+  final text = utf8.decode(res.bodyBytes).replaceAll('\r', '');
+  final rows = <List<String>>[];
+  var row = <String>[];
+  final field = RegExp(r'(?:"((?:[^"]|"")*)"|([^,\n]*))(,|\n|$)');
+  for (var i = 0; i < text.length;) {
+    final m = field.matchAsPrefix(text, i)!;
+    row.add(m[1]?.replaceAll('""', '"') ?? m[2]!);
+    if (m[3] != ',') {
+      rows.add(row);
+      row = [];
+    }
+    i = m.end;
+  }
+  return rows.sublist(1);
+}
+
+typedef _GameMove = ({String? name, String? text});
+
+/// The games' official German move names and descriptions, by move id.
+Future<Map<String, _GameMove>> _germanMoves() async {
+  final [moves, names, texts] = await Future.wait([
+    _loadCsv('moves'),
+    _loadCsv('move_names'),
+    _loadCsv('move_flavor_text'),
+  ]);
+  final nameOf = {
+    for (final [id, lang, name, ...] in names)
+      if (lang == _german) id: name,
+  };
+  // The newest text wins, except for the note that a move was removed.
+  final newest = <String, (int, String)>{};
+  for (final [id, version, lang, text, ...] in texts) {
+    if (lang != _german || text.contains(RegExp(r'vergessen\s+lassen'))) {
+      continue;
+    }
+    final v = int.parse(version);
+    if (v > (newest[id]?.$1 ?? 0)) newest[id] = (v, text);
+  }
+  return {
+    for (final [id, identifier, ...] in moves)
+      identifier: (
+        name: nameOf[id],
+        // Older games' texts are hyphenated for their text boxes.
+        text: newest[id]?.$2
+            .replaceAll(RegExp('\u00ad\\s*'), '')
+            .replaceAll(RegExp(r'\s+'), ' ')
+            .replaceAll('Spezial- ', 'Spezial-')
+            // Words split at a line end, but not "Angriffs- und ...".
+            .replaceAll(
+              RegExp(
+                r'(?<=[a-zäöüß])- (?!(?:und|oder|bis|mit)\b)(?=[a-zäöüß])',
+              ),
+              '',
+            )
+            .trim(),
+      ),
+  };
+}
+
 Future<Map<String, Json>> _load(String kind, {String lang = ''}) async {
   final url = '$_base$lang/$_srd/$kind.json';
   final res = await http.get(Uri.parse(url));
@@ -67,7 +141,11 @@ String? _feet(Object? range) {
   return '${range['value']}';
 }
 
-Json _move(Json en, Json de) {
+/// Our own names for moves that exist neither in the games nor in German on
+/// poke5e.app. "Drachenkräfte" is already Dragon Energy.
+const _ownMoveNames = {'draco-power': 'Drachenmacht'};
+
+Json _move(Json en, Json de, _GameMove? game) {
   final dice = en['dice'] as Json?;
   final range = en['range'] as Json;
   final shape = en['shape'] as Json?;
@@ -75,7 +153,12 @@ Json _move(Json en, Json de) {
   final reach = _feet(range['reach']);
   return {
     'id': en['id'],
-    'names': _names(en, de),
+    // poke5e.app hasn't translated the newer moves' names.
+    'names': _names(
+      en,
+      de,
+      de['name'] == en['name'] ? game?.name ?? _ownMoveNames[en['id']] : null,
+    ),
     'type': en['type'],
     'power': en['power'] is List ? en['power'] : [en['power']],
     'time': (en['time'] as Json)['unit'],
@@ -98,6 +181,7 @@ Json _move(Json en, Json de) {
       },
     'attack': ?(en['attack'] as Json?)?['scope'],
     'save': ?(en['save'] as Json?)?['attribute'],
+    'flavorDe': ?game?.text,
     'description': en['description'],
     'higherLevels': ?en['higherLevels'],
     if (en['table'] case final Json t)
@@ -204,9 +288,10 @@ Future<void> main() async {
         },
   ]);
 
+  final gameMoves = await _germanMoves();
   await _write('moves', [
     for (final MapEntry(key: id, value: m) in en['moves']!.entries)
-      _move(m, german('moves', id)),
+      _move(m, german('moves', id), gameMoves[id]),
   ]);
 
   await _write('tms', [
