@@ -114,7 +114,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'Unofficial, non-commercial fan app for tabletop role-playing groups of friends. Not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company. Pokémon and all related names and images are the property of their respective owners. Data from PokeAPI.';
+      'Unofficial, non-commercial fan app for tabletop role-playing groups of friends. Not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc. or The Pokémon Company. Pokémon and all related names and images are the property of their respective owners. Data from PokeAPI and poke5e.app.';
 
   @override
   String get aboutDiscord => 'Questions or feedback? Message me on Discord';
@@ -511,27 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLog => 'Log';
 
   @override
-  String get yourTeam => 'Your team';
-
-  @override
-  String get formerMember => 'Former member';
-
-  @override
-  String get addTeamMon => 'Add Pokémon';
-
-  @override
-  String get editTeamMon => 'Edit Pokémon';
-
-  @override
-  String get noPlayersYet => 'No players in this campaign yet.';
-
-  @override
-  String get teamEmpty => 'No Pokémon in this team yet.';
-
-  @override
-  String levelShort(int level) {
-    return 'Lv. $level';
-  }
+  String get teamEmpty => 'No Pokémon in the team yet.';
 
   @override
   String get hpMinus => 'Lose 1 HP';
@@ -552,16 +532,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nickname => 'Nickname';
 
   @override
-  String get level => 'Level';
-
-  @override
   String get maxHp => 'Max HP';
 
   @override
   String get moves => 'Moves';
-
-  @override
-  String get releaseTeamMon => 'Release';
 
   @override
   String get addEncounter => 'Log encounter';
@@ -818,4 +792,280 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get shinyShow => 'Show shiny';
+
+  @override
+  String get shinyHide => 'Show regular colours';
+
+  @override
+  String get shiny => 'Shiny';
+
+  @override
+  String get shinyImage => 'Shiny picture';
+
+  @override
+  String get shinyImageAdd => 'Choose shiny picture';
+
+  @override
+  String get shinyImageRemove => 'Remove shiny picture';
+
+  @override
+  String get offlineShinies => 'Download all shiny artwork';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get allRegions => 'All regions';
+
+  @override
+  String get noRegion => 'No region';
+
+  @override
+  String get regions => 'Regions';
+
+  @override
+  String get regionsSubtitle => 'Create your own regions for fakemon';
+
+  @override
+  String get manageRegions => 'Manage custom regions';
+
+  @override
+  String get newRegion => 'New region';
+
+  @override
+  String get regionName => 'Region name';
+
+  @override
+  String get noCustomRegions =>
+      'No custom regions yet. Create one and assign it to your own Pokémon in the editor.';
+
+  @override
+  String deleteRegionConfirm(String name) {
+    return 'Delete “$name”? Pokémon from this region are kept but no longer have a region.';
+  }
+
+  @override
+  String regionPokemonCount(int count) {
+    return '$count Pokémon';
+  }
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get itemsSubtitle => 'All items with effects and prices';
+
+  @override
+  String get searchItems => 'Search items';
+
+  @override
+  String get movesSubtitle => 'All moves with damage, range and PP';
+
+  @override
+  String get searchMoves => 'Search moves';
+
+  @override
+  String get tms => 'TMs';
+
+  @override
+  String get tmsSubtitle => 'All TMs with price and move';
+
+  @override
+  String get allCategories => 'All';
+
+  @override
+  String get nothingFound => 'Nothing found';
+
+  @override
+  String get notForSale => 'Not for sale';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get sourceLearnable => 'By level';
+
+  @override
+  String get sourceTm => 'TMs';
+
+  @override
+  String get sourceEgg => 'Egg';
+
+  @override
+  String get sourceAll => 'All';
+
+  @override
+  String get moveTime => 'Time';
+
+  @override
+  String get movePower => 'Move power';
+
+  @override
+  String get moveRange => 'Range';
+
+  @override
+  String get moveDuration => 'Duration';
+
+  @override
+  String get movePp => 'PP';
+
+  @override
+  String get moveDamage => 'Damage';
+
+  @override
+  String get moveHealing => 'Healing';
+
+  @override
+  String get moveReduction => 'Reduction';
+
+  @override
+  String get moveSave => 'Saving throw';
+
+  @override
+  String get moveAttack => 'Attack';
+
+  @override
+  String get moveArea => 'Area';
+
+  @override
+  String get damageTiers => 'Dice from level 1/5/10/17';
+
+  @override
+  String get higherLevels => 'Higher levels';
+
+  @override
+  String get rulesInEnglish => 'D&D rules text';
+
+  @override
+  String get values5e => 'D&D 5e values';
+
+  @override
+  String get form => 'Form';
+
+  @override
+  String get size5e => 'Size';
+
+  @override
+  String get hitDice => 'Hit dice';
+
+  @override
+  String get minLevel => 'Min. level';
+
+  @override
+  String get skills => 'Skills';
+
+  @override
+  String get savingThrows => 'Saving throws';
+
+  @override
+  String get senses => 'Senses';
+
+  @override
+  String get eggGroups => 'Egg groups';
+
+  @override
+  String get hpShort => 'HP';
+
+  @override
+  String get srShort => 'SR';
+
+  @override
+  String get learnableMoves => 'Moves by level';
+
+  @override
+  String get eggMoves => 'Egg moves';
+
+  @override
+  String get possibleTms => 'Compatible TMs';
+
+  @override
+  String fromLevel(int level) {
+    return 'From level $level';
+  }
+
+  @override
+  String get startMoves => 'Starting moves';
+
+  @override
+  String get bag => 'Bag';
+
+  @override
+  String get bagEmpty => 'The bag is empty.';
+
+  @override
+  String bagCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get addItem => 'Add item';
+
+  @override
+  String get addPokemon => 'Add Pokémon';
+
+  @override
+  String get noPlayers =>
+      'No players yet. Invite them with the join code (More → Campaign).';
+
+  @override
+  String teamLoadFailed(String error) {
+    return 'Could not load the team data: $error';
+  }
+
+  @override
+  String get formerTrainer => 'Former trainer';
+
+  @override
+  String get transferAll => 'Hand everything to …';
+
+  @override
+  String levelLabel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get heldItem => 'Held item';
+
+  @override
+  String get noHeldItem => 'No item';
+
+  @override
+  String get removeItem => 'Remove item';
+
+  @override
+  String knownMoves(int count) {
+    return 'Moves ($count)';
+  }
+
+  @override
+  String get addMove => 'Add move';
+
+  @override
+  String get noMoves => 'No moves chosen yet.';
+
+  @override
+  String get removeMove => 'Remove move';
+
+  @override
+  String get manyMovesHint => 'A Pokémon usually knows at most four moves.';
+
+  @override
+  String get release => 'Release';
+
+  @override
+  String releaseConfirm(String name) {
+    return 'Really release “$name”? This cannot be undone.';
+  }
+
+  @override
+  String get pokemonGone => 'This Pokémon is no longer in the team.';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get less => 'Less';
 }

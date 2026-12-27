@@ -12,6 +12,7 @@ import 'package:pokedex/core/session.dart';
 import 'package:pokedex/data/models/campaign.dart';
 import 'package:pokedex/data/models/dex_entry.dart';
 import 'package:pokedex/data/repositories/catalog_repository.dart';
+import 'package:pokedex/data/repositories/srd_repository.dart';
 import 'package:pokedex/features/dex/widgets/species_artwork.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,6 +20,11 @@ Catalog? _catalog;
 
 Future<Catalog> loadCatalog() async =>
     _catalog ??= await Catalog.load(rootBundle);
+
+SrdCatalog? _srd;
+
+Future<SrdCatalog> loadSrd() async =>
+    _srd ??= await SrdCatalog.load(rootBundle);
 
 const testCampaign = Campaign(
   id: 'c1',
@@ -49,6 +55,7 @@ Future<void> pumpApp(
   });
   final prefs = await SharedPreferences.getInstance();
   final catalog = await tester.runAsync(loadCatalog);
+  final srd = await tester.runAsync(loadSrd);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -58,6 +65,7 @@ Future<void> pumpApp(
         ),
         networkImagesEnabledProvider.overrideWithValue(false),
         catalogProvider.overrideWith((ref) => catalog!),
+        srdProvider.overrideWith((ref) => srd!),
         authUidProvider.overrideWith(
           (ref) => Stream.value(isDm ? 'dm' : 'player'),
         ),

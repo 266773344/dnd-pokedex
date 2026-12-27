@@ -50,7 +50,7 @@
   "language": "Sprache",
   "languageSystem": "Systemsprache",
   "about": "Über",
-  "aboutText": "Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI.",
+  "aboutText": "Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI und poke5e.app.",
   "aboutDiscord": "Fragen oder Feedback? Schreib mir auf Discord",
   "statHp": "KP",
   "statAttack": "Angriff",
@@ -242,30 +242,15 @@
   "discard": "Verwerfen",
   "navTeam": "Team",
   "navLog": "Logbuch",
-  "yourTeam": "Dein Team",
-  "formerMember": "Ehemaliges Mitglied",
-  "addTeamMon": "Pokémon hinzufügen",
-  "editTeamMon": "Pokémon bearbeiten",
-  "noPlayersYet": "Noch keine Spieler in der Kampagne.",
   "teamEmpty": "Noch keine Pokémon im Team.",
-  "levelShort": "Lv. {level}",
-  "@levelShort": {
-    "placeholders": {
-      "level": {
-        "type": "int"
-      }
-    }
-  },
   "hpMinus": "1 TP abziehen",
   "hpPlus": "1 TP heilen",
   "pickSpecies": "Pokémon wählen",
   "pickSpeciesMulti": "Pokémon hinzufügen",
   "owner": "Trainer",
   "nickname": "Spitzname",
-  "level": "Level",
   "maxHp": "Max. TP",
   "moves": "Attacken",
-  "releaseTeamMon": "Freilassen",
   "addEncounter": "Begegnung eintragen",
   "editEncounter": "Begegnung bearbeiten",
   "logEmpty": "Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.",
@@ -399,5 +384,147 @@
   "scanWrongCode": "Das ist kein Beitrittscode für diese App.",
   "cameraDenied": "Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.",
   "cameraError": "Die Kamera konnte nicht gestartet werden.",
-  "close": "Schließen"
+  "close": "Schließen",
+  "shinyShow": "Shiny anzeigen",
+  "shinyHide": "Normale Farben anzeigen",
+  "shiny": "Shiny",
+  "shinyImage": "Shiny-Bild",
+  "shinyImageAdd": "Shiny-Bild wählen",
+  "shinyImageRemove": "Shiny-Bild entfernen",
+  "offlineShinies": "Alle Shiny-Bilder herunterladen",
+  "region": "Region",
+  "allRegions": "Alle Regionen",
+  "noRegion": "Keine Region",
+  "regions": "Regionen",
+  "regionsSubtitle": "Eigene Regionen für Fakemon anlegen",
+  "manageRegions": "Eigene Regionen verwalten",
+  "newRegion": "Neue Region",
+  "regionName": "Name der Region",
+  "noCustomRegions": "Noch keine eigenen Regionen. Lege eine an und weise sie deinen eigenen Pokémon im Editor zu.",
+  "deleteRegionConfirm": "„{name}“ löschen? Pokémon aus dieser Region bleiben erhalten, haben dann aber keine Region mehr.",
+  "@deleteRegionConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "regionPokemonCount": "{count} Pokémon",
+  "@regionPokemonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "items": "Items",
+  "itemsSubtitle": "Alle Items mit Wirkung und Preis",
+  "searchItems": "Item suchen",
+  "movesSubtitle": "Alle Attacken mit Schaden, Reichweite und AP",
+  "searchMoves": "Attacke suchen",
+  "tms": "TMs",
+  "tmsSubtitle": "Alle TMs mit Preis und Attacke",
+  "allCategories": "Alle",
+  "nothingFound": "Nichts gefunden",
+  "notForSale": "Unverkäuflich",
+  "add": "Hinzufügen",
+  "sourceLearnable": "Per Level",
+  "sourceTm": "TMs",
+  "sourceEgg": "Ei",
+  "sourceAll": "Alle",
+  "moveTime": "Zeit",
+  "movePower": "Attackenkraft",
+  "moveRange": "Reichweite",
+  "moveDuration": "Dauer",
+  "movePp": "AP",
+  "moveDamage": "Schaden",
+  "moveHealing": "Heilung",
+  "moveReduction": "Verringerung",
+  "moveSave": "Rettungswurf",
+  "moveAttack": "Angriff",
+  "moveArea": "Bereich",
+  "damageTiers": "Würfel ab Level 1/5/10/17",
+  "higherLevels": "Höhere Level",
+  "rulesInEnglish": "D&D-Regeltext (Englisch)",
+  "values5e": "D&D-5e-Werte",
+  "form": "Form",
+  "size5e": "Größe",
+  "hitDice": "Trefferwürfel",
+  "minLevel": "Mindestlevel",
+  "skills": "Fertigkeiten",
+  "savingThrows": "Rettungswürfe",
+  "senses": "Sinne",
+  "eggGroups": "Ei-Gruppen",
+  "hpShort": "TP",
+  "srShort": "SR",
+  "learnableMoves": "Attacken per Level",
+  "eggMoves": "Ei-Attacken",
+  "possibleTms": "Mögliche TMs",
+  "fromLevel": "Ab Level {level}",
+  "@fromLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "startMoves": "Start-Attacken",
+  "bag": "Beutel",
+  "bagEmpty": "Der Beutel ist leer.",
+  "bagCount": "{count} Items",
+  "@bagCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addItem": "Item hinzufügen",
+  "addPokemon": "Pokémon hinzufügen",
+  "noPlayers": "Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Mehr → Kampagne).",
+  "teamLoadFailed": "Team-Daten konnten nicht geladen werden: {error}",
+  "@teamLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "formerTrainer": "Ehemaliger Trainer",
+  "transferAll": "Alles übertragen an …",
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "heldItem": "Getragenes Item",
+  "noHeldItem": "Kein Item",
+  "removeItem": "Item entfernen",
+  "knownMoves": "Attacken ({count})",
+  "@knownMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addMove": "Attacke hinzufügen",
+  "noMoves": "Noch keine Attacken gewählt.",
+  "removeMove": "Attacke entfernen",
+  "manyMovesHint": "Normalerweise kennt ein Pokémon höchstens vier Attacken.",
+  "release": "Freilassen",
+  "releaseConfirm": "„{name}“ wirklich freilassen? Das kann nicht rückgängig gemacht werden.",
+  "@releaseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pokemonGone": "Dieses Pokémon ist nicht mehr im Team.",
+  "more": "Mehr",
+  "less": "Weniger"
 }

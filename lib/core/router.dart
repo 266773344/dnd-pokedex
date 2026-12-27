@@ -7,9 +7,14 @@ import '../features/campaign/campaign_screen.dart';
 import '../features/dex/dex_detail_screen.dart';
 import '../features/dex/dex_screen.dart';
 import '../features/party/log_screen.dart';
-import '../features/party/team_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
+import '../features/party/bag_screen.dart';
+import '../features/party/party_pokemon_screen.dart';
+import '../features/party/team_screen.dart';
+import '../features/regions/regions_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/srd/items_screen.dart';
+import '../features/srd/moves_screen.dart';
 import '../features/map/map_screen.dart';
 import '../features/tools/type_chart_screen.dart';
 import 'responsive/breakpoints.dart';
@@ -83,6 +88,18 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/team',
                 builder: (context, state) => const TeamScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'bag/:uid',
+                    builder: (context, state) =>
+                        BagScreen(uid: state.pathParameters['uid']!),
+                  ),
+                  GoRoute(
+                    path: 'pokemon/:id',
+                    builder: (context, state) =>
+                        PartyPokemonScreen(id: state.pathParameters['id']!),
+                  ),
+                ],
               ),
             ],
           ),
@@ -115,6 +132,23 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'types',
                     builder: (context, state) => const TypeChartScreen(),
+                  ),
+                  GoRoute(
+                    path: 'items',
+                    builder: (context, state) => const ItemsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'moves',
+                    builder: (context, state) => const MovesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tms',
+                    builder: (context, state) =>
+                        const MovesScreen(tmsOnly: true),
+                  ),
+                  GoRoute(
+                    path: 'regions',
+                    builder: (context, state) => const RegionsScreen(),
                   ),
                 ],
               ),

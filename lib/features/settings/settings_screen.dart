@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/audio/sound_effects.dart';
 import '../../core/locale.dart';
 import '../../core/media_cache.dart';
+import '../../data/models/species.dart';
 import '../../data/repositories/catalog_repository.dart';
 import '../../core/session.dart';
 import '../../core/firebase/firebase_setup.dart';
@@ -61,6 +62,35 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.go('/settings/types'),
           ),
+          ListTile(
+            leading: const Icon(Icons.backpack_outlined),
+            title: Text(l.items),
+            subtitle: Text(l.itemsSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/items'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.flash_on_outlined),
+            title: Text(l.moves),
+            subtitle: Text(l.movesSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/moves'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.album_outlined),
+            title: Text(l.tms),
+            subtitle: Text(l.tmsSubtitle),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.go('/settings/tms'),
+          ),
+          if (ref.watch(isDmProvider))
+            ListTile(
+              leading: const Icon(Icons.public),
+              title: Text(l.regions),
+              subtitle: Text(l.regionsSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.go('/settings/regions'),
+            ),
           const Divider(),
           ListTile(
             leading: const Icon(Icons.groups_outlined),
@@ -99,14 +129,36 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l.offlineCries),
             subtitle: Text(l.offlineCriesSize),
             trailing: const Icon(Icons.download_outlined),
-            onTap: () => _download(context, ref, images: false),
+            onTap: () => _download(
+              context,
+              ref,
+              title: l.offlineCries,
+              urls: (s) => s.allCryUrls,
+            ),
           ),
           ListTile(
             leading: const Icon(Icons.image_outlined),
             title: Text(l.offlineImages),
             subtitle: Text(l.offlineImagesSize),
             trailing: const Icon(Icons.download_outlined),
-            onTap: () => _download(context, ref, images: true),
+            onTap: () => _download(
+              context,
+              ref,
+              title: l.offlineImages,
+              urls: (s) => [?s.artworkUrl],
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.auto_awesome_outlined),
+            title: Text(l.offlineShinies),
+            subtitle: Text(l.offlineImagesSize),
+            trailing: const Icon(Icons.download_outlined),
+            onTap: () => _download(
+              context,
+              ref,
+              title: l.offlineShinies,
+              urls: (s) => [?s.shinyArtworkUrl],
+            ),
           ),
           const Divider(),
           AboutListTile(
@@ -136,25 +188,23 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-/// Downloads all cries or all artwork with a progress dialog.
+/// Downloads some media of every species with a progress dialog.
 Future<void> _download(
   BuildContext context,
   WidgetRef ref, {
-  required bool images,
+  required String title,
+  required List<String> Function(Species) urls,
 }) async {
   final catalog = await ref.read(catalogProvider.future);
-  final urls = [
-    for (final s in catalog.species)
-      if (images) ?s.artworkUrl else ...s.allCryUrls,
-  ];
-  final progress = ValueNotifier<(int, int)>((0, urls.length));
+  final all = [for (final s in catalog.species) ...urls(s)];
+  final progress = ValueNotifier<(int, int)>((0, all.length));
   if (!context.mounted) return;
   final l = AppLocalizations.of(context);
   final dialog = showDialog<void>(
     context: context,
     barrierDismissible: false,
     builder: (context) => AlertDialog(
-      title: Text(images ? l.offlineImages : l.offlineCries),
+      title: Text(title),
       content: ValueListenableBuilder(
         valueListenable: progress,
         builder: (context, p, _) => Column(
@@ -169,7 +219,7 @@ Future<void> _download(
     ),
   );
   await downloadAll(
-    urls,
+    all,
     onProgress: (done, total) {
       progress.value = (done, total);
     },

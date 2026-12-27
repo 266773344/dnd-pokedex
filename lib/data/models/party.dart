@@ -57,67 +57,96 @@ class Encounter {
   };
 }
 
-/// A Pokémon in a player's team.
-class TeamMon {
-  const TeamMon({
+/// One Pokémon owned by a trainer (`campaigns/{cid}/team/{id}`).
+class PartyPokemon {
+  const PartyPokemon({
     required this.id,
     required this.ownerUid,
     required this.speciesKey,
+    this.formId,
     this.nickname = '',
-    this.level,
+    this.level = 1,
     this.hp,
     this.maxHp,
-    this.moves = '',
+    this.shiny = false,
+    this.heldItem,
+    this.moves = const [],
     this.notes = '',
-    this.createdAt,
+    this.isLegacy = false,
   });
 
-  /// Empty for one that isn't saved yet.
+  static const maxLevel = 20;
+
+  /// What a Pokémon normally knows. Only a hint: some abilities allow more.
+  static const usualMoves = 4;
+
   final String id;
   final String ownerUid;
   final String speciesKey;
+
+  /// Stat block id (regional or alternate form); null = the default form.
+  final String? formId;
   final String nickname;
-  final int? level;
+  final int level;
+
+  /// Current and maximum hit points; null when nobody tracks them.
   final int? hp;
   final int? maxHp;
-  final String moves;
+  final bool shiny;
+  final String? heldItem;
+  final List<String> moves;
   final String notes;
-  final DateTime? createdAt;
 
-  factory TeamMon.fromJson(String id, Map<String, dynamic> json) => TeamMon(
-    id: id,
-    ownerUid: json['ownerUid'] as String,
-    speciesKey: json['speciesKey'] as String,
-    nickname: json['nickname'] as String? ?? '',
-    level: (json['level'] as num?)?.toInt(),
-    hp: (json['hp'] as num?)?.toInt(),
-    maxHp: (json['maxHp'] as num?)?.toInt(),
-    moves: json['moves'] as String? ?? '',
-    notes: json['notes'] as String? ?? '',
-    createdAt: (json['createdAt'] as Timestamp?)?.toDate(),
-  );
+  /// Saved by an app version from before the 5e data, with free-text moves
+  /// and any level. The next change rewrites it in today's format.
+  final bool isLegacy;
+
+  factory PartyPokemon.fromJson(String id, Map<String, dynamic> json) {
+    final moves = json['moves'];
+    final level = (json['level'] as num?)?.toInt();
+    return PartyPokemon(
+      id: id,
+      ownerUid: json['ownerUid'] as String,
+      speciesKey: json['speciesKey'] as String,
+      formId: json['formId'] as String?,
+      nickname: json['nickname'] as String? ?? '',
+      level: (level ?? 1).clamp(1, maxLevel),
+      hp: (json['hp'] as num?)?.toInt(),
+      maxHp: (json['maxHp'] as num?)?.toInt(),
+      shiny: json['shiny'] as bool? ?? false,
+      heldItem: json['heldItem'] as String?,
+      moves: moves is List ? moves.cast<String>().toList() : const [],
+      // Keep what no longer fits: typed-in moves and levels above the cap.
+      notes: [
+        if (json['notes'] case final String notes when notes.isNotEmpty) notes,
+        if (moves is String && moves.isNotEmpty) moves,
+        if (level != null && level > maxLevel) 'Level $level',
+      ].join('\n'),
+      isLegacy:
+          moves is! List || level == null || level < 1 || level > maxLevel,
+    );
+  }
 
   Map<String, dynamic> toJson() => {
     'ownerUid': ownerUid,
     'speciesKey': speciesKey,
-    'nickname': nickname.trim(),
+    'formId': formId,
+    'nickname': nickname,
     'level': level,
     'hp': hp,
     'maxHp': maxHp,
-    'moves': moves.trim(),
-    'notes': notes.trim(),
+    'shiny': shiny,
+    'heldItem': heldItem,
+    'moves': moves,
+    'notes': notes,
   };
 
-  TeamMon withHp(int value) => TeamMon(
-    id: id,
-    ownerUid: ownerUid,
-    speciesKey: speciesKey,
-    nickname: nickname,
-    level: level,
-    hp: maxHp == null ? value.clamp(0, 9999) : value.clamp(0, maxHp!),
-    maxHp: maxHp,
-    moves: moves,
-    notes: notes,
-    createdAt: createdAt,
-  );
+  /// [hp] changed by [delta], within what's possible.
+  int hpAfter(int delta) => ((hp ?? 0) + delta).clamp(0, maxHp ?? 9999);
+
+  /// The fields to save for a new maximum; null stops tracking hit points.
+  Map<String, Object?> maxHpFields(int? max) => {
+    'maxHp': max,
+    'hp': max == null ? null : (hp ?? max).clamp(0, max),
+  };
 }

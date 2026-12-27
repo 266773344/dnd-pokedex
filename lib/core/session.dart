@@ -4,14 +4,16 @@ import '../data/models/campaign.dart';
 import '../data/models/dex_entry.dart';
 import '../data/repositories/campaign_repository.dart';
 import '../data/models/dm_notes.dart';
+import '../data/models/party.dart';
+import '../data/models/dex_region.dart';
+import '../data/models/region.dart';
 import '../data/models/species.dart';
 import '../data/repositories/catalog_repository.dart';
 import '../data/repositories/custom_species_repository.dart';
-import '../data/models/party.dart';
+import '../data/repositories/dex_region_repository.dart';
 import '../data/repositories/dex_repository.dart';
 import '../data/repositories/party_repository.dart';
 import '../data/models/quest.dart';
-import '../data/models/region.dart';
 import '../data/repositories/quest_repository.dart';
 import '../data/repositories/region_repository.dart';
 import 'firebase/firebase_setup.dart';
@@ -131,6 +133,32 @@ final dexCatalogProvider = Provider<AsyncValue<Catalog>>((ref) {
   return ref.watch(catalogProvider).whenData((c) => c.withCustom(custom));
 });
 
+/// The DM's own regions.
+final customRegionsProvider = StreamProvider<List<DexRegion>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(dexRegionRepositoryProvider).watch(cid);
+});
+
+/// Mainline regions followed by the DM's own ones.
+final regionsProvider = Provider<List<DexRegion>>(
+  (ref) => [...DexRegion.mainline, ...?ref.watch(customRegionsProvider).value],
+);
+
+/// Every trainer's Pokémon.
+final partyPokemonProvider = StreamProvider<List<PartyPokemon>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(partyRepositoryProvider).watchTeam(cid);
+});
+
+/// Item counts by trainer uid.
+final bagsProvider = StreamProvider<Map<String, Map<String, int>>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const {});
+  return ref.watch(partyRepositoryProvider).watchBags(cid);
+});
+
 /// The DM's private notes for a species (only readable by the DM).
 final dmNotesProvider = StreamProvider.family<DmNotes, String>((ref, key) {
   final cid = ref.watch(currentCampaignIdProvider);
@@ -165,13 +193,6 @@ final questsProvider = StreamProvider<List<Quest>>((ref) {
   return ref
       .watch(questRepositoryProvider)
       .watchQuests(cid, playerUid: ref.watch(isDmProvider) ? null : uid);
-});
-
-/// Every player's Pokémon.
-final teamProvider = StreamProvider<List<TeamMon>>((ref) {
-  final cid = ref.watch(currentCampaignIdProvider);
-  if (cid == null) return Stream.value(const []);
-  return ref.watch(partyRepositoryProvider).watchTeam(cid);
 });
 
 /// Members except the DM, i.e. who an audience can be picked from.

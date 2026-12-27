@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'cry_spec.dart';
 import 'localized.dart';
+import 'dex_region.dart';
 
 class SpeciesAbility {
   const SpeciesAbility({required this.id, required this.hidden});
@@ -38,7 +39,9 @@ class Species {
     this.imageUrl,
     this.legacyCry = false,
     this.imageBytes,
+    this.shinyBytes,
     this.crySpec,
+    this.customRegion,
   });
 
   /// Stable identifier used for syncing: the dex number as a string for
@@ -72,8 +75,19 @@ class Species {
   /// Custom species: the DM's picture (PNG or JPEG).
   final Uint8List? imageBytes;
 
+  /// Custom species: the DM's picture of the shiny variant.
+  final Uint8List? shinyBytes;
+
   /// Custom species: the generated cry.
   final CrySpec? crySpec;
+
+  /// Custom species: the [DexRegion.id] chosen by the DM.
+  final String? customRegion;
+
+  /// [DexRegion.id] of the region this species comes from.
+  String? get region => isCustom
+      ? customRegion
+      : DexRegion.ofMainline(number: number, generation: generation);
 
   /// `#0025` for mainline species, `#C001` for custom ones.
   String get displayNumber => isCustom
@@ -100,6 +114,15 @@ class Species {
       : 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/'
             'pokemon/other/official-artwork/$number.png';
 
+  /// Official artwork of the shiny variant; null for custom species (they
+  /// use [shinyBytes]).
+  String? get shinyArtworkUrl => isCustom
+      ? null
+      : 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/'
+            'pokemon/other/official-artwork/shiny/$number.png';
+
+  bool get hasShiny => !isCustom || shinyBytes != null;
+
   static const criesBase =
       'https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon';
 
@@ -122,6 +145,7 @@ class Species {
   /// A DM-made species from `campaigns/{cid}/customSpecies/{id}`.
   factory Species.fromCustomJson(String id, Map<String, dynamic> json) {
     final image = json['image'] as String?;
+    final shiny = json['shinyImage'] as String?;
     final cry = json['cry'] as Map<String, dynamic>?;
     return Species(
       key: '$customPrefix$id',
@@ -143,6 +167,8 @@ class Species {
       ),
       isCustom: true,
       imageBytes: image == null ? null : base64Decode(image),
+      shinyBytes: shiny == null ? null : base64Decode(shiny),
+      customRegion: json['region'] as String?,
       crySpec: cry == null ? null : CrySpec.fromJson(cry),
     );
   }
@@ -161,6 +187,8 @@ class Species {
     'abilities': [for (final a in abilities) a.id],
     'stats': stats,
     'image': imageBytes == null ? null : base64Encode(imageBytes!),
+    'shinyImage': shinyBytes == null ? null : base64Encode(shinyBytes!),
+    'region': customRegion,
     'cry': crySpec?.toJson(),
   };
 

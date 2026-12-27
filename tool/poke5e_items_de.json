@@ -1,0 +1,1008 @@
+{
+ "poke-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen."
+ },
+ "great-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 5."
+ },
+ "ultra-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10."
+ },
+ "master-ball": {
+  "description": "Mit diesem Ball gelingt einem Trainer der Fangwurf für ein Pokémon automatisch."
+ },
+ "safari-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um deinen Modifikator für Naturkunde."
+ },
+ "fast-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Kann als Reaktion auf ein fliehendes Pokémon geworfen werden."
+ },
+ "level-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 5, wenn deine Trainerstufe höher ist als die Stufe des Ziel-Pokémon."
+ },
+ "lure-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10, wenn er beim Angeln verwendet wird."
+ },
+ "heavy-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10, wenn das Ziel-Pokémon mittelgroß oder größer ist."
+ },
+ "love-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um das Doppelte des Charisma-Modifikators deines aktiven Pokémon."
+ },
+ "friend-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um deinen Modifikator für Überzeugen."
+ },
+ "moon-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10 bei Pokémon, die sich mit einem Mondstein entwickeln können."
+ },
+ "sport-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um deinen Modifikator für Athletik."
+ },
+ "net-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10 bei Pokémon vom Typ Wasser oder Käfer."
+ },
+ "dive-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10, solange du unter Wasser bist."
+ },
+ "nest-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 5, wenn das Ziel-Pokémon Stufe 5 oder niedriger hat."
+ },
+ "repeat-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10 bei einer Art, die du bereits gefangen hast."
+ },
+ "timer-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Dieser Pokéball hat einen eingebauten Timer, den du mit der Aktion „Verwenden“ (Utilize) aktivierst. In deinem nächsten Zug kannst du die Aktion „Pokéball werfen“ ausführen und den Fang-SG dabei um 15 senken. Tust du das nicht, schaltet sich der Timer ab und der Ball muss erneut aktiviert werden."
+ },
+ "luxury-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Pokémon in einem Luxusball erhalten +1 auf ihre maximale Anzahl an Trefferwürfeln."
+ },
+ "premier-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Selten und oft als Zeichen von Stil angesehen."
+ },
+ "dusk-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 10 bei Nacht oder in Dunkelheit."
+ },
+ "heal-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Gibt das Pokémon im Heilball während einer kurzen Rast einen Trefferwürfel aus, darf es zweimal würfeln und das höhere Ergebnis nehmen."
+ },
+ "quick-ball": {
+  "description": "Damit kann ein Trainer einen Fangwurf ausführen, um ein Pokémon zu fangen. Senkt den Fang-SG um 15, wenn er in der ersten Kampfrunde verwendet wird."
+ },
+ "dream-ball": {
+  "description": "Senkt den Fang-SG um 5, wenn er gegen ein schlafendes Pokémon verwendet wird."
+ },
+ "potion": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem benachbarten Pokémon 2d4 + 2 KP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "super-potion": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem benachbarten Pokémon 3d6 + 6 KP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "hyper-potion": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem benachbarten Pokémon 4d12 + 10 KP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "antidote": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von Vergiftung oder schwerer Vergiftung zu heilen. Wird beim Einsatz verbraucht."
+ },
+ "burn-heal": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von Verbrennung zu heilen. Wird beim Einsatz verbraucht."
+ },
+ "ice-heal": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von Einfrieren zu heilen. Wird beim Einsatz verbraucht."
+ },
+ "awakening": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes schlafendes Pokémon aufzuwecken. Wird beim Einsatz verbraucht."
+ },
+ "paralyze-heal": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von Paralyse zu heilen. Wird beim Einsatz verbraucht."
+ },
+ "max-potion": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um diese Medizin einem benachbarten Pokémon zu verabreichen. 10 Minuten nach der Einnahme erhält das Pokémon 70 KP zurück. Wird beim Einsatz verbraucht."
+ },
+ "full-heal": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von allen Statusproblemen zu heilen. Es ist außerdem eine Runde lang gegen alle Statusprobleme immun. Wird beim Einsatz verbraucht."
+ },
+ "full-restore": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um diese Medizin einem benachbarten Pokémon zu verabreichen. 10 Minuten nach der Einnahme erhält das Pokémon 70 KP zurück und wird von allen Statusproblemen geheilt. Wird beim Einsatz verbraucht."
+ },
+ "revive": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem besiegten Pokémon 2d4 + 2 KP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "max-revive": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem besiegten Pokémon 4d12 + 10 KP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "fresh-water": {
+  "description": "Stellt beim Verzehr 7 KP wieder her. Ein Trainer kann das Item mit einer Bonusaktion selbst verzehren oder es mit einer vollen Aktion einem benachbarten Pokémon verabreichen."
+ },
+ "soda-pop": {
+  "description": "Stellt beim Verzehr 10 KP wieder her. Ein Trainer kann das Item mit einer Bonusaktion selbst verzehren oder es mit einer vollen Aktion einem benachbarten Pokémon verabreichen."
+ },
+ "berry-juice": {
+  "description": "Stellt beim Verzehr 20 KP wieder her. Ein Trainer kann das Item mit einer Bonusaktion selbst verzehren oder es mit einer vollen Aktion einem benachbarten Pokémon verabreichen."
+ },
+ "lemonade": {
+  "description": "Stellt beim Verzehr 30 KP wieder her. Ein Trainer kann das Item mit einer Bonusaktion selbst verzehren oder es mit einer vollen Aktion einem benachbarten Pokémon verabreichen."
+ },
+ "moomoo-milk": {
+  "description": "Stellt beim Verzehr 50 KP wieder her. Ein Trainer kann das Item mit einer Bonusaktion selbst verzehren oder es mit einer vollen Aktion einem benachbarten Pokémon verabreichen."
+ },
+ "energy-powder": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem benachbarten Pokémon 3d6 + 6 KP wiederherzustellen. Wird beim Einsatz verbraucht. Die meisten Pokémon mögen Energiestaub nicht. Zu häufiger Einsatz kann die Bindung verschlechtern (Chance von 1/4, dass die Bindungsstufe um 1 sinkt)."
+ },
+ "energy-root": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem benachbarten Pokémon 4d12 + 10 KP wiederherzustellen. Wird beim Einsatz verbraucht. Die meisten Pokémon mögen Kraftwurzel nicht. Zu häufiger Einsatz kann die Bindung verschlechtern (Chance von 1/4, dass die Bindungsstufe um 1 sinkt)."
+ },
+ "heal-powder": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um ein benachbartes Pokémon von allen Statusproblemen zu heilen. Wird beim Einsatz verbraucht. Die meisten Pokémon mögen Heilpuder nicht. Zu häufiger Einsatz kann die Bindung verschlechtern (Chance von 1/4, dass die Bindungsstufe um 1 sinkt)."
+ },
+ "revival-herb": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einem besiegten Pokémon in einem Pokéball 4d12 + 10 KP wiederherzustellen. Wird beim Einsatz verbraucht. Die meisten Pokémon mögen Vitalkraut nicht. Zu häufiger Einsatz kann die Bindung verschlechtern (Chance von 1/4, dass die Bindungsstufe um 1 sinkt)."
+ },
+ "ether": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einer einzelnen Attacke eines benachbarten Pokémon 5 AP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "max-ether": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei einer einzelnen Attacke eines benachbarten Pokémon 10 AP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "elixir": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei allen Attacken eines benachbarten Pokémon 5 AP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "max-elixir": {
+  "description": "Ein Trainer kann eine Aktion verwenden, um bei allen Attacken eines benachbarten Pokémon 10 AP wiederherzustellen. Wird beim Einsatz verbraucht."
+ },
+ "sacred-ash": {
+  "description": "Ein Trainer kann 5 Minuten aufwenden, um bis zu sechs besiegte Pokémon wiederzubeleben. Jedes so wiederbelebte Pokémon erhält die Hälfte seiner maximalen KP zurück."
+ },
+ "hp-up": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die maximalen KP des Pokémon steigen um den Höchstwert eines seiner Trefferwürfel.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "protein": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die Stärke (STÄ) des Pokémon steigt um 1. Der Attributswert kann dadurch nicht über 20 steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "iron": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die Geschicklichkeit (GES) des Pokémon steigt um 1. Der Attributswert kann dadurch nicht über 20 steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "carbos": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Das Charisma (CHA) des Pokémon steigt um 1. Der Attributswert kann dadurch nicht über 20 steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "calcium": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die Konstitution (KON) des Pokémon steigt um 1. Der Attributswert kann dadurch nicht über 20 steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "zinc": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die Weisheit (WEI) des Pokémon steigt um 1. Der Attributswert kann dadurch nicht über 20 steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "pp-up": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Die maximalen AP einer Attacke des Pokémon steigen um 2. Dadurch können die AP nicht über das Doppelte des Grundwerts der Attacke steigen.\n\nDies ist ein Vitamin. Ein Pokémon kann insgesamt nur von drei Vitaminen profitieren."
+ },
+ "ability-capsule": {
+  "description": "Verzehrt ein Pokémon diese Kapsel während einer langen Rast, kann es seine nicht versteckte Fähigkeit wechseln (sofern zwei zur Auswahl stehen)."
+ },
+ "guard-spec": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang kann das Pokémon von keinen neuen Statusproblemen betroffen werden."
+ },
+ "dire-hit": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erweitert sich der Bereich für kritische Treffer des Pokémon um eins.\n\nMeistens bedeutet das: Angriffe sind bei einer natürlichen 19 oder 20 kritische Treffer. Bei Attacken wie Schlitzer, die den Bereich für kritische Treffer bereits erweitern, gelingt ein kritischer Treffer bei einer natürlichen 18, 19 oder 20."
+ },
+ "x-attack": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erhält das Pokémon +2 auf Angriffswürfe."
+ },
+ "x-defense": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erhält das Pokémon +2 auf seine RK."
+ },
+ "x-speed": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erhöht sich die Bewegungsrate des Pokémon um 10 ft (3 m)."
+ },
+ "x-accuracy": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. Das Pokémon hat bei seinen nächsten drei Angriffswürfen Vorteil."
+ },
+ "x-sp-atk": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erhält das Pokémon +2 auf seinen Attacken-SG."
+ },
+ "x-sp-def": {
+  "description": "Ein Trainer kann dies einem Pokémon mit einer Aktion verabreichen. 1 Minute lang erhält das Pokémon +2 auf Rettungswürfe."
+ },
+ "red-nectar": {
+  "description": "Wird er an ein Choreogel verfüttert, nimmt es den Flamenco-Stil an."
+ },
+ "yellow-nectar": {
+  "description": "Wird er an ein Choreogel verfüttert, nimmt es den Cheerleading-Stil an."
+ },
+ "pink-nectar": {
+  "description": "Wird er an ein Choreogel verfüttert, nimmt es den Hula-Stil an."
+ },
+ "purple-nectar": {
+  "description": "Wird er an ein Choreogel verfüttert, nimmt es den Buyo-Stil an."
+ },
+ "health-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, erhält es 1 Minute lang 20 temporäre KP. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "mighty-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, steigt seine Stärke (STÄ) 1 Minute lang um 1. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "tough-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, steigt seine RK 1 Minute lang um 1. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "smart-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, steigt seine Intelligenz (INT) 1 Minute lang um 1. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "courage-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, steigt seine Weisheit (WEI) 1 Minute lang um 1. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "quick-candy": {
+  "description": "Verzehrt ein Pokémon diesen Bonbon, steigt seine Geschicklichkeit (GES) 1 Minute lang um 1. Ein Pokémon kann immer nur von einem Bonbon gleichzeitig profitieren."
+ },
+ "sun-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "moon-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "fire-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "thunder-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "water-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "leaf-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "shiny-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "dusk-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "dawn-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "ice-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "oval-stone": {
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "alola-stone": {
+  "name": "Alola-Stein",
+  "description": "Manche Pokémon können die Kraft dieses Steins verbrauchen, um sich zu entwickeln."
+ },
+ "cheri-berry": {
+  "description": "Verzehren, um Paralyse zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du paralysiert wirst."
+ },
+ "chesto-berry": {
+  "description": "Verzehren, um Schlaf zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du einschläfst. Diese Reaktion ist auch dann möglich, wenn der Zustand sie sonst verhindern würde."
+ },
+ "pecha-berry": {
+  "description": "Verzehren, um Vergiftung zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du vergiftet oder schwer vergiftet wirst."
+ },
+ "rawst-berry": {
+  "description": "Verzehren, um Verbrennung zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du verbrannt wirst."
+ },
+ "aspear-berry": {
+  "description": "Verzehren, um Einfrieren zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du eingefroren wirst. Diese Reaktion ist auch dann möglich, wenn der Zustand sie sonst verhindern würde."
+ },
+ "leppa-berry": {
+  "description": "Verzehren, um 10 AP einer Attacke wiederherzustellen. Kann als Reaktion verzehrt werden, wenn eine deiner Attacken auf 0 AP fällt."
+ },
+ "oran-berry": {
+  "description": "Verzehren, um 2d4 + 2 KP wiederherzustellen. Kann als Reaktion verzehrt werden, wenn du unter die Hälfte deiner KP fällst."
+ },
+ "persim-berry": {
+  "description": "Verzehren, um Verwirrung zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du verwirrt wirst. Diese Reaktion ist auch dann möglich, wenn der Zustand sie sonst verhindern würde."
+ },
+ "lum-berry": {
+  "description": "Verzehren, um ein beliebiges einzelnes Statusproblem zu heilen. Du kannst diese Beere als Reaktion verzehren, wenn du ein Statusproblem erhältst. Diese Reaktion ist auch dann möglich, wenn der Zustand sie sonst verhindern würde."
+ },
+ "sitrus-berry": {
+  "description": "Verzehren, um 30 KP wiederherzustellen. Kann als Reaktion verzehrt werden, wenn du unter die Hälfte deiner KP fällst."
+ },
+ "occa-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Feuer erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "passho-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Wasser erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "wacan-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Elektro erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "rindo-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Pflanze erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "yache-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Eis erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "chople-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Kampf erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "kebia-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Gift erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "shuca-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Boden erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "coba-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Flug erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "payapa-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Psycho erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "tanga-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Käfer erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "charti-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Gestein erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "kasib-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Geist erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "haban-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Drache erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "colbur-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Unlicht erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "babiri-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Stahl erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "chilan-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Normal erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "roseli-berry": {
+  "description": "Kann als Reaktion verzehrt werden, wenn du Schaden vom Typ Fee erleidest. Du erleidest dann nur die Hälfte dieses Schadens."
+ },
+ "air-balloon": {
+  "description": "Der Träger ist immun gegen Schaden vom Typ Boden. Erleidet der Träger Schaden, platzt der Ballon und verliert seine Wirkung.\n\nDer Luftballon kann während einer kurzen Rast kostenlos repariert werden."
+ },
+ "assault-vest": {
+  "description": "Der Träger erhält +1 auf seine RK, darf aber nur Attacken einsetzen, die Schaden verursachen."
+ },
+ "big-root": {
+  "description": "Attacken, die einem Ziel Schaden zufügen und zugleich den Träger heilen, stellen beim Träger zusätzlich 1d12 KP wieder her."
+ },
+ "black-sludge": {
+  "description": "Dieses Item hat 10 Ladungen. Ist der Träger ein Pokémon vom Typ Gift, kann er mit einer Bonusaktion eine Ladung verbrauchen und KP in Höhe seines Übungsbonus heilen. Die Ladungen erneuern sich täglich bei Tagesanbruch.\n\nIst der Träger kein Pokémon vom Typ Gift, erleidet er am Ende jedes seiner Züge 1d6 Giftschaden."
+ },
+ "eject-button": {
+  "description": "Dieses Item hat 1 Ladung. Erleidet der Träger durch einen Angriff Schaden, kann sein Trainer ihn als freie Aktion gegen ein anderes seiner Pokémon austauschen und verbraucht dabei die Ladung.\n\nDie Ladung erneuert sich täglich bei Tagesanbruch."
+ },
+ "eviolite": {
+  "description": "Der Träger kann sich nicht entwickeln. Ist er nicht die letzte Entwicklungsstufe, erleidet er aus allen Schadensquellen 3 Schaden weniger."
+ },
+ "exp-share": {
+  "description": "Ein Pokémon, das dieses Item trägt und im Team ist, erhält bis zur Hälfte der gesamten in jedem Kampf gewonnenen Erfahrung."
+ },
+ "focus-band": {
+  "description": "Würde der Träger zurückschrecken, wirf einen d20. Bei 10 oder höher schreckt der Träger nicht zurück."
+ },
+ "focus-sash": {
+  "description": "Dieses Item hat 1 Ladung. Würde Schaden den Träger unter 1 KP bringen, bleibt er stattdessen bei 1 KP und die Ladung wird verbraucht.\n\nDie Ladung erneuert sich täglich bei Tagesanbruch."
+ },
+ "leftovers": {
+  "description": "Dieses Item hat 10 Ladungen. Der Träger kann mit einer Bonusaktion eine Ladung verbrauchen und KP in Höhe seines Übungsbonus heilen. Die Ladungen erneuern sich täglich bei Tagesanbruch."
+ },
+ "loaded-dice": {
+  "name": "Gezinkter Würfel",
+  "description": "Wirft der Träger einen d4, um zu ermitteln, ob eine Attacke mit mehreren Treffern pro Angriffswurf (Kratzfurie, Duplexhieb, Wasser-Shuriken usw.) erneut trifft, würfelt er den d4 zweimal und nimmt das höhere Ergebnis."
+ },
+ "kings-rock": {
+  "description": "Trifft der Träger ein Ziel mit einem Nahkampfangriff und war der Angriffswurf eine natürliche 19 oder 20, schreckt das Ziel zurück."
+ },
+ "muscle-band": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden, den er mit Nahkampfangriffen verursacht (einmal pro Attacke)."
+ },
+ "quick-claw": {
+  "description": "Der Träger erhält +3 auf seine Initiativewürfe."
+ },
+ "razor-claw": {
+  "description": "Der Bereich für kritische Treffer des Trägers erweitert sich um eins.\n\nMeistens bedeutet das: Angriffe sind bei einer natürlichen 19 oder 20 kritische Treffer. Bei Attacken wie Schlitzer, die den Bereich für kritische Treffer bereits erweitern, gelingt ein kritischer Treffer bei einer natürlichen 18, 19 oder 20."
+ },
+ "razor-fang": {
+  "description": "Trifft der Träger ein Ziel mit einem Nahkampfangriff und war der Angriffswurf eine natürliche 19 oder 20, schreckt das Ziel zurück."
+ },
+ "scope-lens": {
+  "description": "Der Bereich für kritische Treffer des Trägers erweitert sich um eins.\n\nMeistens bedeutet das: Angriffe sind bei einer natürlichen 19 oder 20 kritische Treffer. Bei Attacken wie Schlitzer, die den Bereich für kritische Treffer bereits erweitern, gelingt ein kritischer Treffer bei einer natürlichen 18, 19 oder 20."
+ },
+ "shell-bell": {
+  "description": "Setzt der Träger eine Attacke ein, die mindestens einer Kreatur Schaden zufügt, erhält er KP in Höhe seines Übungsbonus zurück."
+ },
+ "smoke-ball": {
+  "description": "Garantiert, dass die Flucht aus einem Kampf gegen wilde Pokémon gelingt."
+ },
+ "wide-lens": {
+  "description": "Der Träger erhält +1 auf Angriffswürfe."
+ },
+ "wise-glasses": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden, den er mit Fernkampfangriffen verursacht (einmal pro Attacke)."
+ },
+ "megalite-stone": {
+  "name": "Mega-Stein",
+  "description": "Das Pokémon, das diesen Stein trägt, kann eine Mega-Entwicklung durchführen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "normalium-z": {
+  "name": "Normium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Normal einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "fightinium-z": {
+  "name": "Battalium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Kampf einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "flyinium-z": {
+  "name": "Aerium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Flug einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "poisonium-z": {
+  "name": "Toxium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Gift einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "groundium-z": {
+  "name": "Terrium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Boden einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "rockium-z": {
+  "name": "Petrium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Gestein einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "buginium-z": {
+  "name": "Insectium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Käfer einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "ghostium-z": {
+  "name": "Phantomium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Geist einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "Steelium-z": {
+  "name": "Metallium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Stahl einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "firium-z": {
+  "name": "Pyrium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Feuer einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "waterium-z": {
+  "name": "Aquium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Wasser einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "grassium-z": {
+  "name": "Botanium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Pflanze einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "electrium-z": {
+  "name": "Voltium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Elektro einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "psychium-z": {
+  "name": "Psium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Psycho einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "icium-z": {
+  "name": "Glacium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Eis einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "dragonium-z": {
+  "name": "Dracium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Drache einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "darkinium-z": {
+  "name": "Noctium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Unlicht einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "fairium-z": {
+  "name": "Sylphium Z",
+  "description": "Das Pokémon, das diesen Kristall trägt, kann eine Z-Attacke vom Typ Fee einsetzen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "mirror-herb": {
+  "name": "Kopierkraut",
+  "description": "Im Kampf: Sieht das Pokémon, das dieses Kraut trägt, wie ein anderes Pokémon einen Attributswert, Angriffswurf-Modifikator, seine RK oder einen Rettungswurf-Modifikator erhöht, kann es das Kraut als Reaktion verzehren und den Effekt auf sich selbst kopieren. Die erhöhten Werte werden am Ende des Kampfes oder beim Auswechseln zurückgesetzt.\n\nWährend einer langen Rast können sich zwei Pokémon ein Kopierkraut teilen und verzehren. Kennt das erste Pokémon eine Attacke, die das zweite als Ei-Attacke lernen kann, darf das zweite eine seiner Attacken durch diese Ei-Attacke ersetzen, auch wenn die beiden keine gemeinsame Ei-Gruppe haben oder dasselbe Geschlecht haben."
+ },
+ "choice-band": {
+  "description": "Verdoppelt den MOVE-Modifikator des Trägers bei Schadenswürfen. Setzt der Träger eine Attacke ein, kann er bis zum Ende seines nächsten Zugs keine andere Attacke als diese verwenden."
+ },
+ "choice-scarf": {
+  "description": "Nach dem Einsatz einer Attacke erhält der Träger bis zum Ende seines nächsten Zugs 10 ft (3 m) zusätzliche Bewegungsrate, und Gelegenheitsangriffe gegen ihn haben Nachteil. Bis zum Ende seines nächsten Zugs kann er keine andere Attacke als die gerade eingesetzte verwenden."
+ },
+ "choice-specs": {
+  "description": "Verdoppelt den Attackenkraft-Modifikator des Trägers bei Angriffswürfen und Rettungswurf-SG. Setzt der Träger eine Attacke ein, kann er bis zum Ende seines nächsten Zugs keine andere Attacke als diese verwenden."
+ },
+ "black-belt": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Kampf, den er verursacht (einmal pro Attacke)."
+ },
+ "black-glasses": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Unlicht, den er verursacht (einmal pro Attacke)."
+ },
+ "charcoal": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Feuer, den er verursacht (einmal pro Attacke)."
+ },
+ "dragon-fang": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Drache, den er verursacht (einmal pro Attacke)."
+ },
+ "fairy-feather": {
+  "name": "Feendaune",
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Fee, den er verursacht (einmal pro Attacke)."
+ },
+ "hard-stone": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Gestein, den er verursacht (einmal pro Attacke)."
+ },
+ "magnet": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Elektro, den er verursacht (einmal pro Attacke)."
+ },
+ "metal-coat": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Stahl, den er verursacht (einmal pro Attacke)."
+ },
+ "miracle-seed": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Pflanze, den er verursacht (einmal pro Attacke)."
+ },
+ "mystic-water": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Wasser, den er verursacht (einmal pro Attacke)."
+ },
+ "never-melt-ice": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Eis, den er verursacht (einmal pro Attacke)."
+ },
+ "poison-barb": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Gift, den er verursacht (einmal pro Attacke)."
+ },
+ "sharp-beak": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Flug, den er verursacht (einmal pro Attacke)."
+ },
+ "silk-scarf": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Normal, den er verursacht (einmal pro Attacke)."
+ },
+ "silver-powder": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Käfer, den er verursacht (einmal pro Attacke)."
+ },
+ "soft-sand": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Boden, den er verursacht (einmal pro Attacke)."
+ },
+ "spell-tag": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Geist, den er verursacht (einmal pro Attacke)."
+ },
+ "twisted-spoon": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden vom Typ Psycho, den er verursacht (einmal pro Attacke)."
+ },
+ "flame-orb": {
+  "description": "Am Ende seines Zugs erleidet der Träger eine Verbrennung."
+ },
+ "life-orb": {
+  "description": "Der Träger addiert seinen Übungsbonus auf den Schaden, den er verursacht, erleidet aber jedes Mal ebenso viel typlosen Schaden."
+ },
+ "toxic-orb": {
+  "description": "Am Ende seines Zugs wird der Träger schwer vergiftet."
+ },
+ "damp-rock": {
+  "description": "Regen-Effekte des Trägers halten 3 Runden länger an."
+ },
+ "heat-rock": {
+  "description": "Effekte des Trägers mit grellem Sonnenlicht halten 3 Runden länger an."
+ },
+ "icy-rock": {
+  "description": "Hagel- und Schnee-Effekte des Trägers halten 3 Runden länger an."
+ },
+ "smooth-rock": {
+  "description": "Sandsturm-Effekte des Trägers halten 3 Runden länger an."
+ },
+ "draco-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Drache ändern."
+ },
+ "dread-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Unlicht ändern."
+ },
+ "earth-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Boden ändern."
+ },
+ "Fist-plate": {
+  "name": "Fausttafel",
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Kampf ändern."
+ },
+ "flame-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Feuer ändern."
+ },
+ "icicle-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Eis ändern."
+ },
+ "insect-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Käfer ändern."
+ },
+ "iron-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Stahl ändern."
+ },
+ "meadow-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Pflanze ändern."
+ },
+ "mind-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Psycho ändern."
+ },
+ "pixie-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Fee ändern."
+ },
+ "sky-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Flug ändern."
+ },
+ "splash-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Wasser ändern."
+ },
+ "spooky-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Geist ändern."
+ },
+ "stone-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Gestein ändern."
+ },
+ "toxic-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Gift ändern."
+ },
+ "zap-plate": {
+  "description": "Arceus kann seinen Typ und den Typ der Attacke Urteilskraft nach Belieben zu Elektro ändern."
+ },
+ "dna-splicer": {
+  "name": "DNS-Keil",
+  "description": "In Anwesenheit eines bereitwilligen Reshiram oder Zekrom kann Kyurem mithilfe des DNS-Keils nach Belieben mit einem der beiden verschmelzen. Dieser Vorgang heißt Absofusion. Es entsteht ein Weißes Kyurem (bei Fusion mit Reshiram) oder ein Schwarzes Kyurem (bei Fusion mit Zekrom)."
+ },
+ "deep-sea-scale": {
+  "description": "Trägt ein Perlu diese Platte, steigt seine RK um 1."
+ },
+ "deep-sea-tooth": {
+  "description": "Trägt ein Perlu diesen Zahn, steigt sein STAB um 1."
+ },
+ "gracidea-flower": {
+  "name": "Gracidea",
+  "description": "Trägt ein Shaymin diese Blume, kann es mit seiner Aktion zwischen Land- und Zenitform wechseln."
+ },
+ "griseous-orb": {
+  "description": "Trägt ein Giratina diesen Orb, kann es mit seiner Aktion zwischen Wandel- und Urform wechseln. Seine Attacken vom Typ Drache und Geist haben doppelten STAB."
+ },
+ "leek": {
+  "name": "Lauchstange",
+  "description": "Trägt ein Porenta oder Lauchzelot diese Stange, erweitert sich sein Bereich für kritische Treffer um zwei.\n\nMeistens bedeutet das: Angriffe sind bei einer natürlichen 18, 19 oder 20 kritische Treffer. Bei Attacken wie Schlitzer, die den Bereich für kritische Treffer bereits erweitern, gelingt ein kritischer Treffer bei einer natürlichen 17, 18, 19 oder 20."
+ },
+ "light-ball": {
+  "description": "Trägt ein Pikachu diese Kugel, steigt sein MOVE-Modifikator um +1."
+ },
+ "lucky-punch": {
+  "description": "Trägt ein Chaneira dieses Item, erweitert sich sein Bereich für kritische Treffer um eins.\n\nMeistens bedeutet das: Angriffe sind bei einer natürlichen 19 oder 20 kritische Treffer. Bei Attacken wie Schlitzer, die den Bereich für kritische Treffer bereits erweitern, gelingt ein kritischer Treffer bei einer natürlichen 18, 19 oder 20."
+ },
+ "metal-powder": {
+  "description": "Trägt ein Ditto diesen Staub, steigt sein Konstitutionswert (KON) um +3."
+ },
+ "n-solarizer": {
+  "name": "Necrosol",
+  "description": "Ein Trainer, der sowohl Solgaleo als auch Necrozma besitzt, kann beide mit einer Aktion zu Necrozma (Abendmähne) verschmelzen. Mit einer Aktion kann er sie auch wieder in Solgaleo und Necrozma trennen."
+ },
+ "n-lunarizer": {
+  "name": "Necrolun",
+  "description": "Ein Trainer, der sowohl Lunala als auch Necrozma besitzt, kann beide mit einer Aktion zu Necrozma (Morgenschwingen) verschmelzen. Mit einer Aktion kann er sie auch wieder in Lunala und Necrozma trennen."
+ },
+ "prison-bottle": {
+  "description": "Ein Trainer kann mit seiner Aktion ein nahes Hoopa entfesseln. Es wechselt dann für drei Tage von der gebannten in die entfesselte Form."
+ },
+ "reveal-glass": {
+  "description": "Trägt ein Voltolos, Demeteros, Boreos oder Cupidos diesen Spiegel, kann es mit seiner Aktion zwischen Inkarnations- und Tiergeistform wechseln."
+ },
+ "thick-club": {
+  "description": "Trägt ein Tragosso, Knogga oder Alola-Knogga diesen Knochen, wird sein STAB verdoppelt."
+ },
+ "burn-drive": {
+  "description": "Trägt ein Genesect dieses Modul, ändert sich der Typ seiner Attacke Techblaster zu Feuer."
+ },
+ "chill-drive": {
+  "description": "Trägt ein Genesect dieses Modul, ändert sich der Typ seiner Attacke Techblaster zu Eis."
+ },
+ "douse-drive": {
+  "description": "Trägt ein Genesect dieses Modul, ändert sich der Typ seiner Attacke Techblaster zu Wasser."
+ },
+ "shock-drive": {
+  "description": "Trägt ein Genesect dieses Modul, ändert sich der Typ seiner Attacke Techblaster zu Elektro."
+ },
+ "bug-memory-disc": {
+  "name": "Käfer-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Käfer."
+ },
+ "dark-memory-disc": {
+  "name": "Unlicht-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Unlicht."
+ },
+ "dragon-memory-disc": {
+  "name": "Drachen-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Drache."
+ },
+ "electric-memory-disc": {
+  "name": "Elektro-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Elektro."
+ },
+ "fairy-memory-disc": {
+  "name": "Feen-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Fee."
+ },
+ "fighting-memory-disc": {
+  "name": "Kampf-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Kampf."
+ },
+ "fire-memory-disc": {
+  "name": "Feuer-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Feuer."
+ },
+ "flying-memory-disc": {
+  "name": "Flug-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Flug."
+ },
+ "ghost-memory-disc": {
+  "name": "Geister-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Geist."
+ },
+ "grass-memory-disc": {
+  "name": "Pflanzen-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Pflanze."
+ },
+ "ground-memory-disc": {
+  "name": "Boden-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Boden."
+ },
+ "ice-memory-disc": {
+  "name": "Eis-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Eis."
+ },
+ "poison-memory-disc": {
+  "name": "Gift-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Gift."
+ },
+ "psychic-memory-disc": {
+  "name": "Psycho-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Psycho."
+ },
+ "rock-memory-disc": {
+  "name": "Gesteins-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Gestein."
+ },
+ "steel-memory-disc": {
+  "name": "Stahl-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Stahl."
+ },
+ "water-memory-disc": {
+  "name": "Wasser-Disc",
+  "description": "Trägt ein Pokémon mit der Fähigkeit Alpha-System diese Disc, wird sein Typ zu Wasser."
+ },
+ "blue-orb": {
+  "description": "Trägt Kyogre diesen Edelstein, kann es als freie Aktion die Protomorphose durchführen."
+ },
+ "red-orb": {
+  "description": "Trägt Groudon diesen Edelstein, kann es als freie Aktion die Protomorphose durchführen."
+ },
+ "dragon-scale": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "up-grade": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "protector": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "electirizer": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "magmarizer": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "dubious-disc": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "reaper-cloth": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "prism-scale": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "whipped-dream": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "sachet": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "sweet": {
+  "name": "Zucker-Konfekt",
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln.\n\nEs gibt verschiedene Sorten, etwa Erdbeere, Herz, Beere, Kleeblatt, Blume, Stern und Schleife."
+ },
+ "cracked-pot": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "chipped-pot": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "unremarkable-teacup": {
+  "name": "Simple Teeschale",
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "masterpiece-teacup": {
+  "name": "Edle Teeschale",
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "galarica-wreath": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "black-augurite": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "peat-block": {
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "auspicious-armor": {
+  "name": "Glorienrüstung",
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "malicious-armor": {
+  "name": "Fluchrüstung",
+  "description": "Manche Pokémon können die Kraft dieses Items verbrauchen, um sich zu entwickeln."
+ },
+ "gimmighoul-coin": {
+  "name": "Gierspenst-Münze",
+  "description": "Wilde Gierspenst (Wanderform) tragen 1d4 Gierspenst-Münzen bei sich. Wilde Gierspenst (Truhenform) tragen 1d20 + 10 Gierspenst-Münzen bei sich."
+ },
+ "trainers-license": {
+  "name": "Trainerlizenz",
+  "description": "Nur Trainer mit Lizenz dürfen Pokémon fangen, und diese Lizenz weist dich als solchen aus. Sie gibt dir außerdem Zugang zu besonderen Diensten in Pokémon-Centern und erlaubt dir, im Pokémon-Supermarkt einzukaufen.\n\nTrainer können ihre Lizenz verlieren, wenn sie andere Trainer oder deren Pokémon angreifen oder sich nicht um ihre eigenen Pokémon kümmern."
+ },
+ "pokedex": {
+  "description": "Ein Taschencomputer mit moderner Kamera und Bilderkennung. Ein Trainer kann mit einer Bonusaktion ein Pokémon im Umkreis von 60 ft (18 m) mit dem Scanner des Pokédex bestimmen. Das Pokémon wird dadurch im Pokédex registriert, und du erfährst den Grund-SR sowie einige kurze Fakten über die Art."
+ },
+ "old-rod": {
+  "description": "Damit kannst du nach Pokémon angeln. Das Angeln dauert eine Stunde, und welches Pokémon anbeißt, ist zufällig.\n\nMit der Angel kannst du nur Karpador fangen."
+ },
+ "good-rod": {
+  "description": "Damit kannst du nach Pokémon angeln. Das Angeln dauert eine Stunde, und welches Pokémon anbeißt, ist zufällig.\n\nMit der Profiangel kannst du fangen: Algitt, Amonitas, Amphizel, Araqua, Azumarill, Baldorfish, Bamelin, Barschuft, Barschwa, Bidifas, Corasonn, Enton, Felino, Finneon, Flegmon, Flunschlik, Froxy, Galapaflos, Garstella, Gehweiher, Goldini, Gufa, Hydropi, Iscalar, Jurob, Kabuto, Kanivanha, Karnimani, Karpador, Knirfish, Krabby, Krebscorps, Krebutack, Lampi, Lanturn, Liebiskus, Lombrero, Loturzel, Lusardin, Mamolida, Mantirps, Marikeck, Marill, Mebrana, Moorabbel, Morlord, Muschas, Octillery, Ottaro, Perlu, Piccolente, Plinfa, Pliprin, Quabbel, Quapsel, Quaputzi, Reißlaus, Remoraid, Robball, Scampisto, Schalellos, Schallquap, Schiggy, Schillok, Schmerbe, Seemops, Seeper, Sterndu, Tentacha, Tyracroc, Wailmer, Welsar, Wingull, Zapplardin, Zwottronin."
+ },
+ "super-rod": {
+  "description": "Damit kannst du nach Pokémon angeln. Das Angeln dauert eine Stunde, und welches Pokémon anbeißt, ist zufällig.\n\nMit der Superangel kannst du fangen: Aalabyss, Admurai, Aggrostella, Amoroso, Apoquallyp, Aranestro, Austos, Bojelin, Branawarz, Calamanero, Entoron, Garados, Gastrodon, Golking, Impergator, Impoleon, Jugong, Kabutops, Kappalores, Karippas, Kingler, Lahmus, Lapras, Laschoking, Lumineon, Mantax, Milotic, Primarene, Quajutsu, Quappo, Quaxo, Relicanth, Saganabyss, Seedraking, Seejong, Seemon, Starmie, Sumpex, Tandrak, Tectass, Tentoxa, Tohaido, Turtok, Wailord, Walraisa, Wummer."
+ },
+ "escape-rope": {
+  "description": "Verbrauchen, um die Flucht aus einem Kampf gegen wilde Pokémon automatisch zu schaffen."
+ },
+ "honey": {
+  "description": "Lockt automatisch ein einzelnes Pokémon an, das in der Gegend lebt. Welches, entscheidet der DM."
+ },
+ "key-stone": {
+  "description": "Ermöglicht einem Trainer, bei seinen Pokémon die Mega-Entwicklung auszulösen. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "z-ring": {
+  "description": "Ermöglicht einem Trainer, die Z-Kraft seiner Pokémon in Form einer Z-Attacke zu entfesseln. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "dynamax-band": {
+  "description": "Ermöglicht einem Trainer, seine Pokémon zu dynamaximieren. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "tera-orb": {
+  "name": "Terakristall-Orb",
+  "description": "Ermöglicht einem Trainer, seine Pokémon zu terakristallisieren. Hat eine Ladung, die sich täglich bei Tagesanbruch erneuert."
+ },
+ "capture-styler": {
+  "name": "FangKom",
+  "description": "Ein Pokémon-Ranger erhält +10 auf Fangwürfe gegen Pokémon, die er mit seiner Bewegung vollständig umkreist hat.\n\nNur für Trainer mit dem Trainerpfad „Ranger“ nutzbar."
+ },
+ "backpack": {
+  "name": "Rucksack",
+  "description": "Ein Rucksack, der bis zu 30 Pfund (ca. 14 kg) fasst."
+ },
+ "binoculars": {
+  "name": "Fernglas",
+  "description": "Du siehst Objekte bis zu doppelt so groß."
+ },
+ "camping-kettle": {
+  "name": "Campingkessel",
+  "description": "Ein Kessel, der in oder über ein Lagerfeuer gestellt werden kann, um Flüssigkeiten zu erhitzen."
+ },
+ "camping-stove": {
+  "name": "Campingkocher",
+  "description": "Ein leichter, tragbarer Kocher, der mit Holzspänen beheizt wird."
+ },
+ "canteen": {
+  "name": "Feldflasche",
+  "description": "Eine Feldflasche aus Metall oder Kunststoff für Wasser oder andere Flüssigkeiten."
+ },
+ "energy-cell": {
+  "name": "Energiezelle",
+  "description": "Eine kleine, flache Scheibe, die verschiedene Geräte mit Energie versorgt."
+ },
+ "flashlight": {
+  "name": "Taschenlampe",
+  "description": "Wirft helles Licht in einem 15 ft (4,5 m) langen Kegel und dämmriges Licht weitere 30 ft (9 m) weit. Braucht nach 4 Stunden Betrieb eine neue Energiezelle."
+ },
+ "solar-flashlight": {
+  "name": "Solar-Taschenlampe",
+  "description": "Wirft helles Licht in einem 15 ft (4,5 m) langen Kegel und dämmriges Licht weitere 30 ft (9 m) weit. Lädt im Sonnenlicht: Jede Stunde Laden ergibt eine Stunde Betrieb, bis zu 4 Stunden."
+ },
+ "flint-and-steel": {
+  "name": "Feuerstein und Stahl",
+  "description": "Ein D-förmiges Stück Stahl und ein quadratischer Feuerstein, um mit Funken ein Feuer zu entzünden."
+ },
+ "climbers-kit": {
+  "name": "Kletterausrüstung",
+  "description": "Enthält spezielle Haken, Stiefelspitzen, Handschuhe und einen Klettergurt. Du hast Vorteil bei Kletterwürfen und stürzt bei einem Fehlschlag höchstens 25 ft (7,5 m) tief. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "cooking-kit": {
+  "name": "Kochausrüstung",
+  "description": "Enthält Töpfe, Pfannen, Besteck und Formen zum Kochen. Damit bereitest du in einer Küche oder einer ähnlichen Einrichtung Speisen zu. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "divers-kit": {
+  "name": "Tauchausrüstung",
+  "description": "Enthält Neoprenanzug, Tauchgürtel, Maske, Flossen und Sauerstoffflaschen. Angelegt verringert die Ausrüstung deine Bewegungsrate um 20 ft (6 m), gibt dir aber eine Schwimmrate von 30 ft (9 m). Außerdem hast du Luft für 2 Stunden, kannst 200 ft (60 m) tief tauchen und wirst von der Wassertemperatur nicht beeinträchtigt."
+ },
+ "gardeners-kit": {
+  "name": "Gärtnerausrüstung",
+  "description": "Enthält Schere, Handschuhe, Spaten und Gießkanne: alles, was man zum Sammeln und Pflegen von Pflanzen, Beeren und Aprikoko-Bäumen braucht. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "lantern": {
+  "name": "Laterne",
+  "description": "Wirft helles Licht in einem Radius von 30 ft (9 m) und dämmriges Licht weitere 30 ft (9 m) weit. Braucht nach 4 Stunden Betrieb eine neue Energiezelle."
+ },
+ "solar-lantern": {
+  "name": "Solarlaterne",
+  "description": "Wirft helles Licht in einem Radius von 30 ft (9 m) und dämmriges Licht weitere 30 ft (9 m) weit. Muss eine kurze Rast lang im Sonnenlicht laden und spendet dann 4 Stunden Licht."
+ },
+ "mess-kit": {
+  "name": "Essgeschirr",
+  "description": "Diese Edelstahlbox enthält einen Becher und einfaches Besteck. Sie lässt sich zusammenklemmen; eine Hälfte dient als Pfanne, die andere als Teller oder flache Schale."
+ },
+ "multi-tool": {
+  "name": "Multifunktionswerkzeug",
+  "description": "Ein Werkzeug mit Zange, Schere, Messer und anderen Grundwerkzeugen. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "pocket-knife": {
+  "name": "Taschenmesser",
+  "description": "Ein kleines Taschenmesser mit Mini-Werkzeugen. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "camping-ration": {
+  "name": "Camping-Ration",
+  "description": "Ein luftdichtes Päckchen gefriergetrockneter Nahrung. Mit heißem Wasser aufgießen. Reicht als Tagesmahlzeit für eine Person."
+ },
+ "rebreather": {
+  "name": "Atemgerät",
+  "description": "Ein kleines Atemgerät, mit dem man unter Wasser atmen kann. Der Filter muss nach 4 Stunden Gebrauch ersetzt werden."
+ },
+ "rebreather-filter": {
+  "name": "Atemgerät-Filter",
+  "description": "Ein Filter für das Atemgerät."
+ },
+ "sleeping-bag": {
+  "name": "Schlafsack",
+  "description": "Ein Schlafsack für eine Person."
+ },
+ "solar-charger": {
+  "name": "Solarladegerät",
+  "description": "Speichert während einer kurzen Rast am Tag Sonnenlicht und kann damit während einer langen Rast zwei Energiezellen aufladen."
+ },
+ "small-tent": {
+  "name": "Kleines Zelt",
+  "description": "Ein Zelt für zwei Personen."
+ },
+ "large-tent": {
+  "name": "Großes Zelt",
+  "description": "Ein Zelt für vier Personen."
+ },
+ "artisan-tools": {
+  "name": "Handwerkszeug",
+  "description": "Werkzeug für Handwerksleute, etwa aus Kalligrafie, Malerei oder Schmiedekunst. Wähle beim Kauf eine Art von Handwerkszeug. Addiere deinen Übungsbonus auf zugehörige Würfe."
+ },
+ "thieves-tools": {
+  "name": "Diebeswerkzeug",
+  "description": "Du kannst deinen Übungsbonus auf Würfe addieren, um Fallen zu entschärfen oder Schlösser zu öffnen."
+ },
+ "dungeoneers-pack": {
+  "name": "Gewölbeforscher-Paket",
+  "description": "Enthält Rucksack, Kletterausrüstung, Taschenlampe, 5 Energiezellen, Feuerstein und Stahl, 10 Camping-Rationen, Feldflasche und 30 ft (9 m) Seil."
+ },
+ "explorers-pack": {
+  "name": "Entdecker-Paket",
+  "description": "Enthält Rucksack, Schlafsack, Essgeschirr, Feuerstein und Stahl, Taschenlampe, 5 Energiezellen, 10 Camping-Rationen, Feldflasche und 30 ft (9 m) Seil."
+ },
+ "filchers-pack": {
+  "name": "Langfinger-Paket",
+  "description": "Enthält Rucksack, Diebeswerkzeug, 20 ft (6 m) Draht, Glocke, Laterne, 3 Energiezellen, 5 Camping-Rationen, Feuerstein und Stahl sowie Feldflasche."
+ },
+ "egg-incubator": {
+  "name": "Ei-Brutmaschine",
+  "description": "Wird ein Ei hineingelegt, verkürzt sich die Brutzeit jeden Tag um 1d20. Sobald das Ei geschlüpft ist, verliert die Brutmaschine ihre Wirkung."
+ },
+ "egg-incubator-plus": {
+  "name": "Ei-Brutmaschine Plus",
+  "description": "Wird ein Ei hineingelegt, verkürzt sich die Brutzeit jeden Tag um 2d20. Sobald das Ei geschlüpft ist, verliert die Brutmaschine ihre Wirkung."
+ },
+ "egg-incubator-super": {
+  "name": "Ei-Brutmaschine Super",
+  "description": "Wird ein Ei hineingelegt, verkürzt sich die Brutzeit jeden Tag um 3d20. Sobald das Ei geschlüpft ist, verliert die Brutmaschine ihre Wirkung."
+ }
+}

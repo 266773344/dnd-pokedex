@@ -7,9 +7,11 @@ rules_version = '2';
 //     dex/{speciesKey}               { level: 1 seen | 2 caught, fields: [...], updatedAt, firstSeenAt }
 //     customSpecies/{id}             { number, names, types, …, image (base64), cry }
 //     dmPrivate/{speciesKey}         { notes, hp, ac, cr, speed, attacks }  (DM only)
+//     regions/{id}                   { name }                              (DM-made regions)
+//     bags/{uid}                     { items: { itemId: count } }
 //     live/cry                       { urls, pitch, speed, nonce, at } + audience (DM broadcast)
 //     encounters/{id}                { at, place, speciesKeys, outcome, notes, audience }
-//     team/{id}                      { ownerUid, speciesKey, nickname, level, hp, maxHp, moves, notes }
+//     team/{id}                      { ownerUid, speciesKey, formId, nickname, level, hp, maxHp, shiny, heldItem, moves, notes }
 //     places/{id}                    { name, x, y, description, audience }  (x, y: 0–1 on the region image)
 //     markers/{id}                   { x, y, audience }  (where the party is)
 //     quests/{id}                    { title, kind, status, description, place, audience, createdAt }
@@ -17,7 +19,7 @@ rules_version = '2';
 //   places, quests: an empty audience means not discovered yet (fog of war)
 //
 // The DM is whoever `campaigns/{cid}.dmUid` names. Only the DM writes shared
-// campaign state; players may only manage their own membership.
+// campaign state; players may only manage their own membership, Pokémon and bag.
 service cloud.firestore {
   match /databases/{db}/documents {
 
@@ -71,9 +73,17 @@ service cloud.firestore {
         && data.x >= 0 && data.x <= 1 && data.y >= 0 && data.y <= 1;
     }
 
+    // `moves` is a list of move ids; app versions before 5e data wrote free
+    // text and could leave the level out.
     function validTeamMon(data) {
       return data.ownerUid is string && data.speciesKey is string
-        && (!('nickname' in data) || data.nickname is string && data.nickname.size() <= 40);
+        && data.get('nickname', '') is string && data.get('nickname', '').size() <= 40
+        && (data.get('level', null) == null
+            || (data.level is int && data.level >= 1 && data.level <= 20))
+        && (data.get('hp', null) == null || data.hp is int)
+        && (data.get('maxHp', null) == null || data.maxHp is int)
+        && (data.get('moves', '') is string
+            || (data.moves is list && data.moves.size() <= 20));
     }
 
     // Join codes resolve to a campaign. Only `get` is allowed so codes can't
@@ -167,6 +177,24 @@ service cloud.firestore {
         allow read, write: if isDm(cid);
       }
 
+      // DM-made regions for custom Pokémon.
+      match /regions/{id} {
+        allow read: if isMember(cid) || isDm(cid);
+        allow create, update: if isDm(cid)
+          && request.resource.data.keys().hasOnly(['name'])
+          && validName(request.resource.data.name, 40);
+        allow delete: if isDm(cid);
+      }
+
+      // Item counts per trainer.
+      match /bags/{uid} {
+        allow read: if isMember(cid) || isDm(cid);
+        allow create, update: if (isDm(cid) || (isMember(cid) && uid == request.auth.uid))
+          && request.resource.data.keys().hasOnly(['items'])
+          && request.resource.data.items is map;
+        allow delete: if isDm(cid);
+      }
+
       // Players query with `audience array-contains-any ['all', uid]`.
       match /dex/{speciesKey} {
         allow read: if isDm(cid) || (isMember(cid) && sees(resource.data));
@@ -216,16 +244,17 @@ service cloud.firestore {
       }
 
       // The players' own Pokémon. Everyone in the party sees every team;
-      // each player manages their own, the DM may manage all.
+      // each player manages their own, the DM may manage all and move
+      // Pokémon to another trainer.
       match /team/{id} {
-        allow read: if isMember(cid);
-        allow create: if isMember(cid) && validTeamMon(request.resource.data)
-          && (request.resource.data.ownerUid == request.auth.uid || isDm(cid));
-        allow update: if isMember(cid) && validTeamMon(request.resource.data)
-          && request.resource.data.ownerUid == resource.data.ownerUid
-          && (resource.data.ownerUid == request.auth.uid || isDm(cid));
-        allow delete: if signedIn()
-          && (resource.data.ownerUid == request.auth.uid || isDm(cid));
+        allow read: if isMember(cid) || isDm(cid);
+        allow create: if validTeamMon(request.resource.data) && (isDm(cid)
+          || (isMember(cid) && request.resource.data.ownerUid == request.auth.uid));
+        allow update: if validTeamMon(request.resource.data) && (isDm(cid)
+          || (isMember(cid) && resource.data.ownerUid == request.auth.uid
+              && request.resource.data.ownerUid == request.auth.uid));
+        allow delete: if isDm(cid)
+          || (isMember(cid) && resource.data.ownerUid == request.auth.uid);
       }
     }
   }

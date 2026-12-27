@@ -1,9 +1,33 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/locale.dart';
+import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/species.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../dex/dex_filter.dart';
 import '../dex/widgets/species_artwork.dart';
+
+/// Lets the user choose a species: any for the DM, discovered ones for
+/// players. Null when they cancel.
+Future<Species?> pickSpecies(BuildContext context, WidgetRef ref) async {
+  final items = {
+    for (final i in filterDex(
+      species: ref.read(dexCatalogProvider).value?.species ?? const [],
+      entries: ref.read(dexEntriesProvider).value ?? const {},
+      isDm: ref.read(isDmProvider),
+      filter: const DexFilter(),
+    ))
+      i.species.key: i,
+  };
+  final picked = await showSpeciesPicker(
+    context,
+    species: [for (final i in items.values) i.species],
+    silhouette: (s) => !items[s.key]!.visibility.shows(RevealField.artwork),
+  );
+  return items[picked?.firstOrNull]?.species;
+}
 
 /// Searchable list of [species] to pick one ([multi] = false) or several.
 /// Returns the chosen keys, or null when cancelled.
