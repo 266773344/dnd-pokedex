@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/media_cache.dart';
 import '../../../data/models/species.dart';
+import '../../../data/models/srd.dart';
 
 /// Set to false (e.g. in widget tests) to render placeholders instead of
 /// loading images from the network.
@@ -19,11 +20,23 @@ class SpeciesArtwork extends ConsumerWidget {
     super.key,
     this.size,
     this.silhouette = false,
+    this.shiny = false,
+    this.form,
+    this.heroTag,
   });
 
   final Species species;
   final double? size;
   final bool silhouette;
+
+  /// Shows the shiny variant (the regular one if there's none).
+  final bool shiny;
+
+  /// An alternate form to show instead of the species' default one.
+  final StatBlock? form;
+
+  /// Needed where the same species can appear twice on a page.
+  final Object? heroTag;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,7 +45,10 @@ class SpeciesArtwork extends ConsumerWidget {
       size: (size ?? 96) * 0.5,
       color: Theme.of(context).colorScheme.outlineVariant,
     );
-    if (species.imageBytes case final bytes?) {
+    final customImage = shiny
+        ? species.shinyBytes ?? species.imageBytes
+        : species.imageBytes;
+    if (customImage case final bytes?) {
       // Only PNGs (transparency) make a recognisable silhouette; for other
       // formats show the placeholder shape instead of a black square.
       if (silhouette && !_isPng(bytes)) {
@@ -53,7 +69,10 @@ class SpeciesArtwork extends ConsumerWidget {
         ),
       );
     }
-    final url = species.artworkUrl;
+    final url =
+        form?.artworkUrl(shiny: shiny) ??
+        (shiny ? species.shinyArtworkUrl : null) ??
+        species.artworkUrl;
     if (url == null || !ref.watch(networkImagesEnabledProvider)) {
       return SizedBox(
         width: size,
@@ -76,7 +95,7 @@ class SpeciesArtwork extends ConsumerWidget {
   }
 
   Widget _wrap(Widget image) => Hero(
-    tag: 'art-${species.key}',
+    tag: heroTag ?? 'art-${species.key}',
     child: silhouette
         ? ColorFiltered(
             colorFilter: const ColorFilter.mode(Colors.black, BlendMode.srcIn),

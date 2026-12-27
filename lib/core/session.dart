@@ -4,10 +4,14 @@ import '../data/models/campaign.dart';
 import '../data/models/dex_entry.dart';
 import '../data/repositories/campaign_repository.dart';
 import '../data/models/dm_notes.dart';
+import '../data/models/party.dart';
+import '../data/models/region.dart';
 import '../data/models/species.dart';
 import '../data/repositories/catalog_repository.dart';
 import '../data/repositories/custom_species_repository.dart';
 import '../data/repositories/dex_repository.dart';
+import '../data/repositories/party_repository.dart';
+import '../data/repositories/region_repository.dart';
 import 'firebase/firebase_setup.dart';
 import 'locale.dart';
 
@@ -118,6 +122,32 @@ final customSpeciesProvider = Provider<List<Species>>((ref) {
 final dexCatalogProvider = Provider<AsyncValue<Catalog>>((ref) {
   final custom = ref.watch(customSpeciesProvider);
   return ref.watch(catalogProvider).whenData((c) => c.withCustom(custom));
+});
+
+/// The DM's own regions.
+final customRegionsProvider = StreamProvider<List<Region>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(regionRepositoryProvider).watch(cid);
+});
+
+/// Mainline regions followed by the DM's own ones.
+final regionsProvider = Provider<List<Region>>(
+  (ref) => [...Region.mainline, ...?ref.watch(customRegionsProvider).value],
+);
+
+/// Every trainer's Pokémon.
+final partyPokemonProvider = StreamProvider<List<PartyPokemon>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const []);
+  return ref.watch(partyRepositoryProvider).watchPokemon(cid);
+});
+
+/// Item counts by trainer uid.
+final bagsProvider = StreamProvider<Map<String, Map<String, int>>>((ref) {
+  final cid = ref.watch(currentCampaignIdProvider);
+  if (cid == null) return Stream.value(const {});
+  return ref.watch(partyRepositoryProvider).watchBags(cid);
 });
 
 /// The DM's private notes for a species (only readable by the DM).

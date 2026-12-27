@@ -197,6 +197,53 @@ describe('DM notes', () => {
   });
 });
 
+describe('regions', () => {
+  test('only the DM manages regions, members can read them', async () => {
+    const path = `campaigns/${CID}/regions/r1`;
+    await assertSucceeds(setDoc(doc(db('dm'), path), { name: 'Finsterwald' }));
+    await assertFails(setDoc(doc(db('dm'), path), { name: '' }));
+    await assertFails(setDoc(doc(db('p1'), path), { name: 'Meins' }));
+    await assertSucceeds(getDocs(collection(db('p1'), `campaigns/${CID}/regions`)));
+    await assertFails(getDoc(doc(db('stranger'), path)));
+    await assertFails(deleteDoc(doc(db('p1'), path)));
+    await assertSucceeds(deleteDoc(doc(db('dm'), path)));
+  });
+});
+
+describe('trainers', () => {
+  const pokemon = (ownerUid, extra = {}) => ({
+    ownerUid, speciesKey: '25', formId: null, nickname: '', level: 5,
+    shiny: false, heldItem: null, moves: ['thunder-shock'], ...extra,
+  });
+  const path = `campaigns/${CID}/pokemon/a`;
+
+  test('players manage their own Pokémon only', async () => {
+    await assertSucceeds(setDoc(doc(db('p1'), path), pokemon('p1')));
+    await assertSucceeds(updateDoc(doc(db('p1'), path), { level: 6 }));
+    await assertFails(updateDoc(doc(db('p1'), path), { ownerUid: 'dm' }));
+    await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/pokemon/b`), pokemon('p2')));
+    await assertSucceeds(updateDoc(doc(db('dm'), path), { ownerUid: 'p2' }));
+    await assertFails(updateDoc(doc(db('p1'), path), { level: 7 }));
+    await assertFails(deleteDoc(doc(db('p1'), path)));
+    await assertSucceeds(getDocs(collection(db('p1'), `campaigns/${CID}/pokemon`)));
+    await assertFails(getDoc(doc(db('stranger'), path)));
+    await assertSucceeds(deleteDoc(doc(db('dm'), path)));
+  });
+
+  test('levels stay between 1 and 20', async () => {
+    await assertFails(setDoc(doc(db('p1'), path), pokemon('p1', { level: 0 })));
+    await assertFails(setDoc(doc(db('p1'), path), pokemon('p1', { level: 21 })));
+  });
+
+  test('bags belong to one trainer; the DM can fill them', async () => {
+    const bag = { items: { potion: 2 } };
+    await assertSucceeds(setDoc(doc(db('p1'), `campaigns/${CID}/bags/p1`), bag));
+    await assertFails(setDoc(doc(db('p1'), `campaigns/${CID}/bags/dm`), bag));
+    await assertSucceeds(setDoc(doc(db('dm'), `campaigns/${CID}/bags/p1`), bag));
+    await assertFails(setDoc(doc(db('stranger'), `campaigns/${CID}/bags/stranger`), bag));
+  });
+});
+
 describe('admin privileges', () => {
   test('players cannot make themselves DM or rename the campaign', async () => {
     await assertFails(updateDoc(doc(db('p1'), 'campaigns', CID), { dmUid: 'p1' }));

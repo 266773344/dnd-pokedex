@@ -11,6 +11,7 @@ import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../admin/dm_notes_card.dart';
 import '../admin/reveal_panel.dart';
+import '../srd/stat_block_section.dart';
 import 'widgets/cry_buttons.dart';
 import 'widgets/species_artwork.dart';
 import 'widgets/type_chip.dart';
@@ -87,14 +88,23 @@ class DexDetailView extends ConsumerWidget {
   }
 }
 
-class _Header extends StatelessWidget {
+class _Header extends StatefulWidget {
   const _Header({required this.species, required this.vis});
 
   final Species species;
   final DexVisibility vis;
 
   @override
+  State<_Header> createState() => _HeaderState();
+}
+
+class _HeaderState extends State<_Header> {
+  var _shiny = false;
+
+  @override
   Widget build(BuildContext context) {
+    final species = widget.species;
+    final vis = widget.vis;
     final text = Theme.of(context).textTheme;
     final tint = typeColor(species.types.first);
     final l = AppLocalizations.of(context);
@@ -114,9 +124,25 @@ class _Header extends StatelessWidget {
             constraints: const BoxConstraints(maxHeight: 280),
             child: AspectRatio(
               aspectRatio: 1,
-              child: SpeciesArtwork(species, silhouette: !showArt),
+              child: SpeciesArtwork(
+                species,
+                silhouette: !showArt,
+                shiny: _shiny,
+              ),
             ),
           ),
+          if (showArt && species.hasShiny)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: FilterChip(
+                avatar: const Icon(Icons.auto_awesome),
+                showCheckmark: false,
+                label: Text(l.shiny),
+                tooltip: _shiny ? l.shinyHide : l.shinyShow,
+                selected: _shiny,
+                onSelected: (on) => setState(() => _shiny = on),
+              ),
+            ),
           Text(species.displayNumber, style: text.labelLarge),
           Text(species.name(context.lang), style: text.headlineMedium),
           CryButtons(species: species, vis: vis),
@@ -142,7 +168,7 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _Info extends StatelessWidget {
+class _Info extends ConsumerWidget {
   const _Info({
     required this.species,
     required this.catalog,
@@ -154,7 +180,7 @@ class _Info extends StatelessWidget {
   final DexVisibility vis;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
     final lang = context.lang;
@@ -166,6 +192,15 @@ class _Info extends StatelessWidget {
             num.format((1 - species.femaleRatio) * 100),
             num.format(species.femaleRatio * 100),
           );
+
+    final region = ref
+        .watch(regionsProvider)
+        .where((r) => r.id == species.region)
+        .firstOrNull;
+    final origin = [
+      if (species.generation case final gen?) l.generation(gen),
+      ?region?.name(lang),
+    ].join(' · ');
 
     String gated(RevealField f, String value) => vis.shows(f) ? value : '???';
 
@@ -272,13 +307,15 @@ class _Info extends StatelessWidget {
                 ],
               ),
             ),
-          if (species.generation != null) ...[
-            const SizedBox(height: 16),
-            Text(
-              l.generation(species.generation!),
-              style: text.labelMedium,
-              textAlign: TextAlign.end,
+          if (!species.isCustom && vis.shows(RevealField.stats))
+            _Hideable(
+              field: RevealField.stats,
+              vis: vis,
+              child: StatBlockSection(species: species),
             ),
+          if (origin.isNotEmpty) ...[
+            const SizedBox(height: 16),
+            Text(origin, style: text.labelMedium, textAlign: TextAlign.end),
           ],
         ],
       ),

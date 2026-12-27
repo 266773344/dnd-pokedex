@@ -11,20 +11,26 @@ class DexFilter {
   const DexFilter({
     this.query = '',
     this.type,
+    this.region,
     this.status = DexStatusFilter.all,
   });
 
   final String query;
   final String? type;
+
+  /// A `Region.id`, or null for all regions.
+  final String? region;
   final DexStatusFilter status;
 
   DexFilter copyWith({
     String? query,
     String? Function()? type,
+    String? Function()? region,
     DexStatusFilter? status,
   }) => DexFilter(
     query: query ?? this.query,
     type: type != null ? type() : this.type,
+    region: region != null ? region() : this.region,
     status: status ?? this.status,
   );
 }
@@ -36,6 +42,9 @@ class DexFilterController extends Notifier<DexFilter> {
   void setQuery(String query) => state = state.copyWith(query: query);
 
   void setType(String? type) => state = state.copyWith(type: () => type);
+
+  void setRegion(String? region) =>
+      state = state.copyWith(region: () => region);
 
   void setStatus(DexStatusFilter status) =>
       state = state.copyWith(status: status);
@@ -74,6 +83,7 @@ List<DexItem> filterDex({
     };
     if (!statusOk) continue;
     if (filter.type != null && !s.types.contains(filter.type)) continue;
+    if (filter.region != null && s.region != filter.region) continue;
     if (!s.matches(filter.query)) continue;
     result.add(DexItem(s, vis));
   }

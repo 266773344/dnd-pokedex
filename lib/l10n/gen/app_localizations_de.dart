@@ -114,7 +114,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI.';
+      'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI und poke5e.app.';
 
   @override
   String get statHp => 'KP';
@@ -495,4 +495,300 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get discard => 'Verwerfen';
+
+  @override
+  String get navTeam => 'Team';
+
+  @override
+  String get shinyShow => 'Shiny anzeigen';
+
+  @override
+  String get shinyHide => 'Normale Farben anzeigen';
+
+  @override
+  String get shiny => 'Shiny';
+
+  @override
+  String get shinyImage => 'Shiny-Bild';
+
+  @override
+  String get shinyImageAdd => 'Shiny-Bild wählen';
+
+  @override
+  String get shinyImageRemove => 'Shiny-Bild entfernen';
+
+  @override
+  String get offlineShinies => 'Alle Shiny-Bilder herunterladen';
+
+  @override
+  String get region => 'Region';
+
+  @override
+  String get allRegions => 'Alle Regionen';
+
+  @override
+  String get noRegion => 'Keine Region';
+
+  @override
+  String get regions => 'Regionen';
+
+  @override
+  String get regionsSubtitle => 'Eigene Regionen für Fakemon anlegen';
+
+  @override
+  String get manageRegions => 'Eigene Regionen verwalten';
+
+  @override
+  String get newRegion => 'Neue Region';
+
+  @override
+  String get regionName => 'Name der Region';
+
+  @override
+  String get noCustomRegions =>
+      'Noch keine eigenen Regionen. Lege eine an und weise sie deinen eigenen Pokémon im Editor zu.';
+
+  @override
+  String deleteRegionConfirm(String name) {
+    return '„$name“ löschen? Pokémon aus dieser Region bleiben erhalten, haben dann aber keine Region mehr.';
+  }
+
+  @override
+  String regionPokemonCount(int count) {
+    return '$count Pokémon';
+  }
+
+  @override
+  String get items => 'Items';
+
+  @override
+  String get itemsSubtitle => 'Alle Items mit Wirkung und Preis';
+
+  @override
+  String get searchItems => 'Item suchen';
+
+  @override
+  String get moves => 'Attacken';
+
+  @override
+  String get movesSubtitle => 'Alle Attacken mit Schaden, Reichweite und AP';
+
+  @override
+  String get searchMoves => 'Attacke suchen';
+
+  @override
+  String get tms => 'TMs';
+
+  @override
+  String get tmsSubtitle => 'Alle TMs mit Preis und Attacke';
+
+  @override
+  String get allCategories => 'Alle';
+
+  @override
+  String get nothingFound => 'Nichts gefunden';
+
+  @override
+  String get notForSale => 'Unverkäuflich';
+
+  @override
+  String get add => 'Hinzufügen';
+
+  @override
+  String get sourceLearnable => 'Per Level';
+
+  @override
+  String get sourceTm => 'TMs';
+
+  @override
+  String get sourceEgg => 'Ei';
+
+  @override
+  String get sourceAll => 'Alle';
+
+  @override
+  String get moveTime => 'Zeit';
+
+  @override
+  String get movePower => 'Attackenkraft';
+
+  @override
+  String get moveRange => 'Reichweite';
+
+  @override
+  String get moveDuration => 'Dauer';
+
+  @override
+  String get movePp => 'AP';
+
+  @override
+  String get moveDamage => 'Schaden';
+
+  @override
+  String get moveHealing => 'Heilung';
+
+  @override
+  String get moveReduction => 'Verringerung';
+
+  @override
+  String get moveSave => 'Rettungswurf';
+
+  @override
+  String get moveAttack => 'Angriff';
+
+  @override
+  String get moveArea => 'Bereich';
+
+  @override
+  String get damageTiers => 'Würfel ab Level 1/5/10/17';
+
+  @override
+  String get higherLevels => 'Höhere Level';
+
+  @override
+  String get rulesInEnglish =>
+      'Regeltext von poke5e.app, dort nur auf Englisch.';
+
+  @override
+  String get values5e => 'D&D-5e-Werte';
+
+  @override
+  String get form => 'Form';
+
+  @override
+  String get size5e => 'Größe';
+
+  @override
+  String get hitDice => 'Trefferwürfel';
+
+  @override
+  String get minLevel => 'Mindestlevel';
+
+  @override
+  String get skills => 'Fertigkeiten';
+
+  @override
+  String get savingThrows => 'Rettungswürfe';
+
+  @override
+  String get senses => 'Sinne';
+
+  @override
+  String get eggGroups => 'Ei-Gruppen';
+
+  @override
+  String get hpShort => 'KP';
+
+  @override
+  String get srShort => 'SR';
+
+  @override
+  String get learnableMoves => 'Attacken per Level';
+
+  @override
+  String get eggMoves => 'Ei-Attacken';
+
+  @override
+  String get possibleTms => 'Mögliche TMs';
+
+  @override
+  String fromLevel(int level) {
+    return 'Ab Level $level';
+  }
+
+  @override
+  String get startMoves => 'Start-Attacken';
+
+  @override
+  String get bag => 'Beutel';
+
+  @override
+  String get bagEmpty => 'Der Beutel ist leer.';
+
+  @override
+  String bagCount(int count) {
+    return '$count Items';
+  }
+
+  @override
+  String get addItem => 'Item hinzufügen';
+
+  @override
+  String get addPokemon => 'Pokémon hinzufügen';
+
+  @override
+  String get teamEmpty => 'Noch keine Pokémon im Team.';
+
+  @override
+  String get noPlayers =>
+      'Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Einstellungen → Kampagne).';
+
+  @override
+  String teamLoadFailed(String error) {
+    return 'Team-Daten konnten nicht geladen werden: $error';
+  }
+
+  @override
+  String get formerTrainer => 'Ehemaliger Trainer';
+
+  @override
+  String get transferAll => 'Alles übertragen an …';
+
+  @override
+  String get owner => 'Trainer';
+
+  @override
+  String get nickname => 'Spitzname';
+
+  @override
+  String levelLabel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get heldItem => 'Getragenes Item';
+
+  @override
+  String get noHeldItem => 'Kein Item';
+
+  @override
+  String get removeItem => 'Item entfernen';
+
+  @override
+  String knownMoves(int count) {
+    return 'Attacken ($count)';
+  }
+
+  @override
+  String get addMove => 'Attacke hinzufügen';
+
+  @override
+  String get noMoves => 'Noch keine Attacken gewählt.';
+
+  @override
+  String get removeMove => 'Attacke entfernen';
+
+  @override
+  String get manyMovesHint =>
+      'Normalerweise kennt ein Pokémon höchstens vier Attacken.';
+
+  @override
+  String get release => 'Freilassen';
+
+  @override
+  String releaseConfirm(String name) {
+    return '„$name“ wirklich freilassen? Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get pokemonGone => 'Dieses Pokémon ist nicht mehr im Team.';
+
+  @override
+  String get choosePokemon => 'Pokémon wählen';
+
+  @override
+  String get more => 'Mehr';
+
+  @override
+  String get less => 'Weniger';
 }

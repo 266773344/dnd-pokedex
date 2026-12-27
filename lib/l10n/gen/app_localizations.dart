@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_de.dart';
@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -299,7 +296,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutText.
   ///
   /// In de, this message translates to:
-  /// **'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI.'**
+  /// **'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI und poke5e.app.'**
   String get aboutText;
 
   /// No description provided for @statHp.
@@ -1009,6 +1006,558 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Verwerfen'**
   String get discard;
+
+  /// No description provided for @navTeam.
+  ///
+  /// In de, this message translates to:
+  /// **'Team'**
+  String get navTeam;
+
+  /// No description provided for @shinyShow.
+  ///
+  /// In de, this message translates to:
+  /// **'Shiny anzeigen'**
+  String get shinyShow;
+
+  /// No description provided for @shinyHide.
+  ///
+  /// In de, this message translates to:
+  /// **'Normale Farben anzeigen'**
+  String get shinyHide;
+
+  /// No description provided for @shiny.
+  ///
+  /// In de, this message translates to:
+  /// **'Shiny'**
+  String get shiny;
+
+  /// No description provided for @shinyImage.
+  ///
+  /// In de, this message translates to:
+  /// **'Shiny-Bild'**
+  String get shinyImage;
+
+  /// No description provided for @shinyImageAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Shiny-Bild wählen'**
+  String get shinyImageAdd;
+
+  /// No description provided for @shinyImageRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Shiny-Bild entfernen'**
+  String get shinyImageRemove;
+
+  /// No description provided for @offlineShinies.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Shiny-Bilder herunterladen'**
+  String get offlineShinies;
+
+  /// No description provided for @region.
+  ///
+  /// In de, this message translates to:
+  /// **'Region'**
+  String get region;
+
+  /// No description provided for @allRegions.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Regionen'**
+  String get allRegions;
+
+  /// No description provided for @noRegion.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine Region'**
+  String get noRegion;
+
+  /// No description provided for @regions.
+  ///
+  /// In de, this message translates to:
+  /// **'Regionen'**
+  String get regions;
+
+  /// No description provided for @regionsSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigene Regionen für Fakemon anlegen'**
+  String get regionsSubtitle;
+
+  /// No description provided for @manageRegions.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigene Regionen verwalten'**
+  String get manageRegions;
+
+  /// No description provided for @newRegion.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Region'**
+  String get newRegion;
+
+  /// No description provided for @regionName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name der Region'**
+  String get regionName;
+
+  /// No description provided for @noCustomRegions.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine eigenen Regionen. Lege eine an und weise sie deinen eigenen Pokémon im Editor zu.'**
+  String get noCustomRegions;
+
+  /// No description provided for @deleteRegionConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ löschen? Pokémon aus dieser Region bleiben erhalten, haben dann aber keine Region mehr.'**
+  String deleteRegionConfirm(String name);
+
+  /// No description provided for @regionPokemonCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Pokémon'**
+  String regionPokemonCount(int count);
+
+  /// No description provided for @items.
+  ///
+  /// In de, this message translates to:
+  /// **'Items'**
+  String get items;
+
+  /// No description provided for @itemsSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Items mit Wirkung und Preis'**
+  String get itemsSubtitle;
+
+  /// No description provided for @searchItems.
+  ///
+  /// In de, this message translates to:
+  /// **'Item suchen'**
+  String get searchItems;
+
+  /// No description provided for @moves.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacken'**
+  String get moves;
+
+  /// No description provided for @movesSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle Attacken mit Schaden, Reichweite und AP'**
+  String get movesSubtitle;
+
+  /// No description provided for @searchMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacke suchen'**
+  String get searchMoves;
+
+  /// No description provided for @tms.
+  ///
+  /// In de, this message translates to:
+  /// **'TMs'**
+  String get tms;
+
+  /// No description provided for @tmsSubtitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle TMs mit Preis und Attacke'**
+  String get tmsSubtitle;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get allCategories;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In de, this message translates to:
+  /// **'Nichts gefunden'**
+  String get nothingFound;
+
+  /// No description provided for @notForSale.
+  ///
+  /// In de, this message translates to:
+  /// **'Unverkäuflich'**
+  String get notForSale;
+
+  /// No description provided for @add.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinzufügen'**
+  String get add;
+
+  /// No description provided for @sourceLearnable.
+  ///
+  /// In de, this message translates to:
+  /// **'Per Level'**
+  String get sourceLearnable;
+
+  /// No description provided for @sourceTm.
+  ///
+  /// In de, this message translates to:
+  /// **'TMs'**
+  String get sourceTm;
+
+  /// No description provided for @sourceEgg.
+  ///
+  /// In de, this message translates to:
+  /// **'Ei'**
+  String get sourceEgg;
+
+  /// No description provided for @sourceAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle'**
+  String get sourceAll;
+
+  /// No description provided for @moveTime.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeit'**
+  String get moveTime;
+
+  /// No description provided for @movePower.
+  ///
+  /// In de, this message translates to:
+  /// **'Attackenkraft'**
+  String get movePower;
+
+  /// No description provided for @moveRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Reichweite'**
+  String get moveRange;
+
+  /// No description provided for @moveDuration.
+  ///
+  /// In de, this message translates to:
+  /// **'Dauer'**
+  String get moveDuration;
+
+  /// No description provided for @movePp.
+  ///
+  /// In de, this message translates to:
+  /// **'AP'**
+  String get movePp;
+
+  /// No description provided for @moveDamage.
+  ///
+  /// In de, this message translates to:
+  /// **'Schaden'**
+  String get moveDamage;
+
+  /// No description provided for @moveHealing.
+  ///
+  /// In de, this message translates to:
+  /// **'Heilung'**
+  String get moveHealing;
+
+  /// No description provided for @moveReduction.
+  ///
+  /// In de, this message translates to:
+  /// **'Verringerung'**
+  String get moveReduction;
+
+  /// No description provided for @moveSave.
+  ///
+  /// In de, this message translates to:
+  /// **'Rettungswurf'**
+  String get moveSave;
+
+  /// No description provided for @moveAttack.
+  ///
+  /// In de, this message translates to:
+  /// **'Angriff'**
+  String get moveAttack;
+
+  /// No description provided for @moveArea.
+  ///
+  /// In de, this message translates to:
+  /// **'Bereich'**
+  String get moveArea;
+
+  /// No description provided for @damageTiers.
+  ///
+  /// In de, this message translates to:
+  /// **'Würfel ab Level 1/5/10/17'**
+  String get damageTiers;
+
+  /// No description provided for @higherLevels.
+  ///
+  /// In de, this message translates to:
+  /// **'Höhere Level'**
+  String get higherLevels;
+
+  /// No description provided for @rulesInEnglish.
+  ///
+  /// In de, this message translates to:
+  /// **'Regeltext von poke5e.app, dort nur auf Englisch.'**
+  String get rulesInEnglish;
+
+  /// No description provided for @values5e.
+  ///
+  /// In de, this message translates to:
+  /// **'D&D-5e-Werte'**
+  String get values5e;
+
+  /// No description provided for @form.
+  ///
+  /// In de, this message translates to:
+  /// **'Form'**
+  String get form;
+
+  /// No description provided for @size5e.
+  ///
+  /// In de, this message translates to:
+  /// **'Größe'**
+  String get size5e;
+
+  /// No description provided for @hitDice.
+  ///
+  /// In de, this message translates to:
+  /// **'Trefferwürfel'**
+  String get hitDice;
+
+  /// No description provided for @minLevel.
+  ///
+  /// In de, this message translates to:
+  /// **'Mindestlevel'**
+  String get minLevel;
+
+  /// No description provided for @skills.
+  ///
+  /// In de, this message translates to:
+  /// **'Fertigkeiten'**
+  String get skills;
+
+  /// No description provided for @savingThrows.
+  ///
+  /// In de, this message translates to:
+  /// **'Rettungswürfe'**
+  String get savingThrows;
+
+  /// No description provided for @senses.
+  ///
+  /// In de, this message translates to:
+  /// **'Sinne'**
+  String get senses;
+
+  /// No description provided for @eggGroups.
+  ///
+  /// In de, this message translates to:
+  /// **'Ei-Gruppen'**
+  String get eggGroups;
+
+  /// No description provided for @hpShort.
+  ///
+  /// In de, this message translates to:
+  /// **'KP'**
+  String get hpShort;
+
+  /// No description provided for @srShort.
+  ///
+  /// In de, this message translates to:
+  /// **'SR'**
+  String get srShort;
+
+  /// No description provided for @learnableMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacken per Level'**
+  String get learnableMoves;
+
+  /// No description provided for @eggMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Ei-Attacken'**
+  String get eggMoves;
+
+  /// No description provided for @possibleTms.
+  ///
+  /// In de, this message translates to:
+  /// **'Mögliche TMs'**
+  String get possibleTms;
+
+  /// No description provided for @fromLevel.
+  ///
+  /// In de, this message translates to:
+  /// **'Ab Level {level}'**
+  String fromLevel(int level);
+
+  /// No description provided for @startMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Start-Attacken'**
+  String get startMoves;
+
+  /// No description provided for @bag.
+  ///
+  /// In de, this message translates to:
+  /// **'Beutel'**
+  String get bag;
+
+  /// No description provided for @bagEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Beutel ist leer.'**
+  String get bagEmpty;
+
+  /// No description provided for @bagCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{count} Items'**
+  String bagCount(int count);
+
+  /// No description provided for @addItem.
+  ///
+  /// In de, this message translates to:
+  /// **'Item hinzufügen'**
+  String get addItem;
+
+  /// No description provided for @addPokemon.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon hinzufügen'**
+  String get addPokemon;
+
+  /// No description provided for @teamEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Pokémon im Team.'**
+  String get teamEmpty;
+
+  /// No description provided for @noPlayers.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Einstellungen → Kampagne).'**
+  String get noPlayers;
+
+  /// No description provided for @teamLoadFailed.
+  ///
+  /// In de, this message translates to:
+  /// **'Team-Daten konnten nicht geladen werden: {error}'**
+  String teamLoadFailed(String error);
+
+  /// No description provided for @formerTrainer.
+  ///
+  /// In de, this message translates to:
+  /// **'Ehemaliger Trainer'**
+  String get formerTrainer;
+
+  /// No description provided for @transferAll.
+  ///
+  /// In de, this message translates to:
+  /// **'Alles übertragen an …'**
+  String get transferAll;
+
+  /// No description provided for @owner.
+  ///
+  /// In de, this message translates to:
+  /// **'Trainer'**
+  String get owner;
+
+  /// No description provided for @nickname.
+  ///
+  /// In de, this message translates to:
+  /// **'Spitzname'**
+  String get nickname;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In de, this message translates to:
+  /// **'Level {level}'**
+  String levelLabel(int level);
+
+  /// No description provided for @heldItem.
+  ///
+  /// In de, this message translates to:
+  /// **'Getragenes Item'**
+  String get heldItem;
+
+  /// No description provided for @noHeldItem.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Item'**
+  String get noHeldItem;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In de, this message translates to:
+  /// **'Item entfernen'**
+  String get removeItem;
+
+  /// No description provided for @knownMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacken ({count})'**
+  String knownMoves(int count);
+
+  /// No description provided for @addMove.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacke hinzufügen'**
+  String get addMove;
+
+  /// No description provided for @noMoves.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Attacken gewählt.'**
+  String get noMoves;
+
+  /// No description provided for @removeMove.
+  ///
+  /// In de, this message translates to:
+  /// **'Attacke entfernen'**
+  String get removeMove;
+
+  /// No description provided for @manyMovesHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Normalerweise kennt ein Pokémon höchstens vier Attacken.'**
+  String get manyMovesHint;
+
+  /// No description provided for @release.
+  ///
+  /// In de, this message translates to:
+  /// **'Freilassen'**
+  String get release;
+
+  /// No description provided for @releaseConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'„{name}“ wirklich freilassen? Das kann nicht rückgängig gemacht werden.'**
+  String releaseConfirm(String name);
+
+  /// No description provided for @pokemonGone.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieses Pokémon ist nicht mehr im Team.'**
+  String get pokemonGone;
+
+  /// No description provided for @choosePokemon.
+  ///
+  /// In de, this message translates to:
+  /// **'Pokémon wählen'**
+  String get choosePokemon;
+
+  /// No description provided for @more.
+  ///
+  /// In de, this message translates to:
+  /// **'Mehr'**
+  String get more;
+
+  /// No description provided for @less.
+  ///
+  /// In de, this message translates to:
+  /// **'Weniger'**
+  String get less;
 }
 
 class _AppLocalizationsDelegate

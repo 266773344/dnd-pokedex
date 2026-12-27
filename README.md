@@ -24,6 +24,13 @@ synced live via Firebase.
   abilities and a generated cry rolled from real ones) and keeps private
   **DM notes** with a D&D stat block per species. Players can only read a
   custom Pokémon once it has been revealed.
+- **Shiny** artwork can be toggled on every Pokémon page; custom Pokémon can
+  get their own shiny picture.
+- The dex can be filtered by **region**. The DM can create regions for custom
+  Pokémon (*Werkzeuge → Regionen*).
+- **Team**: every player has Pokémon (level, form, held item, moves from level,
+  TM or egg) and a bag of items. Players edit their own, the DM everyone's.
+- D&D 5e values, items, moves and TMs come from [poke5e.app](https://poke5e.app).
 - Artwork and cries are cached on disk; Settings can pre-download all of them
   for offline play.
 - `firebase/firestore.rules` enforces all of this server-side.
@@ -70,6 +77,15 @@ dart run tool/fetch_pokeapi.dart   # writes assets/data/*.json
 
 Responses are cached in `.dart_tool/pokeapi_cache`.
 
+### Refresh the Pokémon 5e data
+
+```sh
+dart run tool/fetch_poke5e.dart    # items, moves, TMs, stat blocks
+```
+
+poke5e.app's rules texts are English. The German item texts are ours and live
+in `tool/poke5e_items_de.json`; the script lists items that aren't translated.
+
 ### Build notes
 
 - `android/gradle.properties` sets `kotlin.incremental=false`: project and pub
@@ -87,7 +103,8 @@ Responses are cached in `.dart_tool/pokeapi_cache`.
 | 4. Live reveal sync, staged reveal, admin controls, notifications | done |
 | 4b. Cries (play, retro toggle, unlockable, DM broadcast), offline download | done |
 | 5. Custom species editor, DM notes & D&D stats | done |
-| 6. Player collections, encounter log, split-party visibility | next |
+| 5b. Shinies, regions, 5e data, player teams and bags | done |
+| 6. Encounter log, split-party visibility | next |
 | 7. Classic region map (cities, routes, party markers, fog of war) | |
 | 8. Quests, QR join, polish | |
 

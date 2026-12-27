@@ -18,9 +18,11 @@ import '../../data/repositories/custom_species_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../dex/widgets/species_artwork.dart';
 import '../dex/widgets/type_chip.dart';
+import '../regions/region_field.dart';
 
-/// Firestore documents are limited to 1 MiB; base64 adds a third.
-const maxImageBytes = 600 * 1024;
+/// Limit for the regular and shiny picture together: Firestore documents are
+/// limited to 1 MiB and base64 adds a third.
+const maxImageBytes = 700 * 1024;
 
 const _statKeys = [
   'hp',
@@ -64,6 +66,8 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
   var _genderless = false;
   var _legendary = false;
   Uint8List? _image;
+  Uint8List? _shinyImage;
+  String? _region;
   CrySpec? _cry;
   var _saving = false;
 
@@ -111,6 +115,8 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
     _genderRate = s.genderless ? 4 : s.genderRate;
     _legendary = s.legendary;
     _image = s.imageBytes;
+    _shinyImage = s.shinyBytes;
+    _region = s.customRegion;
     _cry = s.crySpec;
   }
 
@@ -145,6 +151,8 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
       },
       isCustom: true,
       imageBytes: _image,
+      shinyBytes: _shinyImage,
+      customRegion: _region,
       crySpec: _cry,
     );
   }
@@ -175,7 +183,7 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
   void _snack(String text) =>
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 
-  Future<void> _pickImage() async {
+  Future<void> _pickImage({bool shiny = false}) async {
     final l = AppLocalizations.of(context);
     final file = await ImagePicker().pickImage(
       source: ImageSource.gallery,
@@ -185,11 +193,12 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
     );
     if (file == null) return;
     final bytes = await file.readAsBytes();
-    if (bytes.length > maxImageBytes) {
+    final other = shiny ? _image : _shinyImage;
+    if (bytes.length + (other?.length ?? 0) > maxImageBytes) {
       _snack(l.imageTooLarge);
       return;
     }
-    setState(() => _image = bytes);
+    setState(() => shiny ? _shinyImage = bytes : _image = bytes);
   }
 
   Future<void> _save() async {
@@ -350,6 +359,12 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
                         child: Text(l.removeImage),
                       ),
                     ),
+                  const SizedBox(height: 8),
+                  _ShinyImageField(
+                    bytes: _shinyImage,
+                    onPick: () => _pickImage(shiny: true),
+                    onRemove: () => setState(() => _shinyImage = null),
+                  ),
                   const SizedBox(height: 16),
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -397,7 +412,11 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
                     maxLines: 6,
                     maxLength: 500,
                   ),
-                  const SizedBox(height: 8),
+                  RegionField(
+                    value: _region,
+                    onChanged: (id) => setState(() => _region = id),
+                  ),
+                  const SizedBox(height: 16),
                   Text(l.types, style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: 6),
                   Wrap(
@@ -532,6 +551,45 @@ class _CustomSpeciesEditorState extends ConsumerState<CustomSpeciesEditor> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Optional picture of the shiny variant.
+class _ShinyImageField extends StatelessWidget {
+  const _ShinyImageField({
+    required this.bytes,
+    required this.onPick,
+    required this.onRemove,
+  });
+
+  final Uint8List? bytes;
+  final VoidCallback onPick;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: SizedBox.square(
+        dimension: 48,
+        child: bytes == null
+            ? const Icon(Icons.auto_awesome_outlined)
+            : Image.memory(
+                bytes!,
+                errorBuilder: (_, _, _) => const Icon(Icons.auto_awesome),
+              ),
+      ),
+      title: Text(bytes == null ? l.shinyImageAdd : l.shinyImage),
+      trailing: bytes == null
+          ? const Icon(Icons.add_photo_alternate_outlined)
+          : IconButton(
+              tooltip: l.shinyImageRemove,
+              onPressed: onRemove,
+              icon: const Icon(Icons.close),
+            ),
+      onTap: onPick,
     );
   }
 }

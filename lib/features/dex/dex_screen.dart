@@ -10,6 +10,7 @@ import '../../data/repositories/catalog_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'dex_detail_screen.dart';
 import 'dex_filter.dart';
+import 'widgets/region_filter_chip.dart';
 import 'widgets/species_artwork.dart';
 import 'widgets/type_chip.dart';
 
@@ -240,6 +241,7 @@ class _FilterBarState extends ConsumerState<_FilterBar> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             children: [
+              const RegionFilterChip(),
               Padding(
                 padding: const EdgeInsets.only(right: 6),
                 child: ChoiceChip(
