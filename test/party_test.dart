@@ -1,186 +1,173 @@
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pokedex/core/audio/cry_player.dart';
 import 'package:pokedex/data/models/campaign.dart';
 import 'package:pokedex/data/models/dex_entry.dart';
 import 'package:pokedex/data/models/party.dart';
+import 'package:pokedex/data/repositories/dex_repository.dart';
 import 'package:pokedex/data/repositories/party_repository.dart';
-import 'package:pokedex/features/party/bag_screen.dart';
 
 import 'helpers.dart';
 
-const _members = [
-  Member(uid: 'dm', displayName: 'Meister'),
-  Member(uid: 'player', displayName: 'Ash'),
-  Member(uid: 'p2', displayName: 'Misty'),
-];
-const _pikachu = PartyPokemon(
-  id: '',
-  ownerUid: 'player',
-  speciesKey: '25',
-  nickname: 'Blitz',
-  level: 5,
-  moves: ['thunder-shock'],
-);
-
-Future<Map<String, dynamic>> _pokemon(
-  WidgetTester tester,
-  FakeFirebaseFirestore db,
-) async =>
-    (await tester.runAsync(() => db.collection('campaigns/c1/pokemon').get()))!
-        .docs
-        .single
-        .data();
+const _ash = Member(uid: 'player', displayName: 'Ash');
+const _misty = Member(uid: 'p2', displayName: 'Misty');
+const _members = [Member(uid: 'dm', displayName: 'Oak'), _ash, _misty];
 
 void main() {
-  group('repository', () {
-    late FakeFirebaseFirestore db;
-    late PartyRepository repo;
-    setUp(() {
-      db = FakeFirebaseFirestore();
-      repo = PartyRepository(db);
-    });
-
-    test('bags count up, down and drop empty items', () async {
-      Future<void> change(int delta, int current) =>
-          repo.changeItem('c1', 'p', 'potion', delta: delta, current: current);
-      await change(1, 0);
-      await change(2, 1);
-      expect((await repo.watchBags('c1').first)['p'], {'potion': 3});
-      await repo.changeItem('c1', 'p', 'Steelium-z', delta: 1, current: 0);
-      await change(-1, 3);
-      expect((await repo.watchBags('c1').first)['p'], {
-        'potion': 2,
-        'Steelium-z': 1,
+  group('audience', () {
+    test('entries without an audience count as everyone and need backfill', () {
+      final old = DexEntry.fromJson('25', {'level': 1});
+      expect(old.audience, Audience.all);
+      expect(old.audienceMissing, isTrue);
+      final split = DexEntry.fromJson('25', {
+        'level': 1,
+        'audience': ['p2'],
       });
-      await change(-2, 2);
-      expect((await repo.watchBags('c1').first)['p'], {'Steelium-z': 1});
+      expect(split.audienceMissing, isFalse);
+      expect(Audience.includes(split.audience, 'p2'), isTrue);
+      expect(Audience.includes(split.audience, 'player'), isFalse);
     });
 
-    test('Pokémon survive the round trip', () async {
-      final id = await repo.add('c1', _pikachu);
-      final back = (await repo.watchPokemon('c1').first).single;
-      expect(back.id, id);
-      expect(back.toJson(), _pikachu.toJson());
-    });
-
-    test('everything can be handed to another trainer', () async {
-      await repo.add('c1', _pikachu);
-      await repo.changeItem('c1', 'player', 'potion', delta: 2, current: 0);
-      await repo.changeItem('c1', 'p2', 'potion', delta: 1, current: 0);
-      await repo.transferAll(
-        'c1',
-        from: 'player',
-        to: 'p2',
-        pokemon: await repo.watchPokemon('c1').first,
-        items: const {'potion': 2},
+    test('broadcasts only play for their audience', () {
+      const cry = CrySource(['x']);
+      const a = CryBroadcast(source: cry, nonce: '1');
+      const forMisty = CryBroadcast(source: cry, nonce: '2', audience: ['p2']);
+      bool plays(String uid) => shouldPlayBroadcast(
+        a,
+        forMisty,
+        initialLoad: false,
+        isDm: false,
+        uid: uid,
       );
-      expect((await repo.watchPokemon('c1').first).single.ownerUid, 'p2');
-      expect(await repo.watchBags('c1').first, {
-        'p2': {'potion': 3},
-      });
+      expect(plays('p2'), isTrue);
+      expect(plays('player'), isFalse);
+    });
+
+    test('players only get dex entries shared with them', () async {
+      final db = FakeFirebaseFirestore();
+      final repo = DexRepository(db);
+      await repo.setLevel('c1', '25', DexLevel.seen);
+      await repo.setLevel('c1', '7', DexLevel.seen, audience: ['p2']);
+      Future<Set<String>> keys({String? uid}) async =>
+          (await repo.watch('c1', playerUid: uid).first).keys.toSet();
+      expect(await keys(), {'25', '7'});
+      expect(await keys(uid: 'p2'), {'25', '7'});
+      expect(await keys(uid: 'player'), {'25'});
+
+      await repo.setAudience('c1', '7', Audience.all);
+      expect(await keys(uid: 'player'), {'25', '7'});
+    });
+
+    test('the DM backfills old entries', () async {
+      final db = FakeFirebaseFirestore();
+      await db.doc('campaigns/c1/dex/1').set({'level': 2, 'fields': []});
+      await DexRepository(db).backfillAudience('c1', ['1']);
+      expect((await db.doc('campaigns/c1/dex/1').get()).data()!['audience'], [
+        'all',
+      ]);
     });
   });
 
-  testWidgets('a player adds a discovered Pokémon and teaches it a TM', (
+  testWidgets('the DM narrows who sees a Pokémon', (tester) async {
+    final db = FakeFirebaseFirestore();
+    await tester.runAsync(
+      () => db.doc('campaigns/c1/dex/25').set({
+        'level': 1,
+        'fields': [],
+        'audience': ['all'],
+      }),
+    );
+    await pumpApp(
+      tester,
+      firestore: db,
+      members: _members,
+      entries: {'25': const DexEntry(key: '25', level: DexLevel.seen)},
+    );
+    await tester.enterText(find.byType(SearchBar), 'Pikachu');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Pikachu').last);
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Sichtbar für: Alle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sichtbar für: Alle'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nur bestimmte Spieler'));
+    await tester.pumpAndSettle();
+    expect(find.text('Oak'), findsNothing); // The DM isn't a choice.
+    await tester.tap(find.text('Misty'));
+    await tester.pump();
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+
+    final doc = await tester.runAsync(
+      () => db.doc('campaigns/c1/dex/25').get(),
+    );
+    expect(doc!.data()!['audience'], ['p2']);
+  });
+
+  testWidgets('the DM logs an encounter and reveals what was met', (
     tester,
   ) async {
     final db = FakeFirebaseFirestore();
-    await pumpApp(
-      tester,
-      size: const Size(400, 2400),
-      isDm: false,
-      firestore: db,
-      members: _members,
-      entries: {'25': const DexEntry(key: '25', level: DexLevel.caught)},
-    );
-    await tester.tap(find.text('Team'));
+    await pumpApp(tester, firestore: db, members: _members);
+    await tester.tap(find.text('Logbuch').last);
     await tester.pumpAndSettle();
-    // Own card first; other trainers' teams can't be changed.
-    expect(find.text('Misty'), findsOneWidget);
-    expect(find.text('Meister'), findsNothing);
-    expect(find.text('Pokémon hinzufügen'), findsOneWidget);
+    await tester.tap(find.text('Begegnung eintragen'));
+    await tester.pumpAndSettle();
 
+    await tester.enterText(find.widgetWithText(TextField, 'Ort'), 'Route 1');
     await tester.tap(find.text('Pokémon hinzufügen'));
     await tester.pumpAndSettle();
-    expect(find.text('Bisasam'), findsNothing);
-    await tester.tap(find.text('Pikachu').last);
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Name oder Nummer suchen'),
+      'Taubsi',
+    );
     await tester.pumpAndSettle();
-    expect((await _pokemon(tester, db))['ownerUid'], 'player');
+    await tester.tap(find.text('Taubsi').last);
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    expect(find.text('Neue Pokémon im Pokédex freischalten'), findsOneWidget);
+    await tester.tap(find.text('Speichern'));
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Attacke hinzufügen'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('TMs').last);
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(SearchBar).last, 'Donnerblitz');
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Hinzufügen').first);
-    await tester.pumpAndSettle();
-    expect((await _pokemon(tester, db))['moves'], ['thunderbolt']);
-    expect(find.text('Attacken (1)'), findsOneWidget);
-
-    await tester.tap(find.text('Kein Item'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(SearchBar).last, 'Kugelblitz');
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Hinzufügen').first);
-    await tester.pumpAndSettle();
-    expect((await _pokemon(tester, db))['heldItem'], 'light-ball');
-    expect(find.text('Kugelblitz'), findsOneWidget);
+    expect(find.text('Route 1'), findsOneWidget);
+    expect(find.text('Taubsi'), findsOneWidget);
+    final dex = await tester.runAsync(
+      () => db.doc('campaigns/c1/dex/16').get(),
+    );
+    expect(dex!.data()!['level'], DexLevel.seen.value);
+    expect(dex.data()!['audience'], ['all']);
   });
 
-  testWidgets('players see but cannot change others’ Pokémon', (tester) async {
+  testWidgets('players see unknown Pokémon in the log as ???', (tester) async {
     final db = FakeFirebaseFirestore();
     await tester.runAsync(
-      () =>
-          PartyRepository(db)
-              .add('c1', {..._pikachu.toJson(), 'ownerUid': 'p2'}.asPokemon),
+      () => PartyRepository(db).saveEncounter(
+        'c1',
+        Encounter(
+          id: '',
+          at: DateTime(2026, 11, 1),
+          place: 'Mondberg',
+          speciesKeys: const ['35', '41'],
+          outcome: EncounterOutcome.fled,
+        ),
+      ),
     );
     await pumpApp(
       tester,
-      size: const Size(400, 2400),
       isDm: false,
       firestore: db,
       members: _members,
+      entries: {'41': const DexEntry(key: '41', level: DexLevel.seen)},
     );
-    await tester.tap(find.text('Team'));
+    await tester.tap(find.text('Logbuch').last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Blitz'));
-    await tester.pumpAndSettle();
-    expect(find.text('Donnerschock'), findsWidgets);
-    expect(find.text('Attacke hinzufügen'), findsNothing);
-    expect(find.byTooltip('Freilassen'), findsNothing);
+    expect(find.text('Mondberg'), findsOneWidget);
+    expect(find.text('Zubat'), findsOneWidget);
+    expect(find.text('Piepi'), findsNothing);
+    expect(find.text('???'), findsOneWidget);
+    expect(find.text('Begegnung eintragen'), findsNothing);
   });
-
-  testWidgets('the DM gives a player an item', (tester) async {
-    final db = FakeFirebaseFirestore();
-    await pumpApp(
-      tester,
-      size: const Size(400, 1200),
-      firestore: db,
-      members: _members,
-    );
-    await tester.tap(find.text('Team'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Beutel').first);
-    await tester.pumpAndSettle();
-    expect(find.byType(BagScreen), findsOneWidget);
-    await tester.tap(find.text('Item hinzufügen'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Hinzufügen').first);
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Mehr'));
-    await tester.pumpAndSettle();
-    expect(find.text('Pokéball'), findsOneWidget);
-    final bag = await tester.runAsync(
-      () => db.doc('campaigns/c1/bags/player').get(),
-    );
-    expect(bag!.data(), {
-      'items': {'poke-ball': 2},
-    });
-  });
-}
-
-extension on Map<String, dynamic> {
-  PartyPokemon get asPokemon => PartyPokemon.fromJson('', this);
 }

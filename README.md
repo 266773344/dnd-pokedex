@@ -1,8 +1,8 @@
-# D&D Pokédex
+# Tabletop Pokédex
 
-Private Flutter Android app for our D&D group. The DM reveals Pokémon during
-the campaign; every player's phone shows only what the party has discovered,
-synced live via Firebase.
+Unofficial, non-commercial Flutter Android app for tabletop role-playing groups
+of friends. The DM reveals Pokémon during the campaign; every player's phone
+shows only what the party has discovered, synced live via Firebase.
 
 - Android 7+ (minSdk 24, targetSdk 36), phone / tablet adaptive layouts
 - German first, English fallback (switch in *Einstellungen*)
@@ -27,12 +27,24 @@ synced live via Firebase.
 - **Shiny** artwork can be toggled on every Pokémon page; custom Pokémon can
   get their own shiny picture.
 - The dex can be filtered by **region**. The DM can create regions for custom
-  Pokémon (*Werkzeuge → Regionen*).
+  Pokémon (*Mehr → Regionen*).
 - **Team**: every player has Pokémon (level, form, held item, moves from level,
-  TM or egg) and a bag of items. Players edit their own, the DM everyone's.
+  TM or egg, HP, notes) and a bag of items. Players edit their own, the DM everyone's.
 - D&D 5e values, items, moves and TMs come from [poke5e.app](https://poke5e.app).
 - Artwork and cries are cached on disk; Settings can pre-download all of them
   for offline play.
+- The **region map** is the artwork in `assets/images/region.jpg`. The DM
+  names spots on it (floating labels, hidden until revealed to some or all
+  players) and drags the party's pin around; a split party gets one pin per
+  group. Positions are stored as fractions of the image.
+- The **Logbuch** tab has the encounter log and the **quest log**: quests and
+  rumours the DM writes (open / done / failed), shared with everyone, some
+  players, or nobody yet (draft). Players get a snackbar or notification when
+  one is added or finished.
+- Players can **join by QR code**: the DM shows it next to the join code
+  (*Kampagne*), players scan it from the welcome screen.
+- After a DM recovery, the DM's old device is removed from the party
+  automatically.
 - `firebase/firestore.rules` enforces all of this server-side.
 
 ## Develop
@@ -105,9 +117,9 @@ in `tool/poke5e_items_de.json`; the script lists items that aren't translated.
 | 4b. Cries (play, retro toggle, unlockable, DM broadcast), offline download | done |
 | 5. Custom species editor, DM notes & D&D stats | done |
 | 5b. Shinies, regions, 5e data, player teams and bags | done |
-| 6. Encounter log, split-party visibility | next |
-| 7. Classic region map (cities, routes, party markers, fog of war) | |
-| 8. Quests, QR join, polish | |
+| 6. Player collections, encounter log, split-party visibility | done |
+| 7. Region map (image, floating place names, party pins, fog of war) | done |
+| 8. Quests & rumours, QR join, app icon, DM cleanup after recovery | done |
 
 ## Legal
 

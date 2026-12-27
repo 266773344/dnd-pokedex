@@ -1,5 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+import 'trainer_icon.dart';
+
 class Campaign {
   const Campaign({
     required this.id,
@@ -25,11 +27,23 @@ class Campaign {
 }
 
 class Member {
-  const Member({required this.uid, required this.displayName, this.joinedAt});
+  const Member({
+    required this.uid,
+    required this.displayName,
+    this.joinedAt,
+    this.icon = TrainerIcon.pokeball,
+    this.joinCode,
+  });
 
   final String uid;
   final String displayName;
   final DateTime? joinedAt;
+
+  /// Shown in the player's map pin.
+  final TrainerIcon icon;
+
+  /// The code a player joined with; null for whoever joined as the DM.
+  final String? joinCode;
 
   factory Member.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) {
     final d = doc.data()!;
@@ -37,6 +51,8 @@ class Member {
       uid: doc.id,
       displayName: d['displayName'] as String,
       joinedAt: (d['joinedAt'] as Timestamp?)?.toDate(),
+      icon: TrainerIcon.parse(d['icon']),
+      joinCode: d['joinCode'] as String?,
     );
   }
 }

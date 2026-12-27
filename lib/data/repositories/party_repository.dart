@@ -2,22 +2,50 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/firebase/firebase_setup.dart';
+import '../models/dex_entry.dart';
 import '../models/party.dart';
 
-/// The trainers' Pokémon and bags. Everyone in the campaign can see them;
-/// players may change their own, the DM everyone's.
+/// The encounter log (DM writes) and the trainers' Pokémon and bags. Everyone
+/// in the campaign can see the latter; players may change their own, the DM
+/// everyone's.
 class PartyRepository {
   PartyRepository(this._db);
 
   final FirebaseFirestore _db;
 
-  CollectionReference<Map<String, dynamic>> _pokemon(String cid) =>
-      _db.collection('campaigns').doc(cid).collection('pokemon');
+  CollectionReference<Map<String, dynamic>> _team(String cid) =>
+      _db.collection('campaigns').doc(cid).collection('team');
 
   CollectionReference<Map<String, dynamic>> _bags(String cid) =>
       _db.collection('campaigns').doc(cid).collection('bags');
 
-  Stream<List<PartyPokemon>> watchPokemon(String cid) => _pokemon(cid)
+  CollectionReference<Map<String, dynamic>> _encounters(String cid) =>
+      _db.collection('campaigns').doc(cid).collection('encounters');
+
+  /// Newest first. Players only get the ones shared with them.
+  Stream<List<Encounter>> watchEncounters(String cid, {String? playerUid}) {
+    Query<Map<String, dynamic>> q = _encounters(cid);
+    if (playerUid != null) {
+      q = q.where('audience', arrayContainsAny: [Audience.everyone, playerUid]);
+    }
+    return q.snapshots().map(
+      (s) =>
+          [for (final d in s.docs) Encounter.fromJson(d.id, d.data())]
+            ..sort((a, b) => b.at.compareTo(a.at)),
+    );
+  }
+
+  Future<void> saveEncounter(String cid, Encounter e) {
+    final ref = e.id.isEmpty
+        ? _encounters(cid).doc()
+        : _encounters(cid).doc(e.id);
+    return ref.set(e.toJson());
+  }
+
+  Future<void> deleteEncounter(String cid, String id) =>
+      _encounters(cid).doc(id).delete();
+
+  Stream<List<PartyPokemon>> watchTeam(String cid) => _team(cid)
       .snapshots()
       .map(
         (q) => [for (final d in q.docs) PartyPokemon.fromJson(d.id, d.data())],
@@ -38,7 +66,7 @@ class PartyRepository {
 
   /// Returns the new Pokémon's id.
   Future<String> add(String cid, PartyPokemon pokemon) async {
-    final ref = _pokemon(cid).doc();
+    final ref = _team(cid).doc();
     await ref.set({
       ...pokemon.toJson(),
       'createdAt': FieldValue.serverTimestamp(),
@@ -48,20 +76,26 @@ class PartyRepository {
 
   /// Changes only [fields], so the DM and the player can edit different
   /// things at the same time.
-  Future<void> update(String cid, String id, Map<String, Object?> fields) =>
-      _pokemon(cid).doc(id).update(fields);
+  Future<void> update(
+    String cid,
+    PartyPokemon pokemon,
+    Map<String, Object?> fields,
+  ) =>
+      _team(cid)
+          .doc(pokemon.id)
+          .update({if (pokemon.isLegacy) ...pokemon.toJson(), ...fields});
 
-  Future<void> addMove(String cid, String id, String moveId) =>
-      update(cid, id, {
-        'moves': FieldValue.arrayUnion([moveId]),
+  Future<void> addMove(String cid, PartyPokemon pokemon, String moveId) =>
+      update(cid, pokemon, {
+        'moves': pokemon.isLegacy ? [moveId] : FieldValue.arrayUnion([moveId]),
       });
 
-  Future<void> removeMove(String cid, String id, String moveId) =>
-      update(cid, id, {
+  Future<void> removeMove(String cid, PartyPokemon pokemon, String moveId) =>
+      update(cid, pokemon, {
         'moves': FieldValue.arrayRemove([moveId]),
       });
 
-  Future<void> release(String cid, String id) => _pokemon(cid).doc(id).delete();
+  Future<void> release(String cid, String id) => _team(cid).doc(id).delete();
 
   /// Adds [delta] (may be negative) of an item. [current] is the count shown
   /// to the user; the item is dropped once nothing would be left.
@@ -90,7 +124,7 @@ class PartyRepository {
   }) {
     final batch = _db.batch();
     for (final p in pokemon.where((p) => p.ownerUid == from)) {
-      batch.update(_pokemon(cid).doc(p.id), {'ownerUid': to});
+      batch.update(_team(cid).doc(p.id), {'ownerUid': to});
     }
     if (items.isNotEmpty) {
       batch.set(_bags(cid).doc(to), {

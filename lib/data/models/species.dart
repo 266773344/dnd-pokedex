@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'cry_spec.dart';
 import 'localized.dart';
-import 'region.dart';
+import 'dex_region.dart';
 
 class SpeciesAbility {
   const SpeciesAbility({required this.id, required this.hidden});
@@ -81,13 +81,13 @@ class Species {
   /// Custom species: the generated cry.
   final CrySpec? crySpec;
 
-  /// Custom species: the [Region.id] chosen by the DM.
+  /// Custom species: the [DexRegion.id] chosen by the DM.
   final String? customRegion;
 
-  /// [Region.id] of the region this species comes from.
+  /// [DexRegion.id] of the region this species comes from.
   String? get region => isCustom
       ? customRegion
-      : Region.ofMainline(number: number, generation: generation);
+      : DexRegion.ofMainline(number: number, generation: generation);
 
   /// `#0025` for mainline species, `#C001` for custom ones.
   String get displayNumber => isCustom

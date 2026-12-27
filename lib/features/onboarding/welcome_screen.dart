@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/session.dart';
 import '../../data/repositories/campaign_repository.dart';
+import '../../data/models/trainer_icon.dart';
 import '../../l10n/gen/app_localizations.dart';
+import 'qr_scan_screen.dart';
 
 enum _Mode { join, create, recover }
 
@@ -19,6 +21,7 @@ class WelcomeScreen extends ConsumerStatefulWidget {
 class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   final _form = GlobalKey<FormState>();
   final _name = TextEditingController();
+  var _icon = TrainerIcon.pokeball;
   final _code = TextEditingController();
   final _campaignName = TextEditingController();
   var _mode = _Mode.join;
@@ -31,6 +34,16 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
     _code.dispose();
     _campaignName.dispose();
     super.dispose();
+  }
+
+  /// Fills in the join code from the DM's QR code, and joins right away
+  /// when the name is already there.
+  Future<void> _scan() async {
+    final code = await Navigator.of(context)
+        .push<String>(MaterialPageRoute(builder: (_) => const QrScanScreen()));
+    if (code == null || !mounted) return;
+    setState(() => _code.text = code);
+    if (_name.text.trim().isNotEmpty) await _submit();
   }
 
   Future<void> _submit() async {
@@ -47,6 +60,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
           final cid = await repo.join(
             joinCode: _code.text,
             displayName: _name.text,
+            icon: _icon,
           );
           await ref.read(currentCampaignIdProvider.notifier).set(cid);
         case _Mode.create:
@@ -157,6 +171,35 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           (v == null || v.trim().isEmpty) ? l.required : null,
                     ),
                     const SizedBox(height: 8),
+                    if (_mode == _Mode.join) ...[
+                      Text(
+                        l.pickTrainerIcon,
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 6,
+                        children: [
+                          for (final t in TrainerIcon.values)
+                            IconButton(
+                              tooltip: t.name,
+                              isSelected: _icon == t,
+                              style: IconButton.styleFrom(
+                                backgroundColor: _icon == t
+                                    ? Theme.of(context).colorScheme.primary
+                                    : null,
+                                foregroundColor: _icon == t
+                                    ? Theme.of(context).colorScheme.onPrimary
+                                    : null,
+                              ),
+                              onPressed: () => setState(() => _icon = t),
+                              icon: Icon(t.icon),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     if (_mode == _Mode.create)
                       TextFormField(
                         key: const ValueKey('campaignName'),
@@ -186,6 +229,13 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                               ? l.joinCodeHelp
                               : l.recoveryCodeHelp,
                           border: const OutlineInputBorder(),
+                          suffixIcon: _mode == _Mode.join
+                              ? IconButton(
+                                  tooltip: l.scanJoinQr,
+                                  icon: const Icon(Icons.qr_code_scanner),
+                                  onPressed: _scan,
+                                )
+                              : null,
                         ),
                         validator: (v) =>
                             (v == null || v.trim().isEmpty) ? l.required : null,

@@ -114,7 +114,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get aboutText =>
-      'Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI und poke5e.app.';
+      'Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI und poke5e.app.';
+
+  @override
+  String get aboutDiscord => 'Fragen oder Feedback? Schreib mir auf Discord';
 
   @override
   String get statHp => 'KP';
@@ -387,6 +390,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get heardCryBody => 'Irgendwo in der Nähe ist ein Pokémon.';
 
   @override
+  String get soundEffects => 'Pokédex-Töne';
+
+  @override
+  String get soundEffectsSubtitle =>
+      'Beim Start und beim Ansehen eines Pokémon';
+
+  @override
   String get offlineCries => 'Alle Rufe herunterladen';
 
   @override
@@ -500,6 +510,294 @@ class AppLocalizationsDe extends AppLocalizations {
   String get navTeam => 'Team';
 
   @override
+  String get navLog => 'Logbuch';
+
+  @override
+  String get teamEmpty => 'Noch keine Pokémon im Team.';
+
+  @override
+  String get hpMinus => '1 TP abziehen';
+
+  @override
+  String get hpPlus => '1 TP heilen';
+
+  @override
+  String get pickSpecies => 'Pokémon wählen';
+
+  @override
+  String get pickSpeciesMulti => 'Pokémon hinzufügen';
+
+  @override
+  String get owner => 'Trainer';
+
+  @override
+  String get nickname => 'Spitzname';
+
+  @override
+  String get maxHp => 'Max. TP';
+
+  @override
+  String get moves => 'Attacken';
+
+  @override
+  String get addEncounter => 'Begegnung eintragen';
+
+  @override
+  String get editEncounter => 'Begegnung bearbeiten';
+
+  @override
+  String get logEmpty =>
+      'Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.';
+
+  @override
+  String get logEmptyDm =>
+      'Noch keine Begegnungen. Trage ein, wem die Gruppe begegnet ist.';
+
+  @override
+  String get place => 'Ort';
+
+  @override
+  String get placeHint => 'z. B. Route 3, Vertania-Wald';
+
+  @override
+  String get outcome => 'Ausgang';
+
+  @override
+  String get outcomeSeen => 'Gesichtet';
+
+  @override
+  String get outcomeFought => 'Gekämpft';
+
+  @override
+  String get outcomeCaught => 'Gefangen';
+
+  @override
+  String get outcomeFled => 'Geflohen';
+
+  @override
+  String get outcomeBefriended => 'Angefreundet';
+
+  @override
+  String get revealFromEncounter => 'Neue Pokémon im Pokédex freischalten';
+
+  @override
+  String get audienceTitle => 'Wer sieht das?';
+
+  @override
+  String get audienceVisibleTo => 'Sichtbar für';
+
+  @override
+  String get audienceAll => 'Alle';
+
+  @override
+  String get audienceNobody => 'Niemand';
+
+  @override
+  String get audienceSome => 'Nur bestimmte Spieler';
+
+  @override
+  String get audienceSomeHint => 'Z. B. wenn sich die Gruppe getrennt hat';
+
+  @override
+  String get audienceNoPlayers => 'Noch keine Spieler beigetreten.';
+
+  @override
+  String get broadcastToAll => 'Für alle abspielen';
+
+  @override
+  String get broadcastToSome => 'Für bestimmte Spieler …';
+
+  @override
+  String get navMap => 'Karte';
+
+  @override
+  String get navMore => 'Mehr';
+
+  @override
+  String get edit => 'Bearbeiten';
+
+  @override
+  String get description => 'Beschreibung';
+
+  @override
+  String get mapNames => 'Namen anzeigen';
+
+  @override
+  String get mapEdit => 'Karte bearbeiten';
+
+  @override
+  String get mapEditHint =>
+      'Tippe auf die Karte, um eine Stelle zu benennen. Namen lassen sich verschieben.';
+
+  @override
+  String get mapEmptyDm =>
+      'Tippe auf den Stift, um Orte zu benennen, und auf die Stecknadel, um die Gruppe auf die Karte zu setzen.';
+
+  @override
+  String get mapNobodyHint =>
+      'Ohne Auswahl bleibt es für alle Spieler unentdeckt.';
+
+  @override
+  String get mapMetHere => 'Begegnungen hier';
+
+  @override
+  String get mapYouAreHere => 'Ihr seid hier';
+
+  @override
+  String mapGroupHere(String names) {
+    return 'Hier: $names';
+  }
+
+  @override
+  String get mapRemoveParty => 'Gruppe von der Karte nehmen';
+
+  @override
+  String mapDeleteTitle(String name) {
+    return '„$name“ löschen?';
+  }
+
+  @override
+  String get mapDeleteBody => 'Begegnungen an diesem Ort bleiben erhalten.';
+
+  @override
+  String get mapNewPlace => 'Neuer Ort';
+
+  @override
+  String get mapEditPlace => 'Ort bearbeiten';
+
+  @override
+  String get mapPlaceName => 'Name';
+
+  @override
+  String get mapFit => 'Ganze Karte';
+
+  @override
+  String get pickTrainerIcon => 'Dein Symbol auf der Karte';
+
+  @override
+  String get mapShowParty => 'Zur Gruppe';
+
+  @override
+  String get mapPlaceParty => 'Gruppe auf die Karte setzen';
+
+  @override
+  String get mapDragPin => 'Zieh die Nadel, um die Gruppe zu bewegen.';
+
+  @override
+  String get mapSplit => 'Spieler abspalten …';
+
+  @override
+  String get mapGather => 'Alle hier sammeln';
+
+  @override
+  String get logEncounters => 'Begegnungen';
+
+  @override
+  String get logQuests => 'Aufträge';
+
+  @override
+  String get questAdd => 'Auftrag eintragen';
+
+  @override
+  String get questNew => 'Neuer Eintrag';
+
+  @override
+  String get questEdit => 'Eintrag bearbeiten';
+
+  @override
+  String get questTitle => 'Titel';
+
+  @override
+  String get questKindQuest => 'Auftrag';
+
+  @override
+  String get questKindRumor => 'Gerücht';
+
+  @override
+  String get questOpen => 'Offen';
+
+  @override
+  String get questDone => 'Erledigt';
+
+  @override
+  String get questFailed => 'Gescheitert';
+
+  @override
+  String get questsOpen => 'Offene Aufträge';
+
+  @override
+  String get questsRumors => 'Gerüchte';
+
+  @override
+  String questsFinished(int count) {
+    return 'Abgeschlossen ($count)';
+  }
+
+  @override
+  String get questsEmpty => 'Noch keine Aufträge. Haltet die Ohren offen!';
+
+  @override
+  String get questsEmptyDm =>
+      'Noch leer. Trag Aufträge und Gerüchte ein, die die Gruppe aufschnappt.';
+
+  @override
+  String get questDraft => 'Entwurf – noch für niemanden sichtbar';
+
+  @override
+  String questDeleteTitle(String title) {
+    return '„$title“ löschen?';
+  }
+
+  @override
+  String get notifyQuestTitle => 'Logbuch';
+
+  @override
+  String notifyNewQuest(String title) {
+    return 'Neuer Auftrag: $title';
+  }
+
+  @override
+  String notifyNewRumor(String title) {
+    return 'Neues Gerücht: $title';
+  }
+
+  @override
+  String notifyQuestDone(String title) {
+    return 'Auftrag erledigt: $title';
+  }
+
+  @override
+  String notifyQuestFailed(String title) {
+    return 'Auftrag gescheitert: $title';
+  }
+
+  @override
+  String get showJoinQr => 'QR-Code zeigen';
+
+  @override
+  String get joinQrHint =>
+      'Neue Spieler scannen den Code auf dem Startbildschirm.';
+
+  @override
+  String get scanJoinQr => 'QR-Code scannen';
+
+  @override
+  String get scanHint => 'Halte die Kamera auf den QR-Code deines DMs.';
+
+  @override
+  String get scanWrongCode => 'Das ist kein Beitrittscode für diese App.';
+
+  @override
+  String get cameraDenied =>
+      'Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.';
+
+  @override
+  String get cameraError => 'Die Kamera konnte nicht gestartet werden.';
+
+  @override
+  String get close => 'Schließen';
+
+  @override
   String get shinyShow => 'Shiny anzeigen';
 
   @override
@@ -566,9 +864,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchItems => 'Item suchen';
-
-  @override
-  String get moves => 'Attacken';
 
   @override
   String get movesSubtitle => 'Alle Attacken mit Schaden, Reichweite und AP';
@@ -676,7 +971,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eggGroups => 'Ei-Gruppen';
 
   @override
-  String get hpShort => 'KP';
+  String get hpShort => 'TP';
 
   @override
   String get srShort => 'SR';
@@ -716,11 +1011,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get addPokemon => 'Pokémon hinzufügen';
 
   @override
-  String get teamEmpty => 'Noch keine Pokémon im Team.';
-
-  @override
   String get noPlayers =>
-      'Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Einstellungen → Kampagne).';
+      'Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Mehr → Kampagne).';
 
   @override
   String teamLoadFailed(String error) {
@@ -732,12 +1024,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get transferAll => 'Alles übertragen an …';
-
-  @override
-  String get owner => 'Trainer';
-
-  @override
-  String get nickname => 'Spitzname';
 
   @override
   String levelLabel(int level) {
@@ -781,9 +1067,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pokemonGone => 'Dieses Pokémon ist nicht mehr im Team.';
-
-  @override
-  String get choosePokemon => 'Pokémon wählen';
 
   @override
   String get more => 'Mehr';

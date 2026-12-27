@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/dialogs.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/party.dart';
 import '../../data/repositories/party_repository.dart';
 import '../../data/repositories/srd_repository.dart';
@@ -16,6 +17,7 @@ import '../srd/items_screen.dart';
 import '../srd/move_tile.dart';
 import '../srd/moves_screen.dart';
 import '../srd/stat_block_section.dart';
+import 'hp_row.dart';
 import 'party_common.dart';
 
 /// One trained Pokémon: level, held item, moves and values. Changes are
@@ -49,6 +51,7 @@ class PartyPokemonScreen extends ConsumerWidget {
     final text = Theme.of(context).textTheme;
     final canEdit = ref.watch(canEditTrainerProvider(pokemon.ownerUid));
     final repo = ref.watch(partyRepositoryProvider);
+    final vis = ref.visibilityOf(pokemon);
     final species = ref.speciesOf(pokemon);
     final block = species == null
         ? null
@@ -59,7 +62,7 @@ class PartyPokemonScreen extends ConsumerWidget {
     final players = ref.watch(playersProvider);
 
     Future<void> update(Map<String, Object?> fields) =>
-        runSaving(context, () => repo.update(cid, id, fields));
+        runSaving(context, () => repo.update(cid, pokemon, fields));
 
     return Scaffold(
       appBar: AppBar(
@@ -115,6 +118,7 @@ class PartyPokemonScreen extends ConsumerWidget {
                           species,
                           size: 200,
                           shiny: pokemon.shiny,
+                          silhouette: !vis.shows(RevealField.artwork),
                           form: pokemon.formId == null ? null : block,
                           heroTag: 'party-$id',
                         ),
@@ -161,6 +165,29 @@ class PartyPokemonScreen extends ConsumerWidget {
                     ),
                 ],
               ),
+              if (canEdit || pokemon.hp != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: HpRow(
+                    pokemon,
+                    onEditMax: canEdit
+                        ? () async {
+                            final value = await promptText(
+                              context,
+                              label: l.maxHp,
+                              initial: '${pokemon.maxHp ?? ''}',
+                              maxLength: 4,
+                              allowEmpty: true,
+                              digitsOnly: true,
+                            );
+                            if (value == null || !context.mounted) return;
+                            await update(
+                              pokemon.maxHpFields(int.tryParse(value)),
+                            );
+                          }
+                        : null,
+                  ),
+                ),
               if (canEdit && (species?.hasShiny ?? false))
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
@@ -261,7 +288,7 @@ class PartyPokemonScreen extends ConsumerWidget {
                                   tooltip: l.removeMove,
                                   onPressed: () => runSaving(
                                     context,
-                                    () => repo.removeMove(cid, id, moveId),
+                                    () => repo.removeMove(cid, pokemon, moveId),
                                   ),
                                   icon: const Icon(Icons.close),
                                 )
@@ -286,7 +313,7 @@ class PartyPokemonScreen extends ConsumerWidget {
                             if (move != null && context.mounted) {
                               await runSaving(
                                 context,
-                                () => repo.addMove(cid, id, move.id),
+                                () => repo.addMove(cid, pokemon, move.id),
                               );
                             }
                           },
@@ -297,7 +324,35 @@ class PartyPokemonScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              if (block != null) ...[
+              if (canEdit || pokemon.notes.isNotEmpty) ...[
+                const SizedBox(height: 16),
+                Text(l.dmNotes, style: text.titleMedium),
+                Card.outlined(
+                  clipBehavior: Clip.antiAlias,
+                  child: ListTile(
+                    leading: const Icon(Icons.notes),
+                    title: Text(pokemon.notes.isEmpty ? '–' : pokemon.notes),
+                    trailing: canEdit ? const Icon(Icons.edit_outlined) : null,
+                    onTap: canEdit
+                        ? () async {
+                            final value = await promptText(
+                              context,
+                              label: l.dmNotes,
+                              initial: pokemon.notes,
+                              maxLength: null,
+                              allowEmpty: true,
+                              multiline: true,
+                            );
+                            if (value != null && context.mounted) {
+                              await update({'notes': value});
+                            }
+                          }
+                        : null,
+                  ),
+                ),
+              ],
+              if (block != null &&
+                  (canEdit || vis.shows(RevealField.stats))) ...[
                 const SizedBox(height: 16),
                 StatBlockCard(block: block, srd: srd),
                 LearnsetCard(block: block, srd: srd),

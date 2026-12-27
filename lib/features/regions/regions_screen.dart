@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/dialogs.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
-import '../../data/repositories/region_repository.dart';
+import '../../data/repositories/dex_region_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import 'region_field.dart';
 
@@ -18,7 +18,7 @@ class RegionsScreen extends ConsumerWidget {
     final cid = ref.watch(currentCampaignIdProvider);
     final regions = ref.watch(customRegionsProvider);
     final species = ref.watch(customSpeciesProvider);
-    final repo = ref.watch(regionRepositoryProvider);
+    final repo = ref.watch(dexRegionRepositoryProvider);
     if (cid == null || !ref.watch(isDmProvider)) {
       return Scaffold(appBar: AppBar(title: Text(l.regions)));
     }
@@ -55,7 +55,7 @@ class RegionsScreen extends ConsumerWidget {
                     context,
                     label: l.regionName,
                     initial: r.name(context.lang),
-                    maxLength: RegionRepository.maxNameLength,
+                    maxLength: DexRegionRepository.maxNameLength,
                   );
                   if (name != null && context.mounted) {
                     await runSaving(

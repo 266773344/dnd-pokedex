@@ -6,6 +6,7 @@ import '../features/admin/custom_species_editor.dart';
 import '../features/campaign/campaign_screen.dart';
 import '../features/dex/dex_detail_screen.dart';
 import '../features/dex/dex_screen.dart';
+import '../features/party/log_screen.dart';
 import '../features/onboarding/welcome_screen.dart';
 import '../features/party/bag_screen.dart';
 import '../features/party/party_pokemon_screen.dart';
@@ -14,7 +15,7 @@ import '../features/regions/regions_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/srd/items_screen.dart';
 import '../features/srd/moves_screen.dart';
-import '../features/tools/tools_screen.dart';
+import '../features/map/map_screen.dart';
 import '../features/tools/type_chart_screen.dart';
 import 'responsive/breakpoints.dart';
 import 'session.dart';
@@ -105,9 +106,29 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/tools',
-                builder: (context, state) => const ToolsScreen(),
+                path: '/map',
+                builder: (context, state) => const MapScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/log',
+                builder: (context, state) => const LogScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/settings',
+                builder: (context, state) => const SettingsScreen(),
                 routes: [
+                  GoRoute(
+                    path: 'campaign',
+                    builder: (context, state) => const CampaignScreen(),
+                  ),
                   GoRoute(
                     path: 'types',
                     builder: (context, state) => const TypeChartScreen(),
@@ -128,20 +149,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'regions',
                     builder: (context, state) => const RegionsScreen(),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          StatefulShellBranch(
-            routes: [
-              GoRoute(
-                path: '/settings',
-                builder: (context, state) => const SettingsScreen(),
-                routes: [
-                  GoRoute(
-                    path: 'campaign',
-                    builder: (context, state) => const CampaignScreen(),
                   ),
                 ],
               ),

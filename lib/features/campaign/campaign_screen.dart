@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../core/firebase/firebase_setup.dart';
 import '../../core/session.dart';
@@ -194,6 +195,11 @@ class _JoinCodeTile extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           IconButton(
+            icon: const Icon(Icons.qr_code_2),
+            tooltip: l.showJoinQr,
+            onPressed: () => showJoinQr(context, campaign),
+          ),
+          IconButton(
             icon: const Icon(Icons.copy),
             tooltip: l.copy,
             onPressed: () {
@@ -225,6 +231,48 @@ class _JoinCodeTile extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The join code as a QR code that new players scan from the welcome
+/// screen.
+Future<void> showJoinQr(BuildContext context, Campaign campaign) {
+  final l = AppLocalizations.of(context);
+  final code = campaign.joinCode;
+  return showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(campaign.name),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // Always dark on white, so it scans in dark mode too.
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.all(12),
+            child: QrImageView(
+              data: CampaignRepository.joinLink(code),
+              size: 220,
+              backgroundColor: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            '${code.substring(0, 3)} ${code.substring(3)}',
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(letterSpacing: 4, fontFamily: 'monospace'),
+          ),
+          const SizedBox(height: 4),
+          Text(l.joinQrHint, textAlign: TextAlign.center),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(l.close),
+        ),
+      ],
+    ),
+  );
 }
 
 Future<String?> _prompt(

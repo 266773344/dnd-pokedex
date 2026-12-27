@@ -319,6 +319,16 @@ class _SpeciesTile extends StatelessWidget {
                       style: text.labelSmall?.copyWith(color: scheme.outline),
                     ),
                     const Spacer(),
+                    if (vis.isDm &&
+                        item.entry != null &&
+                        !Audience.isEveryone(item.entry!.audience)) ...[
+                      Icon(
+                        Icons.person_outline,
+                        size: 16,
+                        color: scheme.primary,
+                      ),
+                      const SizedBox(width: 2),
+                    ],
                     Icon(statusIcon, size: 16, color: scheme.outline),
                   ],
                 ),

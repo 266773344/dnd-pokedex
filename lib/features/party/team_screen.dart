@@ -6,11 +6,13 @@ import '../../core/dialogs.dart';
 import '../../core/firebase/firebase_setup.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/party.dart';
 import '../../data/repositories/party_repository.dart';
 import '../../data/repositories/srd_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../dex/widgets/species_artwork.dart';
+import 'hp_row.dart';
 import 'party_common.dart';
 import 'species_picker.dart';
 
@@ -105,7 +107,7 @@ class _TrainerCard extends ConsumerWidget {
     final cid = ref.read(currentCampaignIdProvider);
     final repo = ref.read(partyRepositoryProvider);
     final srd = ref.read(srdProvider.future);
-    final species = await pickSpecies(context);
+    final species = await pickSpecies(context, ref);
     if (species == null || cid == null || !context.mounted) return;
     String? id;
     await runSaving(context, () async {
@@ -117,6 +119,8 @@ class _TrainerCard extends ConsumerWidget {
           ownerUid: uid,
           speciesKey: species.key,
           level: block?.minLevel ?? 1,
+          hp: block?.hp,
+          maxHp: block?.hp,
         ),
       );
     });
@@ -211,7 +215,7 @@ class _PokemonTile extends ConsumerWidget {
     final species = ref.speciesOf(pokemon);
     final srd = ref.watch(srdProvider).value;
     final speciesName = ref.speciesName(pokemon, lang);
-    return ListTile(
+    final tile = ListTile(
       leading: SizedBox.square(
         dimension: 48,
         child: species == null
@@ -220,6 +224,9 @@ class _PokemonTile extends ConsumerWidget {
                 species,
                 size: 48,
                 shiny: pokemon.shiny,
+                silhouette: !ref
+                    .visibilityOf(pokemon)
+                    .shows(RevealField.artwork),
                 form: pokemon.formId == null
                     ? null
                     : srd?.statBlock(species, pokemon.formId),
@@ -249,6 +256,16 @@ class _PokemonTile extends ConsumerWidget {
       ),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.go('/team/pokemon/${pokemon.id}'),
+    );
+    if (pokemon.hp == null) return tile;
+    return Column(
+      children: [
+        tile,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(80, 0, 16, 8),
+          child: HpRow(pokemon),
+        ),
+      ],
     );
   }
 }

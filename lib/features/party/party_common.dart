@@ -5,19 +5,11 @@ import '../../core/firebase/firebase_setup.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
 import '../../data/models/campaign.dart';
+import '../../data/models/dex_entry.dart';
 import '../../data/models/party.dart';
 import '../../data/models/species.dart';
 import '../../data/repositories/srd_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
-
-/// The players of the campaign (everyone but the DM).
-final playersProvider = Provider<List<Member>>((ref) {
-  final dmUid = ref.watch(campaignProvider).value?.dmUid;
-  return [
-    for (final m in ref.watch(membersProvider).value ?? const <Member>[])
-      if (m.uid != dmUid) m,
-  ];
-});
 
 /// Whether this device may change what belongs to trainer [uid].
 final canEditTrainerProvider = Provider.family<bool, String>(
@@ -26,9 +18,17 @@ final canEditTrainerProvider = Provider.family<bool, String>(
 );
 
 extension PartyNames on WidgetRef {
-  /// Null while loading, or for a custom species that isn't revealed yet.
-  Species? speciesOf(PartyPokemon p) =>
-      watch(dexCatalogProvider).value?.byKey(p.speciesKey);
+  /// What this device may know about the Pokémon's species. A split party
+  /// can own Pokémon the others haven't discovered.
+  DexVisibility visibilityOf(PartyPokemon p) => DexVisibility(
+    entry: watch(dexEntriesProvider).value?[p.speciesKey],
+    isDm: watch(isDmProvider),
+  );
+
+  /// Null while loading, or for a species that isn't revealed yet.
+  Species? speciesOf(PartyPokemon p) => visibilityOf(p).listed
+      ? watch(dexCatalogProvider).value?.byKey(p.speciesKey)
+      : null;
 
   /// "Alola-Vulpix", "Glumanda" or "???".
   String speciesName(PartyPokemon p, String lang) {

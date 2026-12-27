@@ -74,7 +74,7 @@ class _RegionSheet extends ConsumerWidget {
               onTap: () {
                 final router = GoRouter.of(context);
                 Navigator.pop(context);
-                router.go('/tools/regions');
+                router.go('/settings/regions');
               },
             ),
         ],

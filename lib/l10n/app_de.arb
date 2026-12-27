@@ -15,8 +15,12 @@
   "genderRatio": "{male} % ♂\n{female} % ♀",
   "@genderRatio": {
     "placeholders": {
-      "male": {"type": "String"},
-      "female": {"type": "String"}
+      "male": {
+        "type": "String"
+      },
+      "female": {
+        "type": "String"
+      }
     }
   },
   "types": "Typen",
@@ -25,7 +29,11 @@
   "baseStats": "Basiswerte",
   "generation": "Generation {gen}",
   "@generation": {
-    "placeholders": {"gen": {"type": "int"}}
+    "placeholders": {
+      "gen": {
+        "type": "int"
+      }
+    }
   },
   "legendary": "Legendär",
   "mythical": "Mysteriös",
@@ -42,18 +50,25 @@
   "language": "Sprache",
   "languageSystem": "Systemsprache",
   "about": "Über",
-  "aboutText": "Private Fan-App für unsere D&D-Gruppe. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum von Nintendo, Creatures Inc. und GAME FREAK inc. Daten von PokeAPI und poke5e.app.",
+  "aboutText": "Inoffizielle, nicht-kommerzielle Fan-App für Pen-&-Paper-Runden unter Freunden. Nicht verbunden mit Nintendo, Creatures Inc., GAME FREAK inc. oder The Pokémon Company und nicht von ihnen unterstützt. Pokémon und alle zugehörigen Namen und Bilder sind Eigentum ihrer jeweiligen Inhaber. Daten von PokeAPI und poke5e.app.",
+  "aboutDiscord": "Fragen oder Feedback? Schreib mir auf Discord",
   "statHp": "KP",
   "statAttack": "Angriff",
   "statDefense": "Verteidigung",
   "statSpAttack": "Sp.-Angriff",
   "statSpDefense": "Sp.-Verteidigung",
   "statSpeed": "Initiative",
-
   "dmBadge": "DM",
   "dexProgress": "{discovered} entdeckt · {caught} gefangen",
   "@dexProgress": {
-    "placeholders": {"discovered": {"type": "int"}, "caught": {"type": "int"}}
+    "placeholders": {
+      "discovered": {
+        "type": "int"
+      },
+      "caught": {
+        "type": "int"
+      }
+    }
   },
   "statusFilter": "Status filtern",
   "statusAll": "Alle",
@@ -73,8 +88,13 @@
   "fieldAbilities": "Fähigkeiten",
   "fieldStats": "Basiswerte",
   "saveFailed": "Speichern fehlgeschlagen: {error}",
-  "@saveFailed": {"placeholders": {"error": {"type": "String"}}},
-
+  "@saveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "welcomeTitle": "Willkommen, Abenteurer!",
   "welcomeText": "Tritt der Kampagne deiner Gruppe bei oder starte als DM eine neue.",
   "modeJoin": "Beitreten",
@@ -97,23 +117,40 @@
   "errorRecoveryCode": "Der Wiederherstellungscode ist ungültig.",
   "errorOffline": "Keine Verbindung. Bitte prüfe dein Internet.",
   "errorGeneric": "Etwas ist schiefgelaufen: {error}",
-  "@errorGeneric": {"placeholders": {"error": {"type": "String"}}},
+  "@errorGeneric": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "recoveryDialogTitle": "Wiederherstellungscode",
   "recoveryDialogText": "Speichere diesen Code an einem sicheren Ort und teile ihn mit niemandem. Damit bekommst du deine DM-Rechte zurück, falls du die App neu installierst oder das Handy wechselst.",
   "recoveryDialogDone": "Gespeichert",
   "copy": "Kopieren",
   "copied": "Kopiert",
-
   "campaign": "Kampagne",
   "youAreDm": "Du bist DM dieser Kampagne",
   "youArePlayer": "Du bist Spieler in dieser Kampagne",
   "rename": "Umbenennen",
   "partyMembers": "Gruppe ({count})",
-  "@partyMembers": {"placeholders": {"count": {"type": "int"}}},
+  "@partyMembers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "you": "Du",
   "removeMember": "Aus der Kampagne entfernen",
   "removeMemberConfirm": "{name} aus der Kampagne entfernen? Erstelle danach am besten einen neuen Beitrittscode.",
-  "@removeMemberConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@removeMemberConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "newJoinCode": "Neuer Beitrittscode",
   "newJoinCodeConfirm": "Einen neuen Beitrittscode erstellen? Der alte funktioniert dann nicht mehr; bestehende Mitglieder bleiben dabei.",
   "recoveryCodeInfo": "Tippen, um einen neuen Code zu erstellen (der alte wird ungültig)",
@@ -127,7 +164,6 @@
   "removedFromCampaign": "Du bist nicht mehr Teil dieser Kampagne.",
   "notifySeenTitle": "Neues Pokémon gesichtet!",
   "notifyCaughtTitle": "Pokémon gefangen!",
-
   "fieldCry": "Ruf",
   "playCry": "Ruf abspielen",
   "cryLocked": "Ruf noch unbekannt",
@@ -138,19 +174,35 @@
   "broadcastSent": "Der Ruf erklingt bei der Gruppe.",
   "heardCry": "Ihr hört einen Ruf …",
   "heardCryBody": "Irgendwo in der Nähe ist ein Pokémon.",
+  "soundEffects": "Pokédex-Töne",
+  "soundEffectsSubtitle": "Beim Start und beim Ansehen eines Pokémon",
   "offlineCries": "Alle Rufe herunterladen",
   "offlineCriesSize": "ca. 17 MB",
   "offlineImages": "Alle Bilder herunterladen",
   "offlineImagesSize": "ca. 130 MB – am besten im WLAN",
   "offlineProgress": "{done} / {total}",
-  "@offlineProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@offlineProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "offlineDone": "Fertig – alles offline verfügbar.",
-
   "newCustomSpecies": "Eigenes Pokémon",
   "editCustomSpecies": "Pokémon bearbeiten",
   "delete": "Löschen",
   "deleteCustomConfirm": "„{name}“ endgültig löschen? Auch die Freischaltung und deine Notizen dazu werden entfernt.",
-  "@deleteCustomConfirm": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteCustomConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "imageTooLarge": "Das Bild ist zu groß. Bitte ein kleineres wählen.",
   "imageHint": "Tippen, um ein Bild zu wählen. PNG mit transparentem Hintergrund ergibt die schönste Silhouette.",
   "removeImage": "Bild entfernen",
@@ -162,7 +214,19 @@
   "abilitiesHint": "Mit Komma trennen",
   "noCry": "Kein Ruf",
   "cryRecipe": "Aus {bases} · Tonhöhe {pitch} · Tempo {speed}",
-  "@cryRecipe": {"placeholders": {"bases": {"type": "String"}, "pitch": {"type": "String"}, "speed": {"type": "String"}}},
+  "@cryRecipe": {
+    "placeholders": {
+      "bases": {
+        "type": "String"
+      },
+      "pitch": {
+        "type": "String"
+      },
+      "speed": {
+        "type": "String"
+      }
+    }
+  },
   "rollCry": "Würfeln",
   "removeCry": "Ohne Ruf",
   "dmNotes": "Notizen",
@@ -176,8 +240,151 @@
   "discardChanges": "Ungespeicherte Änderungen verwerfen?",
   "keepEditing": "Weiter bearbeiten",
   "discard": "Verwerfen",
-
   "navTeam": "Team",
+  "navLog": "Logbuch",
+  "teamEmpty": "Noch keine Pokémon im Team.",
+  "hpMinus": "1 TP abziehen",
+  "hpPlus": "1 TP heilen",
+  "pickSpecies": "Pokémon wählen",
+  "pickSpeciesMulti": "Pokémon hinzufügen",
+  "owner": "Trainer",
+  "nickname": "Spitzname",
+  "maxHp": "Max. TP",
+  "moves": "Attacken",
+  "addEncounter": "Begegnung eintragen",
+  "editEncounter": "Begegnung bearbeiten",
+  "logEmpty": "Noch keine Begegnungen. Euer DM trägt sie im Laufe des Abenteuers ein.",
+  "logEmptyDm": "Noch keine Begegnungen. Trage ein, wem die Gruppe begegnet ist.",
+  "place": "Ort",
+  "placeHint": "z. B. Route 3, Vertania-Wald",
+  "outcome": "Ausgang",
+  "outcomeSeen": "Gesichtet",
+  "outcomeFought": "Gekämpft",
+  "outcomeCaught": "Gefangen",
+  "outcomeFled": "Geflohen",
+  "outcomeBefriended": "Angefreundet",
+  "revealFromEncounter": "Neue Pokémon im Pokédex freischalten",
+  "audienceTitle": "Wer sieht das?",
+  "audienceVisibleTo": "Sichtbar für",
+  "audienceAll": "Alle",
+  "audienceNobody": "Niemand",
+  "audienceSome": "Nur bestimmte Spieler",
+  "audienceSomeHint": "Z. B. wenn sich die Gruppe getrennt hat",
+  "audienceNoPlayers": "Noch keine Spieler beigetreten.",
+  "broadcastToAll": "Für alle abspielen",
+  "broadcastToSome": "Für bestimmte Spieler …",
+  "navMap": "Karte",
+  "navMore": "Mehr",
+  "edit": "Bearbeiten",
+  "description": "Beschreibung",
+  "mapNames": "Namen anzeigen",
+  "mapEdit": "Karte bearbeiten",
+  "mapEditHint": "Tippe auf die Karte, um eine Stelle zu benennen. Namen lassen sich verschieben.",
+  "mapEmptyDm": "Tippe auf den Stift, um Orte zu benennen, und auf die Stecknadel, um die Gruppe auf die Karte zu setzen.",
+  "mapNobodyHint": "Ohne Auswahl bleibt es für alle Spieler unentdeckt.",
+  "mapMetHere": "Begegnungen hier",
+  "mapYouAreHere": "Ihr seid hier",
+  "mapGroupHere": "Hier: {names}",
+  "@mapGroupHere": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "mapRemoveParty": "Gruppe von der Karte nehmen",
+  "mapDeleteTitle": "„{name}“ löschen?",
+  "@mapDeleteTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapDeleteBody": "Begegnungen an diesem Ort bleiben erhalten.",
+  "mapNewPlace": "Neuer Ort",
+  "mapEditPlace": "Ort bearbeiten",
+  "mapPlaceName": "Name",
+  "mapFit": "Ganze Karte",
+  "pickTrainerIcon": "Dein Symbol auf der Karte",
+  "mapShowParty": "Zur Gruppe",
+  "mapPlaceParty": "Gruppe auf die Karte setzen",
+  "mapDragPin": "Zieh die Nadel, um die Gruppe zu bewegen.",
+  "mapSplit": "Spieler abspalten …",
+  "mapGather": "Alle hier sammeln",
+  "logEncounters": "Begegnungen",
+  "logQuests": "Aufträge",
+  "questAdd": "Auftrag eintragen",
+  "questNew": "Neuer Eintrag",
+  "questEdit": "Eintrag bearbeiten",
+  "questTitle": "Titel",
+  "questKindQuest": "Auftrag",
+  "questKindRumor": "Gerücht",
+  "questOpen": "Offen",
+  "questDone": "Erledigt",
+  "questFailed": "Gescheitert",
+  "questsOpen": "Offene Aufträge",
+  "questsRumors": "Gerüchte",
+  "questsFinished": "Abgeschlossen ({count})",
+  "@questsFinished": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "questsEmpty": "Noch keine Aufträge. Haltet die Ohren offen!",
+  "questsEmptyDm": "Noch leer. Trag Aufträge und Gerüchte ein, die die Gruppe aufschnappt.",
+  "questDraft": "Entwurf – noch für niemanden sichtbar",
+  "questDeleteTitle": "„{title}“ löschen?",
+  "@questDeleteTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestTitle": "Logbuch",
+  "notifyNewQuest": "Neuer Auftrag: {title}",
+  "@notifyNewQuest": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyNewRumor": "Neues Gerücht: {title}",
+  "@notifyNewRumor": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestDone": "Auftrag erledigt: {title}",
+  "@notifyQuestDone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "notifyQuestFailed": "Auftrag gescheitert: {title}",
+  "@notifyQuestFailed": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "showJoinQr": "QR-Code zeigen",
+  "joinQrHint": "Neue Spieler scannen den Code auf dem Startbildschirm.",
+  "scanJoinQr": "QR-Code scannen",
+  "scanHint": "Halte die Kamera auf den QR-Code deines DMs.",
+  "scanWrongCode": "Das ist kein Beitrittscode für diese App.",
+  "cameraDenied": "Ohne Kamerazugriff kann nicht gescannt werden. Gib den Code einfach von Hand ein.",
+  "cameraError": "Die Kamera konnte nicht gestartet werden.",
+  "close": "Schließen",
   "shinyShow": "Shiny anzeigen",
   "shinyHide": "Normale Farben anzeigen",
   "shiny": "Shiny",
@@ -195,13 +402,24 @@
   "regionName": "Name der Region",
   "noCustomRegions": "Noch keine eigenen Regionen. Lege eine an und weise sie deinen eigenen Pokémon im Editor zu.",
   "deleteRegionConfirm": "„{name}“ löschen? Pokémon aus dieser Region bleiben erhalten, haben dann aber keine Region mehr.",
-  "@deleteRegionConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@deleteRegionConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "regionPokemonCount": "{count} Pokémon",
-  "@regionPokemonCount": {"placeholders":{"count":{"type":"int"}}},
+  "@regionPokemonCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "items": "Items",
   "itemsSubtitle": "Alle Items mit Wirkung und Preis",
   "searchItems": "Item suchen",
-  "moves": "Attacken",
   "movesSubtitle": "Alle Attacken mit Schaden, Reichweite und AP",
   "searchMoves": "Attacke suchen",
   "tms": "TMs",
@@ -237,44 +455,76 @@
   "savingThrows": "Rettungswürfe",
   "senses": "Sinne",
   "eggGroups": "Ei-Gruppen",
-  "hpShort": "KP",
+  "hpShort": "TP",
   "srShort": "SR",
   "learnableMoves": "Attacken per Level",
   "eggMoves": "Ei-Attacken",
   "possibleTms": "Mögliche TMs",
   "fromLevel": "Ab Level {level}",
-  "@fromLevel": {"placeholders":{"level":{"type":"int"}}},
+  "@fromLevel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "startMoves": "Start-Attacken",
   "bag": "Beutel",
   "bagEmpty": "Der Beutel ist leer.",
   "bagCount": "{count} Items",
-  "@bagCount": {"placeholders":{"count":{"type":"int"}}},
+  "@bagCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "addItem": "Item hinzufügen",
   "addPokemon": "Pokémon hinzufügen",
-  "teamEmpty": "Noch keine Pokémon im Team.",
-  "noPlayers": "Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Einstellungen → Kampagne).",
+  "noPlayers": "Noch keine Spieler dabei. Lade sie mit dem Beitrittscode ein (Mehr → Kampagne).",
   "teamLoadFailed": "Team-Daten konnten nicht geladen werden: {error}",
-  "@teamLoadFailed": {"placeholders":{"error":{"type":"String"}}},
+  "@teamLoadFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "formerTrainer": "Ehemaliger Trainer",
   "transferAll": "Alles übertragen an …",
-  "owner": "Trainer",
-  "nickname": "Spitzname",
   "levelLabel": "Level {level}",
-  "@levelLabel": {"placeholders":{"level":{"type":"int"}}},
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
   "heldItem": "Getragenes Item",
   "noHeldItem": "Kein Item",
   "removeItem": "Item entfernen",
   "knownMoves": "Attacken ({count})",
-  "@knownMoves": {"placeholders":{"count":{"type":"int"}}},
+  "@knownMoves": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "addMove": "Attacke hinzufügen",
   "noMoves": "Noch keine Attacken gewählt.",
   "removeMove": "Attacke entfernen",
   "manyMovesHint": "Normalerweise kennt ein Pokémon höchstens vier Attacken.",
   "release": "Freilassen",
   "releaseConfirm": "„{name}“ wirklich freilassen? Das kann nicht rückgängig gemacht werden.",
-  "@releaseConfirm": {"placeholders":{"name":{"type":"String"}}},
+  "@releaseConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "pokemonGone": "Dieses Pokémon ist nicht mehr im Team.",
-  "choosePokemon": "Pokémon wählen",
   "more": "Mehr",
   "less": "Weniger"
 }

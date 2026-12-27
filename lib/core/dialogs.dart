@@ -1,15 +1,18 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
 
-/// Asks for one line of text; null when cancelled. Empty input also counts
+/// Asks for text (one line unless [multiline]); null when cancelled. Empty input also counts
 /// as cancelled unless [allowEmpty].
 Future<String?> promptText(
   BuildContext context, {
   required String label,
   String initial = '',
-  int maxLength = 40,
+  int? maxLength = 40,
   bool allowEmpty = false,
+  bool digitsOnly = false,
+  bool multiline = false,
 }) => showDialog<String>(
   context: context,
   builder: (context) => _PromptDialog(
@@ -17,6 +20,8 @@ Future<String?> promptText(
     initial: initial,
     maxLength: maxLength,
     allowEmpty: allowEmpty,
+    digitsOnly: digitsOnly,
+    multiline: multiline,
   ),
 );
 
@@ -26,12 +31,16 @@ class _PromptDialog extends StatefulWidget {
     required this.initial,
     required this.maxLength,
     required this.allowEmpty,
+    required this.digitsOnly,
+    required this.multiline,
   });
 
   final String label;
   final String initial;
-  final int maxLength;
+  final int? maxLength;
   final bool allowEmpty;
+  final bool digitsOnly;
+  final bool multiline;
 
   @override
   State<_PromptDialog> createState() => _PromptDialogState();
@@ -59,9 +68,21 @@ class _PromptDialogState extends State<_PromptDialog> {
         controller: _controller,
         autofocus: true,
         maxLength: widget.maxLength,
-        textCapitalization: TextCapitalization.words,
+        minLines: 1,
+        maxLines: widget.multiline ? 6 : 1,
+        keyboardType: widget.digitsOnly
+            ? TextInputType.number
+            : widget.multiline
+            ? TextInputType.multiline
+            : null,
+        inputFormatters: [
+          if (widget.digitsOnly) FilteringTextInputFormatter.digitsOnly,
+        ],
+        textCapitalization: widget.multiline
+            ? TextCapitalization.sentences
+            : TextCapitalization.words,
         decoration: InputDecoration(labelText: widget.label),
-        onSubmitted: (_) => _submit(),
+        onSubmitted: widget.multiline ? null : (_) => _submit(),
       ),
       actions: [
         TextButton(

@@ -4,17 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/dialogs.dart';
 import '../../core/locale.dart';
 import '../../core/session.dart';
-import '../../data/repositories/region_repository.dart';
+import '../../data/repositories/dex_region_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 
 /// Asks for a name and creates a region; returns its id.
 Future<String?> createRegion(BuildContext context, WidgetRef ref) async {
   final cid = ref.read(currentCampaignIdProvider);
-  final repo = ref.read(regionRepositoryProvider);
+  final repo = ref.read(dexRegionRepositoryProvider);
   final name = await promptText(
     context,
     label: AppLocalizations.of(context).regionName,
-    maxLength: RegionRepository.maxNameLength,
+    maxLength: DexRegionRepository.maxNameLength,
   );
   if (name == null || cid == null || !context.mounted) return null;
   String? id;

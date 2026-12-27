@@ -156,7 +156,7 @@ void main() {
 
   testWidgets('items can be searched and explain what they do', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Werkzeuge'));
+    await tester.tap(find.text('Mehr').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Items'));
     await tester.pumpAndSettle();
@@ -169,7 +169,7 @@ void main() {
 
   testWidgets('TMs can be found by number', (tester) async {
     await pumpApp(tester);
-    await tester.tap(find.text('Werkzeuge'));
+    await tester.tap(find.text('Mehr').last);
     await tester.pumpAndSettle();
     await tester.tap(find.text('TMs'));
     await tester.pumpAndSettle();

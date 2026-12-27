@@ -18,7 +18,7 @@ class DexFilter {
   final String query;
   final String? type;
 
-  /// A `Region.id`, or null for all regions.
+  /// A `DexRegion.id`, or null for all regions.
   final String? region;
   final DexStatusFilter status;
 
